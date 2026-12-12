@@ -66,7 +66,8 @@
       },
       "image_url": "https://assets.tarkov.dev/560d5e524bdc2d25448b4571-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_7mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "560d61e84bdc2da74d8b4571",
@@ -1333,7 +1334,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a38ebd9c4a282000d722a5b-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_7.5mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5a3c16fe86f77452b62de32a",
@@ -1878,7 +1880,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6772a4b936088465b17c-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_5.25mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e67fba4b9361bc73bc779",
@@ -1898,7 +1901,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e67fba4b9361bc73bc779-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_6.5mm_Express_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e6806a4b936088465b17e",
@@ -1920,7 +1924,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6806a4b936088465b17e-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_8.5mm_Magnum_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e6869a4b9361c140bcfde",
@@ -2134,7 +2139,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6911a4b9361bd5780d52-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_flechette",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e695fa4b936359b35d852",
@@ -2154,7 +2160,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e695fa4b936359b35d852-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_5.6mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e69b9a4b9361bc8618958",
@@ -2174,7 +2181,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e69b9a4b9361bc8618958-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_6.2mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e69c7a4b9360b6c0d54e4",
@@ -2194,7 +2202,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e69c7a4b9360b6c0d54e4-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_7.3mm_buckshot",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5d6e6a05a4b93618084f58d0",
@@ -2445,7 +2454,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e85a9a6eacf8c039e4e2ac1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/23x75mm_Shrapnel-10_buckshot",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5e85a9f4add9fe03027d9bf1",
@@ -2675,7 +2685,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5f647f31b6238e5dd066e196-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/23x75mm_Shrapnel-25_buckshot",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "5fbe3ffdf8b6a877a729ea82",
@@ -3201,7 +3212,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b8ee384b75259c590fa89b-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Piranha",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "64b8f7968532cf95ee0a0dbf",
@@ -3431,7 +3443,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6601380580e77cfd080e3418-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_flechette",
-      "ricochet_chance": 0.0
+      "ricochet_chance": 0.0,
+      "fragmentation_chance": 0.0
     },
     {
       "id": "668fe62ac62660a5d8071446",
@@ -4546,10 +4559,40 @@
   "conflicts": [
     {
       "id": "64b8f7b5389d7ffd620ccba2",
+      "item_name": "7.62x54mm R SP BT",
       "field": "muzzle_velocity",
-      "wiki": 703.0,
-      "chart": 706.0,
-      "resolution": "Wiki preferred; source difference retained for review"
+      "status": "unconfirmed-conflict",
+      "retained_value": 703.0,
+      "tarkov_dev_regular": 703.0,
+      "fandom_wiki": 706.0,
+      "eft_ammo_chart": 706.0,
+      "resolution": "Retained 703 m/s from Tarkov.dev regular PvP extract; Fandom Wiki and eft-ammo list 706 m/s (unconfirmed without direct in-game client test)."
+    },
+    {
+      "id": "6a60f36fb3d057447a095aee",
+      "item_name": ".50 AE FMJ Bull",
+      "field": "secondary_coverage",
+      "status": "partial-source-coverage",
+      "retained_value": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50,
+        "muzzle_velocity": 635
+      },
+      "tarkov_dev_regular": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50,
+        "muzzle_velocity": 635
+      },
+      "eftarkov_cn": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50
+      },
+      "fandom_wiki": null,
+      "eft_ammo_chart": null,
+      "resolution": "Cross-checked across Tarkov.dev regular and eftarkov.com; absent from Fandom Ballistics and eft-ammo.vercel.app as of 2026-12-13."
     }
   ],
   "sources": [
@@ -4591,7 +4634,7 @@
     },
     {
       "url": "https://json.tarkov.dev/regular/items",
-      "file_sha256": "03f31a16e8c9ead845c1b560a0c70b97df1cdf125d8b0bd7cee2a0e02e76607f",
+      "file_sha256": "767a5389d99ab6e7bfca1e4e66c66748e8213aa489760a6aae3a785be7d96fe1",
       "fields": [
         "item identity",
         "game metadata",
@@ -4602,7 +4645,7 @@
     },
     {
       "url": "https://www.eftarkov.com/ammo",
-      "file_sha256": "ce4a4681e1c1b2c0492b1036aa09de4b7d5cc97332df0610d6fee28d66b6c977",
+      "file_sha256": "490fc203091f8e7d1659eb1a12ac8c38245be671c67f4c3f92cd9c7d5a6e30f6",
       "fields": [
         "game item identity",
         "damage",
@@ -4641,10 +4684,15 @@
     "status": "identity-reviewed; conflicting damage/wear inputs retained and documented",
     "report": "docs/AUDIT_2026-10-25.md",
     "latest_refresh": {
-      "reviewed_at": "2026-12-12",
-      "game_mode": "regular",
-      "report": "docs/AUDIT_2026-12-12.md",
-      "evidence": "docs/data-audit-2026-12-12.json"
+      "reviewed_at": "2026-12-13",
+      "reviewed_at_utc": "2026-12-12T21:31:17.042920+00:00",
+      "reviewed_at_local": "2026-12-13T05:31:35+08:00",
+      "game_mode": "pvp-regular",
+      "game_version": "1.3.5.1.48982",
+      "game_version_basis": "Patch 1.3.5.0.48914 (2026-11-23/24 Unity 6 + RenderStack) + hotfix 1.3.5.1.48982 (2026-11-27 to 2026-12-09)",
+      "tarkov_dev_last_modified": "Sat, 12 Dec 2026 21:30:22 GMT",
+      "report": "docs/AUDIT_2026-12-13.md",
+      "evidence": "docs/data-audit-2026-12-13.json"
     }
   }
 }

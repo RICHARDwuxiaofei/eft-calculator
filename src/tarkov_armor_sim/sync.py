@@ -6,6 +6,9 @@ import json
 import logging
 import os
 import shutil
+import threading
+import time
+import uuid
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -82,25 +85,42 @@ class SnapshotStore:
         if current and datetime.fromisoformat(payload["created_at"]) < datetime.fromisoformat(current["created_at"]):
             raise ValueError("Refusing older snapshot; current cache retained")
         self.directory.mkdir(parents=True, exist_ok=True)
-        temp_path = self.directory / "snapshot.pending.json"
+        temp_path = self.directory / f"snapshot.pending.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex[:8]}.json"
         encoded = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
-        temp_path.write_text(encoded, encoding="utf-8")
-        # Parse and hash the exact staged bytes before the switch.
-        staged = json.loads(temp_path.read_text(encoding="utf-8"))
-        canonical = json.dumps(
-            staged["ammo"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
-        )
-        if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != staged.get("sha256"):
-            raise ValueError("暂存快照 SHA-256 校验失败")
-        if self.current_path.exists() and current is not None:
-            # Do not overwrite a valid backup with a corrupt primary cache.
-            try:
-                validate_snapshot(json.loads(self.current_path.read_text(encoding="utf-8")))
-            except (ValueError, KeyError, TypeError):
-                pass
-            else:
-                shutil.copy2(self.current_path, self.backup_path)
-        os.replace(temp_path, self.current_path)
+        try:
+            temp_path.write_text(encoded, encoding="utf-8")
+            # Parse and hash the exact staged bytes before the switch.
+            staged = json.loads(temp_path.read_text(encoding="utf-8"))
+            canonical = json.dumps(
+                staged["ammo"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            )
+            if hashlib.sha256(canonical.encode("utf-8")).hexdigest() != staged.get("sha256"):
+                raise ValueError("暂存快照 SHA-256 校验失败")
+            if self.current_path.exists() and current is not None:
+                # Do not overwrite a valid backup with a corrupt primary cache.
+                try:
+                    validate_snapshot(json.loads(self.current_path.read_text(encoding="utf-8")))
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+                else:
+                    shutil.copy2(self.current_path, self.backup_path)
+            last_error: OSError | None = None
+            for attempt in range(4):
+                try:
+                    os.replace(temp_path, self.current_path)
+                    last_error = None
+                    break
+                except PermissionError as exc:
+                    last_error = exc
+                    time.sleep(0.05 * (attempt + 1))
+            if last_error is not None:
+                raise last_error
+        finally:
+            if temp_path.exists():
+                try:
+                    temp_path.unlink()
+                except OSError:
+                    pass
 
 
 class DataSynchronizer:
@@ -133,7 +153,8 @@ class DataSynchronizer:
                 self._validate(result.ammo)
                 results.append(result)
             except (httpx.HTTPError, OSError, RuntimeError, TypeError, ValueError) as exc:
-                failures.append(f"{adapter.name}: {exc}")
+                detail = str(exc) or type(exc).__name__
+                failures.append(f"{adapter.name}: {detail}")
                 if "atexit after shutdown" not in str(exc):
                     LOGGER.warning("Data source %s failed: %s", adapter.name, exc)
                 if attempt + 1 < len(adapters):
@@ -146,7 +167,7 @@ class DataSynchronizer:
             payload = self._snapshot_payload(results)
             try:
                 self.store.atomic_write(payload)
-            except ValueError as exc:
+            except (ValueError, OSError) as exc:
                 return SyncReport(False, "失败，保留旧数据", "cache", 0, None, str(exc))
             source_names = " + ".join(item.manifest.source for item in results)
             return SyncReport(

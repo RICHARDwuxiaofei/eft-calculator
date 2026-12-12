@@ -1,0 +1,766 @@
+{
+  "audit_date_local": "2026-12-13",
+  "audit_time_local": "2026-12-13T05:31:35+08:00",
+  "audit_time_utc": "2026-12-12T21:31:17.042920+00:00",
+  "game_mode": "pvp-regular",
+  "game_version": "1.3.5.1.48982",
+  "game_version_notes": {
+    "major_patch": "1.3.5.0.48914 (2026-11-23/24, Unity 6 + RenderStack technical update; no ballistic balance changes announced)",
+    "latest_hotfix": "1.3.5.1.48982 (2026-11-27, with technical hotfixes 2026-12-02, 2026-12-04, 2026-12-07, 2026-12-09)",
+    "official_news_direct_fetch": "HTTP 403 (Cloudflare anti-bot protection); confirmed via search engine index of escapefromtarkov.com/news + Fandom Wiki Changelog API"
+  },
+  "baseline_commit": "5b88c0f",
+  "baseline_catalog_sha256": "b0dcb712dba7b1e3a5aeaa94bc44f773927f007f55db0ab0614761639f09870c",
+  "updated_catalog_sha256": "c8bd30e5ff7fdfc7ef9ff1e644c9beabcee8d4cb56cb76e52335265519cb3c1f",
+  "catalog_version": "wiki-reviewed-2026-12-12",
+  "sources": {
+    "tarkov_dev_regular_items": {
+      "url": "https://json.tarkov.dev/regular/items",
+      "fetched_at": "2026-12-12T21:31:18.288062+00:00",
+      "status": 200,
+      "last_modified": "Sat, 12 Dec 2026 21:30:22 GMT",
+      "bytes": 17290045,
+      "sha256": "767a5389d99ab6e7bfca1e4e66c66748e8213aa489760a6aae3a785be7d96fe1",
+      "error": null
+    },
+    "tarkov_dev_items_en": {
+      "url": "https://json.tarkov.dev/regular/items_en",
+      "fetched_at": "2026-12-12T21:31:21.523271+00:00",
+      "status": 200,
+      "last_modified": "Sat, 12 Dec 2026 12:50:27 GMT",
+      "bytes": 1701923,
+      "sha256": "ab59a437b529d0110c3f3aab518b0ad1629c36a8520eea025db9e08ec14db6f5",
+      "error": null
+    },
+    "tarkov_dev_items_zh": {
+      "url": "https://json.tarkov.dev/regular/items_zh",
+      "fetched_at": "2026-12-12T21:31:22.057583+00:00",
+      "status": 200,
+      "last_modified": "Sat, 12 Dec 2026 12:50:27 GMT",
+      "bytes": 1661132,
+      "sha256": "4ee1db705918a7df5bd1b03c581cb3900ea0094763673ee2814c2c5f635807dc",
+      "error": null
+    },
+    "eftarkov_ammo": {
+      "url": "https://www.eftarkov.com/ammo",
+      "fetched_at": "2026-12-12T21:31:22.557984+00:00",
+      "status": 200,
+      "last_modified": null,
+      "bytes": 627321,
+      "sha256": "490fc203091f8e7d1659eb1a12ac8c38245be671c67f4c3f92cd9c7d5a6e30f6",
+      "error": null
+    },
+    "eftarkov_plates": {
+      "url": "https://www.eftarkov.com/news/web_40.html",
+      "fetched_at": "2026-12-12T21:31:25.871492+00:00",
+      "status": 404,
+      "last_modified": null,
+      "bytes": 43725,
+      "sha256": "8d1b6084039c8ee0384e4b109baa75a965bb15e86993a3013a1197d81d8a0580",
+      "error": null
+    },
+    "fandom_changelog": {
+      "url": "https://escapefromtarkov.fandom.com/api.php?action=parse&page=Changelog&prop=wikitext&format=json",
+      "fetched_at": "2026-12-12T21:31:26.566967+00:00",
+      "status": 200,
+      "last_modified": null,
+      "bytes": 615267,
+      "sha256": "095488e38a47fbaf97340073111cd9c41175863acbd4180c3a197ecc0650d61b",
+      "error": null
+    },
+    "fandom_ballistics": {
+      "url": "https://escapefromtarkov.fandom.com/api.php?action=parse&page=Ballistics&prop=wikitext&format=json",
+      "fetched_at": "2026-12-12T21:31:30.627492+00:00",
+      "status": 200,
+      "last_modified": null,
+      "bytes": 102381,
+      "sha256": "42b6cebb87ad6cb0f1b301b0a41f54aa19b00ce807e9340acf936e0b55427b69",
+      "error": null
+    },
+    "fandom_armor_plates": {
+      "url": "https://escapefromtarkov.fandom.com/api.php?action=parse&page=Armor_plates&prop=wikitext&format=json",
+      "fetched_at": "2026-12-12T21:31:31.094487+00:00",
+      "status": 200,
+      "last_modified": null,
+      "bytes": 13610,
+      "sha256": "8feca38a31798776dc4b80279e534ce9ff95ed834c03445891f71c54b6c8bb28",
+      "error": null
+    },
+    "official_news": {
+      "url": "https://www.escapefromtarkov.com/news",
+      "fetched_at": "2026-12-12T21:31:31.602366+00:00",
+      "status": 403,
+      "last_modified": null,
+      "bytes": 5168,
+      "sha256": "e8addf69d6f11c73bfb6bf2ad55c507fb7b7d5a244a286f84499a59cc7124323",
+      "error": null
+    },
+    "eft_ammo_chart": {
+      "url": "https://eft-ammo.vercel.app/",
+      "fetched_at": "2026-12-12T21:31:32.461507+00:00",
+      "status": 200,
+      "last_modified": null,
+      "bytes": 354141,
+      "sha256": "db8b0ea6d774571fb9699fe0e57043988e98216b121b2365ce835b38a7cc6954",
+      "error": null
+    }
+  },
+  "summary_counts": {
+    "ammo_total": 185,
+    "ammo_added": 0,
+    "ammo_deleted": 0,
+    "ammo_core_combat_changed": 0,
+    "ammo_metadata_fragmentation_filled": 13,
+    "ammo_duplicates": 0,
+    "ammo_excluded_upstream": 15,
+    "armor_plates_total": 38,
+    "armor_plates_added": 0,
+    "armor_plates_deleted": 0,
+    "armor_plates_changed": 0,
+    "armor_plates_duplicates": 0,
+    "helmet_addon_plates_excluded": 14,
+    "images_verified": 223,
+    "images_missing_or_corrupt": 0
+  },
+  "fragmentation_chance_updates": {
+    "560d5e524bdc2d25448b4571": {
+      "name": "12/70 7mm buckshot",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5a38ebd9c4a282000d722a5b": {
+      "name": "20/70 7.5mm buckshot",
+      "caliber": "20/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e6772a4b936088465b17c": {
+      "name": "12/70 5.25mm buckshot",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e67fba4b9361bc73bc779": {
+      "name": "12/70 6.5mm Express buckshot",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e6806a4b936088465b17e": {
+      "name": "12/70 8.5mm Magnum buckshot",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e6911a4b9361bd5780d52": {
+      "name": "12/70 flechette",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e695fa4b936359b35d852": {
+      "name": "20/70 5.6mm buckshot",
+      "caliber": "20/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e69b9a4b9361bc8618958": {
+      "name": "20/70 6.2mm buckshot",
+      "caliber": "20/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5d6e69c7a4b9360b6c0d54e4": {
+      "name": "20/70 7.3mm buckshot",
+      "caliber": "20/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5e85a9a6eacf8c039e4e2ac1": {
+      "name": "23x75mm Shrapnel-10 buckshot",
+      "caliber": "23x75",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "5f647f31b6238e5dd066e196": {
+      "name": "23x75mm Shrapnel-25 buckshot",
+      "caliber": "23x75",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "64b8ee384b75259c590fa89b": {
+      "name": "12/70 Piranha",
+      "caliber": "12/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    },
+    "6601380580e77cfd080e3418": {
+      "name": "20/70 flechette",
+      "caliber": "20/70",
+      "before": null,
+      "after": 0.0,
+      "tarkov_dev_regular": 0,
+      "eftarkov_sort_num": 0.0
+    }
+  },
+  "conflicts_and_unconfirmed": [
+    {
+      "id": "64b8f7b5389d7ffd620ccba2",
+      "item_name": "7.62x54mm R SP BT",
+      "field": "muzzle_velocity",
+      "status": "unconfirmed-conflict",
+      "retained_value": 703.0,
+      "tarkov_dev_regular": 703.0,
+      "fandom_wiki": 706.0,
+      "eft_ammo_chart": 706.0,
+      "resolution": "Retained 703 m/s from Tarkov.dev regular PvP extract; Fandom Wiki and eft-ammo list 706 m/s (unconfirmed without direct in-game client test)."
+    },
+    {
+      "id": "6a60f36fb3d057447a095aee",
+      "item_name": ".50 AE FMJ Bull",
+      "field": "secondary_coverage",
+      "status": "partial-source-coverage",
+      "retained_value": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50,
+        "muzzle_velocity": 635
+      },
+      "tarkov_dev_regular": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50,
+        "muzzle_velocity": 635
+      },
+      "eftarkov_cn": {
+        "damage": 113,
+        "penetration_power": 57,
+        "armor_damage_percent": 50
+      },
+      "fandom_wiki": null,
+      "eft_ammo_chart": null,
+      "resolution": "Cross-checked across Tarkov.dev regular and eftarkov.com; absent from Fandom Ballistics and eft-ammo.vercel.app as of 2026-12-13."
+    }
+  ],
+  "unconfirmed_plate_blunt_throughput_single_source": [
+    {
+      "id": "6943c85be2f21398e70378cc",
+      "name": "Tac-Kek SAPI Level III+ ballistic plate (Replica)",
+      "tarkov_dev_blunt_throughput": 0.33,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fac30c6baea13cd07e10c",
+      "name": "PRTCTR Lightweight ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.26,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f57dc27aed95beb08f628",
+      "name": "Zhuk-3 ballistic plate (Front)",
+      "tarkov_dev_blunt_throughput": 0.24,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "654a4dea7c17dec2f50cc86a",
+      "name": "6B12 ballistic plates (Front)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f9d5900d62bcd2e02407c",
+      "name": "AR500 Legacy Plate ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fad8c498d1b7e3e071da0",
+      "name": "Monoclete level III PE ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.26,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fb21fa0dce000a2020f7c",
+      "name": "NewSphereTech level III ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.27,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fb0bd7c2d57afe200c0dc",
+      "name": "SPRTN Elaphros ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.3,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f9fa0498d1b7e3e071d98",
+      "name": "SPRTN Omega ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa25e94b480b8a500c0e0",
+      "name": "Kiba Arms Titan ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.14,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656efd66034e8e01c407f35c",
+      "name": "6B13 custom ballistic plates (Back)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "657b22485f444d6dff0c6c2f",
+      "name": "6B23-2 ballistic plate (Back)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f603f94b480b8a500c0d6",
+      "name": "6B33 ballistic plate (Front)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa0fb498d1b7e3e071d9c",
+      "name": "Global Armor's Steel ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "655746010177119f4a097ff7",
+      "name": "SAPI level III+ ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.3,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "6557458f83942d705f0c4962",
+      "name": "SSAPI level III+ ballistic plate (Side)",
+      "tarkov_dev_blunt_throughput": 0.3,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa53d94b480b8a500c0e4",
+      "name": "TallCom Guardian ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa8d700d62bcd2e024084",
+      "name": "Cult Locust ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.14,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fae5f7c2d57afe200c0d7",
+      "name": "GAC 3s15m ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.26,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f611f94b480b8a500c0db",
+      "name": "Granit 4 ballistic plate (Front)",
+      "tarkov_dev_blunt_throughput": 0.28,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656efaf54772930db4031ff5",
+      "name": "Granit 4 ballistic plates (Back)",
+      "tarkov_dev_blunt_throughput": 0.29,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "65573fa5655447403702a816",
+      "name": "Granit Br4 ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.28,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f664200d62bcd2e024077",
+      "name": "Korund-VM ballistic plates (Front)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "657b2797c3dbcb01d60c35ea",
+      "name": "Korund-VM ballistic plate (Back)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "654a4f8bc721968a4404ef18",
+      "name": "Korund-VM ballistic plate (Side)",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f66b5c6baea13cd07e108",
+      "name": "Korund-VM-K ballistic plates (Front)",
+      "tarkov_dev_blunt_throughput": 0.29,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "657b28d25f444d6dff0c6c77",
+      "name": "Korund-VM-K ballistic plate (Back)",
+      "tarkov_dev_blunt_throughput": 0.29,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa61e94b480b8a500c0e8",
+      "name": "NESCO 4400-SA-MC ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.22,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "64afdcb83efdfea28601d041",
+      "name": "ESAPI level IV ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.3,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "64afdb577bb3bfe8fe03fd1d",
+      "name": "ESBI level IV ballistic plate (Side)",
+      "tarkov_dev_blunt_throughput": 0.3,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656faf0ca0dce000a2020f77",
+      "name": "GAC 4sss2 ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.26,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa99800d62bcd2e024088",
+      "name": "Cult Termite ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.14,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656f63c027aed95beb08f62c",
+      "name": "Granit 4RS ballistic plate (Front)",
+      "tarkov_dev_blunt_throughput": 0.28,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "654a4a964b446df1ad03f192",
+      "name": "Granit 4RS ballistic plates (Back)",
+      "tarkov_dev_blunt_throughput": 0.29,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "64afc71497cf3a403c01ff38",
+      "name": "Granit Br5 ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.28,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "64afd81707e2cf40e903a316",
+      "name": "Granit ballistic plate (Side)",
+      "tarkov_dev_blunt_throughput": 0.28,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fa76500d62bcd2e024080",
+      "name": "Kiba Arms Steel ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.18,
+      "status": "unconfirmed-single-source"
+    },
+    {
+      "id": "656fafe3498d1b7e3e071da4",
+      "name": "KITECO SC-IV SA ballistic plate",
+      "tarkov_dev_blunt_throughput": 0.26,
+      "status": "unconfirmed-single-source"
+    }
+  ],
+  "excluded_upstream_ammo": [
+    {
+      "id": "5656eb674bdc2d35148b457c",
+      "name_en": "40mm VOG-25 grenade",
+      "name_zh": "40毫米VOG-25榴弹",
+      "caliber": "Caliber40mmRU",
+      "damage": 199,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5ede4739e0350d05467f73e8",
+      "name_en": "40x46mm M406 (HE) grenade",
+      "name_zh": "40x46毫米 M406(HE)",
+      "caliber": "Caliber40x46",
+      "damage": 199,
+      "penetration_power": 1,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5ede47405b097655935d7d16",
+      "name_en": "40x46mm M441 (HE) grenade",
+      "name_zh": "40x46毫米 M441(HE)",
+      "caliber": "Caliber40x46",
+      "damage": 199,
+      "penetration_power": 1,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5ede474b0c226a66f5402622",
+      "name_en": "40x46mm M381 (HE) grenade",
+      "name_zh": "40x46毫米 M381(HE)",
+      "caliber": "Caliber40x46",
+      "damage": 199,
+      "penetration_power": 1,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5ede475339ee016e8c534742",
+      "name_en": "40x46mm M576 (MP-APERS) grenade",
+      "name_zh": "40x46毫米 M576(MP-APERS)",
+      "caliber": "Caliber40x46",
+      "damage": 160,
+      "penetration_power": 5,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5ede475b549eed7c6d5c18fb",
+      "name_en": "40x46mm M386 (HE) grenade",
+      "name_zh": "40x46毫米 M386(HE)",
+      "caliber": "Caliber40x46",
+      "damage": 199,
+      "penetration_power": 1,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "5f0c892565703e5c461894e9",
+      "name_en": "40x46mm M433 (HEDP) grenade",
+      "name_zh": "40x46毫米 M433 (HEDP)",
+      "caliber": "Caliber40x46",
+      "damage": 199,
+      "penetration_power": 1,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "62389aaba63f32501b1b444f",
+      "name_en": "26x75mm flare cartridge (Green)",
+      "name_zh": "26x75 毫米照明信号弹（绿色）",
+      "caliber": "Caliber26x75",
+      "damage": 37,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "62389ba9a63f32501b1b4451",
+      "name_en": "26x75mm flare cartridge (Red)",
+      "name_zh": "26x75 毫米照明信号弹（红色）",
+      "caliber": "Caliber26x75",
+      "damage": 37,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "62389bc9423ed1685422dc57",
+      "name_en": "26x75mm flare cartridge (White)",
+      "name_zh": "26x75 毫米照明信号弹（白色）",
+      "caliber": "Caliber26x75",
+      "damage": 37,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "62389be94d5d474bf712e709",
+      "name_en": "26x75mm flare cartridge (Yellow)",
+      "name_zh": "26x75燃烧照明信号弹（黄色）",
+      "caliber": "Caliber26x75",
+      "damage": 37,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "635267f063651329f75a4ee8",
+      "name_en": "26x75mm flare cartridge (Acid Green)",
+      "name_zh": "26x75 毫米照明信号弹（酸绿）",
+      "caliber": "Caliber26x75",
+      "damage": 37,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "6601546f86889319850bd566",
+      "name_en": "20x1mm disk",
+      "name_zh": "20x1毫米塑料片",
+      "caliber": "Caliber20x1mm",
+      "damage": 1,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "66d97834d2985e11480d5c1e",
+      "name_en": "Signal flare (Blue)",
+      "name_zh": "信号弹（蓝）",
+      "caliber": "Caliber26x75",
+      "damage": 40,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    },
+    {
+      "id": "675ea4891b2579e8fe0250aa",
+      "name_en": "Signal flare (New Year)",
+      "name_zh": "信号弹（新年）",
+      "caliber": "Caliber26x75",
+      "damage": 40,
+      "penetration_power": 0,
+      "reason": "Non-ballistic / grenade / flare / toy disk outside firearm armor penetration scope"
+    }
+  ],
+  "excluded_helmet_addon_plates": [
+    {
+      "id": "5c0e66e2d174af02a96252f4",
+      "name_en": "Velocity Systems SLAAP Plate (Tan)",
+      "name_zh": "Ops-Core SLAAP 附加防弹板（黄褐色）",
+      "armor_class": 5,
+      "durability": 30,
+      "material": "UHMWPE",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "5ea18c84ecf1982c7712d9a2",
+      "name_en": "Diamond Age Bastion helmet armor plate",
+      "name_zh": "Bastion 头盔附加装甲",
+      "armor_class": 6,
+      "durability": 40,
+      "material": "Ceramic",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a8433e8cd06047e8e0ad363",
+      "name_en": "DevTac Ronin Crown Plate",
+      "name_zh": "DevTac 浪人头盔头甲",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a8433f15917e01c560716fc",
+      "name_en": "DevTac Ronin Reinforced Crown Plate",
+      "name_zh": "DevTac 浪人头盔增强型头甲",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845d18cd06047e8e0ad377",
+      "name_en": "DevTac Ronin Crown Plate (Raptor)",
+      "name_zh": "DevTac 浪人头盔头甲（猛禽）",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845d2adc351247420fd2fe",
+      "name_en": "DevTac Ronin Crown Plate (Prototype)",
+      "name_zh": "DevTac 浪人头盔头甲（试作机）",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845d4013c5fb027c0768b2",
+      "name_en": "DevTac Ronin Crown Plate (Olive)",
+      "name_zh": "DevTac 浪人头盔头甲（橄榄色）",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845d94dc8388b0e609e16e",
+      "name_en": "DevTac Ronin Crown Plate (Olive Drab)",
+      "name_zh": "DevTac 浪人头盔头甲（橄榄绿）",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845db3cd06047e8e0ad37c",
+      "name_en": "DevTac Ronin Crown Plate (Plague)",
+      "name_zh": "DevTac 浪人头盔头甲（瘟疫）",
+      "armor_class": 3,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845dce7d4cbd3ee50a191b",
+      "name_en": "DevTac Ronin Reinforced Crown Plate (Raptor)",
+      "name_zh": "DevTac 浪人头盔增强型头甲（猛禽）",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845ddeeaa1d4d30d038f6d",
+      "name_en": "DevTac Ronin Reinforced Crown Plate (Prototype)",
+      "name_zh": "DevTac 浪人头盔增强型头甲（试作机）",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845ded7d4cbd3ee50a191f",
+      "name_en": "DevTac Ronin Reinforced Crown Plate (Olive)",
+      "name_zh": "DevTac 浪人头盔增强型头甲（橄榄色）",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845e00eaa1d4d30d038f71",
+      "name_en": "DevTac Ronin Reinforced Crown Plate (Olive Drab)",
+      "name_zh": "DevTac 浪人头盔增强型头甲（橄榄绿）",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    },
+    {
+      "id": "6a845e117d4cbd3ee50a1923",
+      "name_en": "DevTac Ronin Reinforced Crown Plate (Plague)",
+      "name_zh": "DevTac 浪人头盔增强型头甲（瘟疫）",
+      "armor_class": 4,
+      "durability": 14,
+      "material": "Aramid",
+      "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
+    }
+  ],
+  "formula_boundary": "Verified game data does not prove the community armor penetration formula matches EFT server code; calculation formulas were not modified."
+}
