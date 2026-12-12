@@ -6,8 +6,11 @@ import android.os.Bundle
 import android.content.res.Configuration
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.HelpOutline
@@ -30,9 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -40,6 +47,8 @@ import androidx.core.view.WindowCompat
 import androidx.window.core.layout.WindowSizeClass
 import com.eftcalculator.data.AmmoEntity
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -65,106 +74,289 @@ private fun warningText(value: String) = text(value, mapOf(
     "All pellets hit this same chosen armor path; no spread or partial-hit selection." to "全部弹丸命中所选护甲路径，未模拟散布或部分命中。"
 )[value] ?: value)
 
+private data class CatalogMeta(
+    val version: String = "wiki-reviewed",
+    val gameVersion: String = "1.3.5.1.48982",
+    val reviewedAt: String = "2026-12-13",
+    val ammoCount: Int = 0,
+    val armorCount: Int = 0,
+    val conflictCount: Int = 0,
+    val reportPath: String = "docs/AUDIT_2026-12-13.md",
+)
+
+private fun loadCatalogMeta(context: Context): CatalogMeta = runCatching {
+    val root = JSONObject(context.assets.open("catalog.json").bufferedReader().use { it.readText() })
+    val latest = root.optJSONObject("audit")?.optJSONObject("latest_refresh")
+    CatalogMeta(
+        version = root.optString("version", "wiki-reviewed"),
+        gameVersion = latest?.optString("game_version").takeUnless { it.isNullOrBlank() } ?: "1.3.5.1.48982",
+        reviewedAt = latest?.optString("reviewed_at").takeUnless { it.isNullOrBlank() } ?: "2026-12-13",
+        ammoCount = root.optJSONArray("ammo")?.length() ?: 0,
+        armorCount = root.optJSONArray("armor")?.length() ?: 0,
+        conflictCount = root.optJSONArray("conflicts")?.length() ?: 0,
+        reportPath = latest?.optString("report").takeUnless { it.isNullOrBlank() } ?: "docs/AUDIT_2026-12-13.md",
+    )
+}.getOrDefault(CatalogMeta())
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EftCalculatorApp(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     val ammo by vm.ammo.collectAsState()
     val favorites by vm.favorites.collectAsState()
+    val lastSync by vm.lastSync.collectAsState()
+    val query by vm.query.collectAsState()
     var destination by rememberSaveable { mutableIntStateOf(0) }
     var search by rememberSaveable { mutableStateOf(false) }
     var armor by rememberSaveable { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     var dataInfo by remember { mutableStateOf(false) }
-    val wide = currentWindowAdaptiveInfo().windowSizeClass
-        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme(primary = Color(0xFFF0C36A), surface = Color(0xFF171C21)) else lightColorScheme(primary = Color(0xFF775A18))) {
+    var compareCaliber by rememberSaveable { mutableStateOf("") }
+    var compareSortByPen by rememberSaveable { mutableStateOf(true) }
+    val context = LocalContext.current
+    val catalogMeta = remember { loadCatalogMeta(context) }
+    val config = LocalConfiguration.current
+    val sizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val wide = sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) ||
+        (config.orientation == Configuration.ORIENTATION_LANDSCAPE && config.screenWidthDp >= 560)
+    val compactHeight = config.screenHeightDp < 480
+    val navItems = listOf(
+        Triple(R.string.nav_quick, Icons.Default.Calculate, 0),
+        Triple(R.string.nav_compare, Icons.Default.Compare, 1),
+        Triple(R.string.nav_favorites, Icons.Default.Favorite, 2),
+    )
+    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme(primary = Color(0xFFEBC26A), surface = Color(0xFF131820), background = Color(0xFF0D1116)) else lightColorScheme(primary = Color(0xFF775A18))) {
         Scaffold(topBar = {
-            TopAppBar(title = { Text("EFT Calculator", fontWeight = FontWeight.Bold) }, actions = {
-                IconButton(onClick = { search = true }) { Icon(Icons.Default.Search, stringResource(R.string.search)) }
-                IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.menu)) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.sync_data)) }, onClick = { vm.syncNow(); menu = false; dataInfo = true })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.settings_data)) }, onClick = { dataInfo = true; menu = false })
-                }
-            })
+            TopAppBar(
+                expandedHeight = if (compactHeight) 48.dp else TopAppBarDefaults.TopAppBarExpandedHeight,
+                title = { Text("EFT Calculator", fontWeight = FontWeight.Bold, fontSize = if (compactHeight) 18.sp else 22.sp) },
+                actions = {
+                    IconButton(onClick = { search = true }) { Icon(Icons.Default.Search, stringResource(R.string.search)) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.menu)) }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.sync_data)) }, onClick = { vm.syncNow(); menu = false; dataInfo = true })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.settings_data)) }, onClick = { dataInfo = true; menu = false })
+                    }
+                },
+            )
         }, bottomBar = {
-            NavigationBar {
-                listOf(Triple(R.string.nav_quick, Icons.Default.Calculate, 0), Triple(R.string.nav_compare, Icons.Default.Compare, 1),
-                    Triple(R.string.nav_favorites, Icons.Default.Favorite, 2)).forEach { (label, icon, index) ->
-                    NavigationBarItem(selected = destination == index, onClick = { destination = index },
-                        icon = { Icon(icon, stringResource(label)) }, label = { Text(stringResource(label)) })
+            if (!wide) {
+                NavigationBar {
+                    navItems.forEach { (label, icon, index) ->
+                        NavigationBarItem(selected = destination == index, onClick = { destination = index },
+                            icon = { Icon(icon, stringResource(label)) }, label = { Text(stringResource(label)) })
+                    }
                 }
             }
         }) { padding ->
-            if (destination == 0) {
-                if (wide) Row(Modifier.padding(padding).fillMaxSize().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(0.42f).fillMaxHeight().verticalScroll(rememberScrollState())) {
-                        Inputs(state, vm, { search = true }, { armor = true })
-                    }
-                    Column(Modifier.weight(0.58f).fillMaxHeight().verticalScroll(rememberScrollState())) { Results(state, vm::simulate) }
-                } else LazyColumn(Modifier.padding(padding).fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    item {
-                        Card(Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(12.dp)) {
-                                Text(text("First-trigger penetration · expected total damage", "首发穿透率 · 首发期望总伤害"), fontSize = 12.sp)
-                                Text(state.result?.let { "${percent(it.penetration)} · ${number(it.healthDamage + it.bluntDamage)}" } ?: "—",
-                                    style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+            val content: @Composable (Modifier) -> Unit = { contentModifier ->
+                if (destination == 0) {
+                    if (wide) Row(
+                        contentModifier.padding(horizontal = if (compactHeight) 8.dp else 12.dp, vertical = if (compactHeight) 4.dp else 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(if (compactHeight) 8.dp else 12.dp),
+                    ) {
+                        Column(Modifier.weight(if (compactHeight) 0.49f else 0.45f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                            Inputs(state, vm, { search = true }, { armor = true }, compact = compactHeight)
+                        }
+                        Column(Modifier.weight(if (compactHeight) 0.51f else 0.55f).fillMaxHeight().verticalScroll(rememberScrollState())) {
+                            Results(state, vm::simulate, compact = compactHeight)
+                        }
+                    } else LazyColumn(contentModifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        item {
+                            OutlinedCard(Modifier.fillMaxWidth()) {
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(text("First-shot penetration", "首发穿透率"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(state.result?.let { percent(it.penetration) } ?: "—",
+                                            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                    }
+                                    Column(horizontalAlignment = Alignment.End) {
+                                        Text(text("1st dmg / 3-shot pen", "首发伤 / 前3发穿透"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(state.result?.let { "${number(it.healthDamage + it.bluntDamage)} · ${percent(it.threeShot)}" } ?: "—",
+                                            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
                             }
                         }
+                        item { Inputs(state, vm, { search = true }, { armor = true }) }
+                        item { Results(state, vm::simulate) }
                     }
-                    item { Inputs(state, vm, { search = true }, { armor = true }) }
-                    item { Results(state, vm::simulate) }
-                }
-            } else LazyColumn(Modifier.padding(padding).fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { Text(if (destination == 1) text("Ammo data comparison (not penetration probabilities)", "\u5f39\u836f\u6570\u636e\u5bf9\u6bd4\uff08\u975e\u7a7f\u900f\u6982\u7387\uff09") else stringResource(R.string.nav_favorites)) }
-                items(if (destination == 1) ammo else favorites, key = { it.id }) { item ->
-                    AmmoRow(item) { vm.selectAmmo(item); destination = 0 }
+                } else {
+                    val baseList = if (destination == 1) ammo else favorites
+                    val calibers = remember(ammo) { ammo.map { displayCaliber(it.caliber) }.distinct().sorted() }
+                    val filtered = remember(baseList, destination, compareCaliber, compareSortByPen) {
+                        val byCaliber = if (destination == 1 && compareCaliber.isNotEmpty()) {
+                            baseList.filter { caliberMatches(it.caliber, compareCaliber) }
+                        } else baseList
+                        if (destination == 1) {
+                            if (compareSortByPen) byCaliber.sortedWith(compareByDescending<AmmoEntity> { it.penetrationPower }.thenByDescending { it.damage })
+                            else byCaliber.sortedWith(compareByDescending<AmmoEntity> { it.damage * it.projectileCount }.thenByDescending { it.penetrationPower })
+                        } else byCaliber
+                    }
+                    LazyColumn(contentModifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    if (destination == 1) text("Ammo data comparison (not penetration probabilities)", "弹药数据对比（非穿透概率）")
+                                    else stringResource(R.string.nav_favorites),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                if (destination == 1) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                                        FilterChip(selected = compareSortByPen, onClick = { compareSortByPen = true }, label = { Text(text("Sort: Pen", "穿深降序")) })
+                                        FilterChip(selected = !compareSortByPen, onClick = { compareSortByPen = false }, label = { Text(text("Sort: Damage", "伤害降序")) })
+                                        FilterChip(selected = compareCaliber.isEmpty(), onClick = { compareCaliber = "" }, label = { Text(text("All", "全部")) })
+                                        calibers.take(10).forEach { cal ->
+                                            FilterChip(selected = compareCaliber == cal, onClick = { compareCaliber = if (compareCaliber == cal) "" else cal }, label = { Text(cal) })
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        items(filtered, key = { it.id }) { item ->
+                            AmmoRow(item, highlighted = item.id == state.selectedAmmo?.id) { vm.selectAmmo(item); destination = 0 }
+                        }
+                    }
                 }
             }
+            if (wide) {
+                Row(Modifier.padding(padding).fillMaxSize()) {
+                    NavigationRail(modifier = Modifier.fillMaxHeight().width(if (compactHeight) 68.dp else 80.dp)) {
+                        navItems.forEach { (label, icon, index) ->
+                            NavigationRailItem(
+                                selected = destination == index,
+                                onClick = { destination = index },
+                                icon = { Icon(icon, stringResource(label)) },
+                                label = { Text(stringResource(label), fontSize = if (compactHeight) 11.sp else 12.sp, maxLines = 1) },
+                            )
+                        }
+                    }
+                    VerticalDivider()
+                    content(Modifier.weight(1f).fillMaxHeight())
+                }
+            } else {
+                content(Modifier.padding(padding).fillMaxSize())
+            }
         }
-        if (search) AmmoPicker(ammo, vm.query.value, { vm.query.value = it }, { vm.selectAmmo(it); search = false }, { search = false })
+        if (search) AmmoPicker(ammo, query, { vm.query.value = it }, { vm.selectAmmo(it); search = false }, { search = false })
         if (armor) ArmorEditor(state.armor, vm, { armor = false })
-        if (dataInfo) AlertDialog(onDismissRequest = { dataInfo = false }, confirmButton = { TextButton(onClick = { dataInfo = false }) { Text(text("Close", "关闭")) } },
-            title = { Text(stringResource(R.string.settings_data)) }, text = { Text(text(
-                "Item identities reviewed 2026-10-25. Three source conflicts remain documented; damage/wear values were retained. Live sync retains offline data on failure. Exact item-ID icons. Community armor model. See docs/AUDIT_2026-10-25.md.",
-                "物品身份核对日期：2026-10-25。已记录三项来源冲突，未擅自覆盖伤害等数值。同步失败保留离线数据。图片按物品 ID 绑定。护甲模型为社区近似，未证实与当前服务器完全一致。详见 docs/AUDIT_2026-10-25.md。")) })
+        if (dataInfo) {
+            val syncText = if (lastSync > 0L) SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(lastSync))
+            else text("Bundled catalog only", "仅使用内置核验目录")
+            AlertDialog(
+                onDismissRequest = { dataInfo = false },
+                confirmButton = { TextButton(onClick = { dataInfo = false }) { Text(text("Close", "关闭")) } },
+                title = { Text(stringResource(R.string.settings_data)) },
+                text = {
+                    Text(
+                        text(
+                            "PvP regular catalog ${catalogMeta.version} (EFT ${catalogMeta.gameVersion}), reviewed ${catalogMeta.reviewedAt}. " +
+                                "${catalogMeta.ammoCount} ammo & ${catalogMeta.armorCount} plates with exact item-ID icons. " +
+                                "${catalogMeta.conflictCount} documented source notes/conflicts retained without guessing. " +
+                                "Last online sync: $syncText. Online refresh retains the last valid database on failure. " +
+                                "Ballistics uses a community approximation. See ${catalogMeta.reportPath}.",
+                            "PvP 正式版目录 ${catalogMeta.version}（游戏版本 ${catalogMeta.gameVersion}），核验日期：${catalogMeta.reviewedAt}。" +
+                                "共 ${catalogMeta.ammoCount} 种弹药与 ${catalogMeta.armorCount} 块插板，图片按物品 ID 绑定。" +
+                                "已记录 ${catalogMeta.conflictCount} 项来源差异/冲突，未猜测覆盖。最近在线同步：$syncText。" +
+                                "联网刷新失败时保留上次可用版本。护甲模型为社区近似，详见 ${catalogMeta.reportPath}。",
+                        ),
+                    )
+                },
+            )
+        }
     }
 }
 
 @Composable
-private fun Inputs(state: CalculatorState, vm: MainViewModel, onSearch: () -> Unit, onArmor: () -> Unit) {
+private fun Inputs(state: CalculatorState, vm: MainViewModel, onSearch: () -> Unit, onArmor: () -> Unit, compact: Boolean = false) {
     var advanced by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val armorCatalog = remember { loadArmor(context) }
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.query_parameters), style = MaterialTheme.typography.titleLarge)
-            Button(onClick = onSearch, modifier = Modifier.fillMaxWidth()) { Text(state.selectedAmmo?.let { "${it.shortName} | ${it.caliber}" } ?: stringResource(R.string.choose_ammo)) }
-            state.selectedAmmo?.let { item ->
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ItemIcon(item.id.removePrefix("custom-"), "ammo", item.name)
-                    Text(item.displayName(), modifier = Modifier.weight(1f))
+    val cardPad = if (compact) 8.dp else 12.dp
+    val gap = if (compact) 6.dp else 10.dp
+    val iconSize = if (compact) 34.dp else 46.dp
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(cardPad), verticalArrangement = Arrangement.spacedBy(gap)) {
+            Text(stringResource(R.string.query_parameters), style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                tonalElevation = 1.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth().clickable(onClick = onSearch),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
+                ) {
+                    val item = state.selectedAmmo
+                    if (item != null) {
+                        ItemIcon(item.id.removePrefix("custom-"), "ammo", item.name, size = iconSize)
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "${item.shortName} · ${displayCaliber(item.caliber)}",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = if (compact) 13.sp else 15.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text("DMG ${number(item.damage)} · PEN ${number(item.penetrationPower)} · AD ${number(item.armorDamagePercent)}%", "伤 ${number(item.damage)} · 穿 ${number(item.penetrationPower)} · 甲伤 ${number(item.armorDamagePercent)}%"),
+                                fontSize = if (compact) 10.5.sp else 12.sp,
+                                lineHeight = if (compact) 14.sp else 16.sp,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (item.projectileCount > 1) {
+                                Text(text("${item.projectileCount} pellets (all hit path)", "×${item.projectileCount} 弹丸（全命中同一路径）"), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    } else {
+                        Text(stringResource(R.string.choose_ammo), modifier = Modifier.weight(1f))
+                    }
+                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(if (compact) 18.dp else 24.dp))
                 }
-                Text(text("Damage ${number(item.damage)} | Pen ${number(item.penetrationPower)} | Armor damage ${number(item.armorDamagePercent)}%", "伤害 ${number(item.damage)} | 穿深 ${number(item.penetrationPower)} | 甲伤 ${number(item.armorDamagePercent)}%"))
-                if (item.projectileCount > 1) Text(text("${item.projectileCount} projectiles per trigger; ALL hit the same path.", "每发 ${item.projectileCount} 颗弹丸，全部命中同一路径。"), fontSize = 12.sp)
             }
-            Button(onClick = onArmor, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.armor_layers) + " (${state.armor.size})") }
-            state.armor.forEachIndexed { i, layer ->
-                val known = armorCatalog.firstOrNull { it.id == layer.itemId }
-                val label = if (known != null && layer.name in listOf(known.nameEn, known.nameZh, "SAPI level III+ ballistic plate")) text(known.nameEn, known.nameZh) else layer.name
-                if (i > 0) Text("↓", color = MaterialTheme.colorScheme.primary)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ItemIcon(layer.itemId, "armor", layer.name)
-                    Column(Modifier.weight(1f)) {
-                        Text("${i + 1}. ${if (layer.enabled) "" else text("[Disabled] ", "[已停用] ")}$label", fontWeight = FontWeight.Bold)
-                        Text(text("Class ${layer.armorClass}", "${layer.armorClass} 级") + " | ${materialName(layer.material)} | ${number(layer.durability.toDouble())}/${number(layer.repairedMaximum.toDouble())} " + text("(original ${number(layer.maximum.toDouble())})", "（出厂 ${number(layer.maximum.toDouble())}）"), fontSize = 12.sp)
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                tonalElevation = 1.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth().clickable(onClick = onArmor),
+            ) {
+                Column(Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 6.dp else 10.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(stringResource(R.string.armor_layers) + " (${state.armor.size})", fontWeight = FontWeight.SemiBold, fontSize = if (compact) 12.sp else 13.sp)
+                        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(if (compact) 18.dp else 24.dp))
+                    }
+                    state.armor.forEachIndexed { i, layer ->
+                        val known = armorCatalog.firstOrNull { it.id == layer.itemId }
+                        val label = if (known != null && layer.name in listOf(known.nameEn, known.nameZh, "SAPI level III+ ballistic plate")) text(known.nameEn, known.nameZh) else layer.name
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ItemIcon(layer.itemId, "armor", layer.name, size = iconSize)
+                            Column(Modifier.weight(1f)) {
+                                Text("${i + 1}. ${if (layer.enabled) "" else text("[Disabled] ", "[已停用] ")}$label", fontWeight = FontWeight.Medium, fontSize = if (compact) 12.sp else 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(text("C${layer.armorClass}", "${layer.armorClass}级") + " · ${materialName(layer.material)} · ${number(layer.durability.toDouble())}/${number(layer.repairedMaximum.toDouble())}", fontSize = if (compact) 10.5.sp else 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
                     }
                 }
             }
-            Text(stringResource(R.string.burst_value, state.shots))
-            Slider(value = state.shots.toFloat(), onValueChange = { vm.updateConditions(shots = it.roundToInt().coerceIn(1, 20)) }, valueRange = 1f..20f, steps = 18)
-            TextButton(onClick = { advanced = !advanced }) { Text(if (advanced) text("Hide advanced settings", "收起专业参数") else text("Body part, distance and reset settings", "命中部位、距离与重置设置")) }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(stringResource(R.string.burst_value, state.shots), fontSize = if (compact) 12.sp else 13.sp)
+                Text("${state.shots}", fontWeight = FontWeight.Bold, fontSize = if (compact) 13.sp else 14.sp, color = MaterialTheme.colorScheme.primary)
+            }
+            Slider(
+                value = state.shots.toFloat(),
+                onValueChange = { vm.updateConditions(shots = it.roundToInt().coerceIn(1, 20)) },
+                valueRange = 1f..20f,
+                steps = 18,
+                modifier = if (compact) Modifier.height(28.dp) else Modifier,
+            )
+            TextButton(onClick = { advanced = !advanced }, contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) {
+                Text(if (advanced) text("Hide advanced settings", "收起专业参数") else text("Body part, distance and reset settings", "命中部位、距离与重置设置"), fontSize = if (compact) 12.sp else 14.sp)
+            }
             if (advanced) {
             TextButton(onClick = vm::toggleFavorite, enabled = state.selectedAmmo != null) { Text(stringResource(R.string.toggle_favorite)) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -186,26 +378,60 @@ private fun Inputs(state: CalculatorState, vm: MainViewModel, onSearch: () -> Un
 }
 
 @Composable
-private fun Results(state: CalculatorState, onSimulate: () -> Unit) {
+private fun MetricTile(label: String, value: String, modifier: Modifier = Modifier, compact: Boolean = false) {
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.small,
+        tonalElevation = 1.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(horizontal = if (compact) 8.dp else 10.dp, vertical = if (compact) 5.dp else 8.dp)) {
+            Text(label, fontSize = if (compact) 10.sp else 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(value, fontSize = if (compact) 15.sp else 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun Results(state: CalculatorState, onSimulate: () -> Unit, compact: Boolean = false) {
     val r = state.result
     var details by rememberSaveable { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.first_shot_all_armor))
-            Text(r?.let { percent(it.penetration) } ?: "\u2014", fontSize = 48.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    val cardPad = if (compact) 8.dp else 12.dp
+    val gap = if (compact) 6.dp else 10.dp
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(cardPad), verticalArrangement = Arrangement.spacedBy(gap)) {
+            Text(stringResource(R.string.first_shot_all_armor), fontSize = if (compact) 11.sp else 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                r?.let { percent(it.penetration) } ?: "\u2014",
+                fontSize = if (compact) 32.sp else 44.sp,
+                lineHeight = if (compact) 36.sp else 48.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             if (state.calculating) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (r == null) Text(if (state.calculating) stringResource(R.string.calculating) else stringResource(R.string.choose_ammo_auto))
             else {
-                Text(text("First-trigger expected flesh / blunt damage", "\u9996\u53d1\u671f\u671b\u8089\u4f24 / \u949d\u4f24") + ": ${number(r.healthDamage)} / ${number(r.bluntDamage)}")
-                Text(text("Flesh damage conditional on penetration (all penetrating pellets)", "\u6210\u529f\u7a7f\u900f\u65f6\u7684\u8089\u4f24\u5408\u8ba1\uff08\u542b\u5168\u90e8\u7a7f\u900f\u5f39\u4e38\uff09") + ": ${r.conditionalDamage?.let(::number) ?: "—"}")
-                Text(text("At least one penetration in first ${minOf(3, state.shots)} triggers", "\u524d ${minOf(3, state.shots)} \u53d1\u81f3\u5c11\u4e00\u6b21\u7a7f\u900f") + ": ${percent(r.threeShot)}")
-                Text(text("Entire burst expected damage", "\u6574\u8f6e\u603b\u4f24\u5bb3\u671f\u671b") + ": ${number(r.burstDamage)}")
-                Text(if (r.samples == 0) text("Exact single-projectile expectation", "\u5355\u5f39\u4e38\u89e3\u6790\u671f\u671b") else text("${r.samples} samples; 95% CI ${percent(r.intervalLow)} - ${percent(r.intervalHigh)}", "抽样 ${r.samples} 次；95% 置信区间 ${percent(r.intervalLow)} - ${percent(r.intervalHigh)}"))
-                Text(text("Community model uncertainty is NOT included in the sampling interval.", "\u62bd\u6837\u533a\u95f4\u4e0d\u5305\u542b\u6e38\u620f\u6a21\u578b\u7684\u4e0d\u786e\u5b9a\u6027\u3002"), fontSize = 12.sp)
-                TextButton(onClick = { details = !details }) { Text(if (details) text("Hide detailed charts and layers", "收起图表与分层详情") else text("Show charts and layer details", "展开图表与分层详情")) }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)) {
+                    MetricTile(text("First ${minOf(3, state.shots)}-shot pen", "前 ${minOf(3, state.shots)} 发穿透"), percent(r.threeShot), Modifier.weight(1f), compact)
+                    MetricTile(text("Burst expected dmg", "整轮期望伤"), number(r.burstDamage), Modifier.weight(1f), compact)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)) {
+                    MetricTile(text("1st flesh / blunt", "首发肉伤 / 钝伤"), "${number(r.healthDamage)} / ${number(r.bluntDamage)}", Modifier.weight(1f), compact)
+                    MetricTile(text("On-pen flesh dmg", "击穿时肉伤"), r.conditionalDamage?.let(::number) ?: "—", Modifier.weight(1f), compact)
+                }
+                Text(
+                    if (r.samples == 0) text("Exact single-projectile expectation", "单弹丸解析期望")
+                    else text("${r.samples} samples · 95% CI ${percent(r.intervalLow)} - ${percent(r.intervalHigh)}", "抽样 ${r.samples} 次 · 95% 区间 ${percent(r.intervalLow)} - ${percent(r.intervalHigh)}"),
+                    fontSize = if (compact) 10.sp else 11.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                TextButton(onClick = { details = !details }, contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) {
+                    Text(if (details) text("Hide detailed charts and layers", "收起图表与分层详情") else text("Show charts and layer details", "展开图表与分层详情"), fontSize = if (compact) 12.sp else 14.sp)
+                }
                 if (details) {
-                Text("${r.rulesetVersion}\n${r.dataVersion}", fontSize = 11.sp)
+                Text(text("Community model uncertainty is NOT included in the sampling interval.", "抽样区间不包含游戏模型的不确定性。"), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${r.rulesetVersion} · ${r.dataVersion}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(text("Per-trigger penetration (%)", "\u9010\u53d1\u7a7f\u900f\u6982\u7387 (%)"))
                 LineChart(listOf(r.burst.map { it.penetrationPercent }), 100.0, 1)
                 if (r.durability.firstOrNull()?.isNotEmpty() == true) {
@@ -218,10 +444,10 @@ private fun Results(state: CalculatorState, onSimulate: () -> Unit) {
                 r.layers.forEach { Text("${it.name}: ${number(it.penetrationPercent)}% | ${number(it.durabilityAfter)}", fontSize = 12.sp) }
                 Text(text("Trigger | penetration | cumulative kill probability", "\u53d1\u6570 | \u7a7f\u900f | \u7d2f\u8ba1\u81f4\u6b7b\u6982\u7387"), fontWeight = FontWeight.Bold)
                 r.burst.forEach { Text("${it.shot} | ${number(it.penetrationPercent)}% | ${it.killPercent?.let { v -> number(v) + "%" } ?: text("Not modeled", "未建模")}", fontSize = 12.sp) }
+                r.warnings.forEach { Text(warningText(it), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                r.warnings.forEach { Text(warningText(it), fontSize = 11.sp) }
             }
-            Button(onClick = onSimulate, enabled = !state.calculating && state.selectedAmmo != null) { Text(stringResource(R.string.run_monte_carlo)) }
+            OutlinedButton(onClick = onSimulate, enabled = !state.calculating && state.selectedAmmo != null) { Text(stringResource(R.string.run_monte_carlo)) }
         }
     }
 }
@@ -245,21 +471,30 @@ private fun LineChart(series: List<List<Double>>, maxY: Double, firstX: Int) {
 }
 
 @Composable
-private fun ItemIcon(id: String, kind: String, description: String) {
+private fun ItemIcon(id: String, kind: String, description: String, size: Dp = 46.dp) {
     val context = LocalContext.current
     val bitmap = remember(id, kind) { runCatching { context.assets.open("$kind-live/$id.webp").use(BitmapFactory::decodeStream) }.getOrNull() }
-    if (bitmap != null) Image(bitmap.asImageBitmap(), description, Modifier.size(46.dp))
-    else Icon(Icons.Default.HelpOutline, text("No verified item image", "\u65e0\u5df2\u6838\u5bf9\u56fe\u6807"), Modifier.size(40.dp))
+    if (bitmap != null) Image(bitmap.asImageBitmap(), description, Modifier.size(size))
+    else Icon(Icons.Default.HelpOutline, text("No verified item image", "\u65e0\u5df2\u6838\u5bf9\u56fe\u6807"), Modifier.size((size.value - 6f).coerceAtLeast(24f).dp))
 }
 
 @Composable
-private fun AmmoRow(item: AmmoEntity, onSelect: () -> Unit) {
-    OutlinedButton(onClick = onSelect, modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun AmmoRow(item: AmmoEntity, highlighted: Boolean = false, onSelect: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        tonalElevation = if (highlighted) 3.dp else 1.dp,
+        border = BorderStroke(1.dp, if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect),
+    ) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ItemIcon(item.id, "ammo", item.name)
             Column(Modifier.weight(1f)) {
-                Text(item.displayName())
-                Text("${displayCaliber(item.caliber)} | " + text("DMG", "伤害") + " ${number(item.damage)} | " + text("PEN", "穿深") + " ${number(item.penetrationPower)} | " + text("AD", "甲伤") + " ${number(item.armorDamagePercent)}% | ×${item.projectileCount}", fontSize = 11.sp)
+                Text(item.displayName(), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("${displayCaliber(item.caliber)} · " + text("AD", "甲伤") + " ${number(item.armorDamagePercent)}%" + if (item.projectileCount > 1) " · ×${item.projectileCount}" else "", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(text("PEN", "穿") + " ${number(item.penetrationPower)}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, fontSize = 13.sp)
+                Text(text("DMG", "伤") + " ${number(item.damage)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -269,14 +504,26 @@ private fun AmmoRow(item: AmmoEntity, onSelect: () -> Unit) {
 @Composable
 private fun AmmoPicker(ammo: List<AmmoEntity>, query: String, onQuery: (String) -> Unit, onSelect: (AmmoEntity) -> Unit, onDismiss: () -> Unit) {
     var caliber by remember { mutableStateOf("") }
-    val calibers = ammo.map { displayCaliber(it.caliber) }.distinct().sorted()
+    var sortByPen by remember { mutableStateOf(false) }
+    val calibers = remember(ammo) { ammo.map { displayCaliber(it.caliber) }.distinct().sorted() }
+    val shown = remember(ammo, caliber, sortByPen) {
+        val list = ammo.filter { caliberMatches(it.caliber, caliber) }
+        if (sortByPen) list.sortedWith(compareByDescending<AmmoEntity> { it.penetrationPower }.thenByDescending { it.damage }) else list
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight(0.9f).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().fillMaxHeight(0.92f).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.choose_ammo), style = MaterialTheme.typography.titleLarge)
-            TextField(value = query, onValueChange = onQuery, label = { Text(stringResource(R.string.search)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedTextField(value = query, onValueChange = onQuery, label = { Text(stringResource(R.string.search)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                FilterChip(selected = sortByPen, onClick = { sortByPen = !sortByPen }, label = { Text(text("Sort: Pen", "穿深降序")) })
+                FilterChip(selected = caliber.isEmpty(), onClick = { caliber = "" }, label = { Text(text("All", "全部")) })
+                calibers.take(10).forEach { cal ->
+                    FilterChip(selected = caliber == cal, onClick = { caliber = if (caliber == cal) "" else cal }, label = { Text(cal) })
+                }
+            }
             Selector(text("Caliber", "\u53e3\u5f84"), caliber, listOf("" to text("All calibers", "\u5168\u90e8\u53e3\u5f84")) + calibers.map { it to it }) { caliber = it }
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(ammo.filter { caliberMatches(it.caliber, caliber) }, key = { it.id }) { AmmoRow(it) { onSelect(it) } }
+                items(shown, key = { it.id }) { AmmoRow(it) { onSelect(it) } }
             }
         }
     }
