@@ -26,7 +26,7 @@ def result_summary(result: SimulationResult, shot_count: int, translate=lambda t
             "，连续命中时预计第 {expected:.1f} 发首次穿透",
             expected=expected,
         )
-    return text + "。"
+    return text + translate("。")
 
 
 def export_json(path: Path, scenario: ShotScenario, result: SimulationResult) -> None:

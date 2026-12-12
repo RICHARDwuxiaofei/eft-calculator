@@ -20,10 +20,21 @@ from PySide6.QtCore import (
     Signal,
     Slot,
 )
-from PySide6.QtGui import QFont, QFontDatabase, QIcon, QImage, QKeySequence, QShortcut
+from PySide6.QtGui import (
+    QBrush,
+    QColor,
+    QFont,
+    QFontDatabase,
+    QIcon,
+    QImage,
+    QKeySequence,
+    QPixmap,
+    QShortcut,
+)
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 from PySide6.QtWidgets import (
     QAbstractButton,
+    QAbstractItemView,
     QApplication,
     QButtonGroup,
     QCheckBox,
@@ -37,9 +48,11 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMessageBox,
     QProgressBar,
@@ -62,6 +75,7 @@ from .data import (
     ARMOR_CARRIERS,
     ARMOR_PLATES,
     ARMOR_SLOT_NAMES,
+    BUNDLED_CATALOG,
     DATA_VERSION,
     LEGACY_AMMO_IDS,
     Database,
@@ -85,31 +99,135 @@ def resource_path(*parts: str) -> Path:
 
 
 STYLE = """
-QWidget { background: #101418; color: #eef0f2; font-size: 14px; }
+QWidget { background: #0e1217; color: #e8ecf0; font-size: 13px; }
 QLabel { background: transparent; }
-QMainWindow { background: #0b0e11; }
-QFrame#card { background: #171c21; border: 1px solid #303840; border-radius: 10px; }
-QFrame#hero { background: #1d242b; border: 1px solid #bd9958; border-radius: 12px; }
-QFrame#metricCard { background: #14191e; border: 1px solid #2d363e; border-radius: 8px; }
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QListWidget, QTableWidget {
-  background: #0d1115; border: 1px solid #3b454f; border-radius: 7px; padding: 7px;
+QMainWindow, QDialog { background: #0b0f14; }
+QFrame#railSection { background: #131820; border: 1px solid #202833; border-radius: 8px; }
+QFrame#card { background: #131820; border: 1px solid #222a35; border-radius: 8px; }
+QFrame#hero { background: #151c25; border: 1px solid #353022; border-left: 3px solid #dfb45b; border-radius: 8px; }
+QFrame#metricCard { background: #131921; border: 1px solid #1f2732; border-radius: 7px; }
+QFrame#divider { background: #202833; max-height: 1px; min-height: 1px; border: none; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+  background: #0b0f14; border: 1px solid #2b3542; border-radius: 6px; padding: 5px 8px; min-height: 20px;
 }
-QPushButton { background: #252d34; border: 1px solid #46515c; border-radius: 7px; padding: 8px 11px; }
-QPushButton:hover { background: #38434d; }
-QPushButton:checked, QPushButton#primary { background: #c39b52; color: #101316; font-weight: 800; }
-QPushButton#ghost { background: transparent; border-color: #38424b; }
-QPushButton#choice { text-align: left; min-height: 36px; }
-QLabel#title { font-size: 21px; font-weight: 850; }
-QLabel#section { font-size: 16px; font-weight: 800; }
-QLabel#muted { color: #99a4ad; }
-QLabel#metric { font-size: 48px; font-weight: 900; color: #f2c86f; }
-QLabel#metricValue { font-size: 20px; font-weight: 800; }
-QTabWidget::pane { border: 1px solid #303840; border-radius: 7px; }
-QTabBar::tab { padding: 8px 15px; background: #1d2329; }
-QTabBar::tab:selected { background: #343d46; color: #efc873; }
-QProgressBar { border: 1px solid #3b424c; border-radius: 4px; text-align: center; }
-QProgressBar::chunk { background: #b89655; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border-color: #cca24e; }
+QListWidget, QTableWidget {
+  background: #0d1218; border: 1px solid #1f2732; border-radius: 6px; gridline-color: #1b222c;
+  alternate-background-color: #111720; selection-background-color: #252f3d; selection-color: #f4f6f8;
+}
+QHeaderView::section {
+  background: #131921; color: #95a2b0; border: none; border-bottom: 1px solid #252e3a;
+  padding: 6px 8px; font-weight: 700; font-size: 12px;
+}
+QTableWidget::item { padding: 4px 8px; border: none; outline: 0; }
+QTableWidget::item:selected { background: #252f3d; color: #f4f6f8; }
+QTableWidget { outline: 0; }
+QListWidget::item { padding: 6px 8px; border-bottom: 1px solid #171e27; }
+QListWidget::item:selected { background: #222c38; color: #f7f9fb; }
+QPushButton {
+  background: #1c232d; border: 1px solid #2d3744; border-radius: 6px; padding: 5px 10px;
+  color: #e4e9ee;
+}
+QPushButton:hover { background: #26303d; border-color: #414f61; }
+QPushButton:checked, QPushButton#primary {
+  background: #cca24e; border-color: #dfb45b; color: #0d1116; font-weight: 700;
+}
+QPushButton#primary:hover { background: #dab15d; }
+QPushButton#ghost { background: transparent; border: 1px solid #252f3b; color: #b7c2cd; padding: 4px 8px; }
+QPushButton#ghost:hover { background: #192029; color: #edf1f5; }
+QPushButton#link {
+  background: transparent; border: none; color: #9aa7b5; text-align: left; padding: 3px 2px;
+}
+QPushButton#link:hover { color: #e5be6d; }
+QPushButton#chip {
+  background: #161c24; border: 1px solid #28323e; border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 600;
+}
+QPushButton#chip:hover { background: #212a36; border-color: #3d4b5c; }
+QPushButton#chip:checked { background: #cca24e; border-color: #dfb45b; color: #0d1116; font-weight: 600; }
+QPushButton#layerRow {
+  background: #10151c; border: 1px solid #202833; border-radius: 6px; text-align: left; padding: 5px 8px;
+  font-size: 12px; color: #d5dce3;
+}
+QPushButton#layerRow:hover { border-color: #3c4a5b; background: #161d27; }
+QPushButton#layerRow:checked { background: #1d2633; border-color: #cca24e; color: #f4f6f8; font-weight: 700; }
+QPushButton#choice {
+  background: #11161e; border: 1px solid #28323f; border-radius: 7px; text-align: left; padding: 6px 9px;
+}
+QPushButton#choice:hover { border-color: #cca24e; background: #171e29; }
+QLabel#title { font-size: 17px; font-weight: 800; letter-spacing: 0.6px; color: #f2f5f8; }
+QLabel#section { font-size: 13px; font-weight: 700; color: #cfd7e0; }
+QLabel#muted { color: #8c99a8; font-size: 12px; }
+QLabel#metric { font-size: 42px; font-weight: 800; color: #ecc26a; }
+QLabel#metricValue { font-size: 19px; font-weight: 800; color: #f0f4f8; }
+QLabel#metricLabel { color: #8e9ba9; font-size: 11px; }
+QLabel#badge {
+  background: #1a212b; border: 1px solid #293340; border-radius: 5px; padding: 3px 7px;
+  color: #aab6c4; font-size: 11px;
+}
+QTabWidget::pane { border: none; border-top: 1px solid #202833; margin-top: -1px; }
+QTabBar::tab {
+  padding: 7px 14px; background: transparent; color: #8d9aa8; border: none;
+  border-bottom: 2px solid transparent; font-weight: 600;
+}
+QTabBar::tab:hover { color: #dfe5ec; }
+QTabBar::tab:selected { color: #ecc26a; border-bottom: 2px solid #ecc26a; }
+QProgressBar { border: 1px solid #2b3542; border-radius: 4px; text-align: center; height: 14px; background: #0b0f14; }
+QProgressBar::chunk { background: #cca24e; border-radius: 3px; }
+QSlider::groove:horizontal { height: 4px; background: #26303d; border-radius: 2px; }
+QSlider::sub-page:horizontal { background: #cca24e; border-radius: 2px; }
+QSlider::handle:horizontal {
+  background: #ecc26a; border: 1px solid #0e1217; width: 13px; height: 13px; margin: -5px 0; border-radius: 7px;
+}
+QScrollBar:vertical { background: transparent; width: 7px; margin: 2px; }
+QScrollBar::handle:vertical { background: #2b3644; border-radius: 3px; min-height: 28px; }
+QScrollBar::handle:vertical:hover { background: #435367; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+QScrollBar:horizontal { background: transparent; height: 7px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #2b3644; border-radius: 3px; min-width: 28px; }
+QScrollBar::handle:horizontal:hover { background: #435367; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
+QCheckBox { spacing: 6px; }
 """
+
+
+class NumericTableWidgetItem(QTableWidgetItem):
+    """Table cell that sorts numerically via UserRole while displaying formatted text."""
+
+    def __init__(self, text: str, sort_value: float) -> None:
+        super().__init__(text)
+        self.setData(Qt.ItemDataRole.UserRole, float(sort_value))
+        self.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+    def __lt__(self, other: QTableWidgetItem) -> bool:
+        left = self.data(Qt.ItemDataRole.UserRole)
+        right = other.data(Qt.ItemDataRole.UserRole)
+        if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+            return left < right
+        return super().__lt__(other)
+
+
+def _material_badge_icon(material: ArmorMaterial) -> QIcon:
+    """Return a real material reference image or colored swatch icon (never a '?' placeholder)."""
+    asset_map = {
+        ArmorMaterial.CERAMIC: "ceramic.png",
+        ArmorMaterial.STEEL: "steel.png",
+        ArmorMaterial.UHMWPE: "uhmwpe.png",
+        ArmorMaterial.ARAMID: "aramid.png",
+        ArmorMaterial.TITANIUM: "titanium.png",
+        ArmorMaterial.COMBINED: "combined.webp",
+    }
+    filename = asset_map.get(material)
+    if filename:
+        path = resource_path("items", "armor", filename)
+        if path.exists():
+            return QIcon(str(path))
+    swatch_colors = {
+        ArmorMaterial.ALUMINUM: "#8ca3b8",
+        ArmorMaterial.GLASS: "#7ec8d9",
+    }
+    pixmap = QPixmap(16, 16)
+    pixmap.fill(QColor(swatch_colors.get(material, "#9aa5b1")))
+    return QIcon(pixmap)
 
 
 class SyncSignals(QObject):
@@ -194,7 +312,11 @@ class MainWindow(QMainWindow):
         self._schedule_analysis()
         if database.recovery_backup:
             self.status.setText(self._t("损坏数据库已完整保存在 {path}，当前使用离线目录。", path=database.recovery_backup))
-        QTimer.singleShot(900, self._load_cached_snapshot)
+        self._startup_sync_timer = QTimer(self)
+        self._startup_sync_timer.setSingleShot(True)
+        self._startup_sync_timer.setInterval(900)
+        self._startup_sync_timer.timeout.connect(self._load_cached_snapshot)
+        self._startup_sync_timer.start()
 
     def _t(self, source: str, **values: object) -> str:
         return self.i18n.translate(source, **values)
@@ -209,7 +331,7 @@ class MainWindow(QMainWindow):
         for widget in widgets:
             if widget.windowTitle():
                 widget.setWindowTitle(self._t(widget.windowTitle()))
-            if isinstance(widget, QAbstractButton) and widget.text():
+            if isinstance(widget, QAbstractButton) and widget.text() and not widget.property("keep_label"):
                 widget.setText(self._t(widget.text()))
             if isinstance(widget, QLabel) and widget.text():
                 widget.setText(self._t(widget.text()))
@@ -254,10 +376,11 @@ class MainWindow(QMainWindow):
     def _build_ui(self) -> None:
         root = QWidget()
         outer = QVBoxLayout(root)
-        outer.setContentsMargins(12, 10, 12, 8)
+        outer.setContentsMargins(12, 8, 12, 6)
         outer.setSpacing(8)
 
         top = QHBoxLayout()
+        top.setSpacing(8)
         brand = QLabel("EFT CALCULATOR")
         brand.setObjectName("title")
         self.brand_label = brand
@@ -265,28 +388,41 @@ class MainWindow(QMainWindow):
         self.global_search = QLineEdit()
         self.global_search.setPlaceholderText("搜索弹药、简称、别名或口径  ·  Ctrl+K")
         self.global_search.setClearButtonEnabled(True)
+        self.global_search.setMaximumWidth(520)
+        self.global_search.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.global_search.textChanged.connect(self._refresh_ammo)
         self.global_search.returnPressed.connect(self._open_ammo_search)
-        outer.addWidget(self.global_search)
+        top.addWidget(self.global_search, 1)
+        top.addStretch(0)
         self.mode_button = QPushButton("快速")
+        self.mode_button.setObjectName("ghost")
         self.mode_button.setCheckable(True)
         self.mode_button.clicked.connect(self._toggle_lab)
         top.addWidget(self.mode_button)
         self.favorites_button = QPushButton("★ 收藏")
+        self.favorites_button.setObjectName("ghost")
         self.favorites_button.clicked.connect(lambda: self._open_ammo_search(favorites=True))
         top.addWidget(self.favorites_button)
         self.sync_button = QPushButton("数据 · 内置")
+        self.sync_button.setObjectName("ghost")
         self.sync_button.clicked.connect(self._sync_now)
         top.addWidget(self.sync_button)
+        self.lang_toggle_button = QPushButton("ZH / EN")
+        self.lang_toggle_button.setObjectName("ghost")
+        self.lang_toggle_button.clicked.connect(self._toggle_language)
+        top.addWidget(self.lang_toggle_button)
         settings_button = QPushButton("设置")
+        settings_button.setObjectName("ghost")
         settings_button.clicked.connect(self._show_data_settings)
         top.addWidget(settings_button)
         outer.addLayout(top)
 
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.setHandleWidth(6)
         left_scroll = QScrollArea()
         left_scroll.setWidgetResizable(True)
         left_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.input_panel = self._build_input_rail()
         left_scroll.setWidget(self.input_panel)
         left_scroll.setMinimumWidth(0)
@@ -299,41 +435,42 @@ class MainWindow(QMainWindow):
         self.results_scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.results_scroll.setWidget(self.results_panel)
         self.splitter.addWidget(self.results_scroll)
-        self.splitter.setSizes([400, 1000])
+        self.splitter.setSizes([380, 1060])
         self.splitter.setChildrenCollapsible(False)
+        self.splitter.setStretchFactor(0, 0)
         self.splitter.setStretchFactor(1, 1)
         outer.addWidget(self.splitter, 1)
 
         footer = QHBoxLayout()
+        footer.setSpacing(12)
         self.status = QLabel("就绪 · 计算结果为社区近似")
         self.status.setObjectName("muted")
         self.status.setWordWrap(True)
         footer.addWidget(self.status, 1)
-        self.data_version_label = QLabel(DATA_VERSION)
+        latest_audit = BUNDLED_CATALOG.get("audit", {}).get("latest_refresh", {})
+        game_ver = latest_audit.get("game_version", "")
+        version_text = f"PvP {game_ver} · {DATA_VERSION}" if game_ver else DATA_VERSION
+        self.data_version_label = QLabel(version_text)
         self.data_version_label.setObjectName("muted")
-        self.data_version_label.setWordWrap(True)
+        self.data_version_label.setWordWrap(False)
         footer.addWidget(self.data_version_label)
         outer.addLayout(footer)
         self.setCentralWidget(root)
         self.setStyleSheet(STYLE)
         self.search_dialog = self._build_search_dialog()
         self.armor_dialog = self._build_armor_dialog()
-        for dialog in (self.search_dialog, self.armor_dialog):
-            original_layout = dialog.layout()
-            content = QWidget()
-            content.setLayout(original_layout)
-            scroll = QScrollArea(dialog)
-            scroll.setWidgetResizable(True)
-            scroll.setWidget(content)
-            wrapper = QVBoxLayout(dialog)
-            wrapper.addWidget(scroll)
         self.search_dialog.finished.connect(self._search_closed)
+
+    def _toggle_language(self) -> None:
+        target = "en_US" if self.i18n.locale.startswith("zh") else "zh_CN"
+        self._change_language(target)
 
     def _card(self, title: str) -> tuple[QFrame, QVBoxLayout]:
         frame = QFrame()
-        frame.setObjectName("card")
+        frame.setObjectName("railSection")
         layout = QVBoxLayout(frame)
-        layout.setContentsMargins(12, 11, 12, 11)
+        layout.setContentsMargins(10, 9, 10, 9)
+        layout.setSpacing(6)
         label = QLabel(title)
         label.setObjectName("section")
         layout.addWidget(label)
@@ -342,46 +479,64 @@ class MainWindow(QMainWindow):
     def _build_input_rail(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(2, 0, 5, 0)
+        layout.setContentsMargins(0, 0, 4, 0)
         layout.setSpacing(8)
 
         ammo_card, ammo_layout = self._card("弹药")
         self.selected_ammo_button = QPushButton("选择弹药  ›")
         self.selected_ammo_button.setObjectName("choice")
-        self.selected_ammo_button.setMinimumHeight(68)
+        self.selected_ammo_button.setMinimumHeight(56)
         self.selected_ammo_button.clicked.connect(self._open_ammo_search)
         ammo_layout.addWidget(self.selected_ammo_button)
         ammo_actions = QHBoxLayout()
+        ammo_actions.setSpacing(6)
         self.favorite_button = QPushButton("☆ 收藏当前")
+        self.favorite_button.setObjectName("ghost")
         self.favorite_button.clicked.connect(self._toggle_favorite)
         reset_ammo = QPushButton("重置弹药")
+        reset_ammo.setObjectName("ghost")
         reset_ammo.clicked.connect(self._reset_ammo)
-        ammo_actions.addWidget(self.favorite_button)
+        ammo_actions.addWidget(self.favorite_button, 1)
         ammo_actions.addWidget(reset_ammo)
         ammo_layout.addLayout(ammo_actions)
         layout.addWidget(ammo_card)
 
         armor_card, armor_layout = self._card("护甲命中路径")
         preset_row = self.preset_grid = QGridLayout()
+        preset_row.setSpacing(5)
         self.preset_buttons = []
-        for index, name in enumerate(list(default_armor_presets())[:3]):
-            button = QPushButton(self._t(name).replace(" + ", "\n+ "))
-            button.setMinimumHeight(54)
+        short_presets = ("5级陶 + 3级软", "6级钢", "3级软")
+        full_presets = list(default_armor_presets())[:3]
+        for index, label_text in enumerate(short_presets):
+            button = QPushButton(self._t(label_text))
+            button.setObjectName("chip")
+            button.setToolTip(self._t(full_presets[index]))
+            button.setMinimumHeight(30)
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
             button.clicked.connect(lambda _checked=False, value=index: self._choose_preset(value))
             self.preset_buttons.append(button)
-            preset_row.addWidget(button, index, 0)
+            preset_row.addWidget(button, 0, index)
         armor_layout.addLayout(preset_row)
+        self.inline_layer_host = QWidget()
+        self.inline_layer_layout = QVBoxLayout(self.inline_layer_host)
+        self.inline_layer_layout.setContentsMargins(0, 2, 0, 2)
+        self.inline_layer_layout.setSpacing(4)
+        self.inline_layer_group = QButtonGroup(self)
+        self.inline_layer_group.setExclusive(True)
+        armor_layout.addWidget(self.inline_layer_host)
         self.path_summary = QLabel("尚未添加护甲")
         self.path_summary.setWordWrap(True)
         self.path_summary.setObjectName("muted")
         armor_layout.addWidget(self.path_summary)
         path_actions = QHBoxLayout()
+        path_actions.setSpacing(6)
         edit_path = QPushButton("编辑路径…")
         edit_path.setObjectName("primary")
         edit_path.clicked.connect(self._open_armor_editor)
         reset_armor = QPushButton("重置护甲")
+        reset_armor.setObjectName("ghost")
         reset_armor.clicked.connect(self._reset_armor)
-        path_actions.addWidget(edit_path)
+        path_actions.addWidget(edit_path, 1)
         path_actions.addWidget(reset_armor)
         armor_layout.addLayout(path_actions)
         layout.addWidget(armor_card)
@@ -392,22 +547,25 @@ class MainWindow(QMainWindow):
         self.durability_label.setWordWrap(True)
         durability_layout.addWidget(self.durability_label)
         durability_row = QHBoxLayout()
+        durability_row.setSpacing(6)
         self.durability_slider = QSlider(Qt.Orientation.Horizontal)
         self.durability_slider.setRange(0, 1000)
         self.durability_slider.valueChanged.connect(self._durability_changed)
         self.durability_spin = QDoubleSpinBox()
         self.durability_spin.setDecimals(1)
         self.durability_spin.setSingleStep(1)
-        self.durability_spin.setFixedWidth(86)
+        self.durability_spin.setFixedWidth(92)
         self.durability_spin.valueChanged.connect(self._durability_spin_changed)
         durability_row.addWidget(self.durability_slider, 1)
         durability_row.addWidget(self.durability_spin)
         durability_layout.addLayout(durability_row)
         quick_row = QHBoxLayout()
+        quick_row.setSpacing(4)
         for title, ratio in (("修满", 1.0), ("75", 0.75), ("50", 0.5), ("25", 0.25), ("损坏", 0.0)):
             button = QPushButton(title)
-            button.setObjectName("ghost")
-            button.setStyleSheet("padding: 6px 4px;")
+            button.setObjectName("chip")
+            button.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+            button.setMinimumHeight(28)
             button.clicked.connect(
                 lambda _checked=False, current=ratio: self._set_durability_ratio(current)
             )
@@ -417,35 +575,36 @@ class MainWindow(QMainWindow):
 
         scenario_card, scenario_layout = self._card("射击条件")
         conditions = QFormLayout()
+        conditions.setSpacing(6)
         conditions.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
-        self.distance = QSpinBox()
-        self.distance.setRange(0, 1000)
-        self.distance.setSuffix(" m")
-        self.distance.valueChanged.connect(self._schedule_analysis)
-        self.shots = QSpinBox()
-        self.shots.setRange(1, 100)
-        self.shots.setValue(3)
-        self.shots.valueChanged.connect(self._schedule_analysis)
         self.body_part = QComboBox()
         self.body_part.addItem("胸部（85 HP）", BodyPart.THORAX)
         self.body_part.addItem("头部（35 HP）", BodyPart.HEAD)
         self.body_part.addItem("腹部（不预测致死）", BodyPart.STOMACH)
         self.body_part.currentIndexChanged.connect(self._schedule_analysis)
-        self.distance_decay = QCheckBox("实验性距离衰减（未实测）")
-        self.distance_decay.toggled.connect(self._schedule_analysis)
+        self.shots = QSpinBox()
+        self.shots.setRange(1, 100)
+        self.shots.setValue(3)
+        self.shots.valueChanged.connect(self._schedule_analysis)
         conditions.addRow("命中部位", self.body_part)
-        conditions.addRow("距离", self.distance)
-        conditions.addRow(self.distance_decay)
         conditions.addRow("连续射击", self.shots)
         scenario_layout.addLayout(conditions)
 
-        self.advanced_button = QPushButton("高级参数  ›")
+        self.advanced_button = QPushButton("距离与高级参数  ›")
+        self.advanced_button.setObjectName("link")
         self.advanced_button.setCheckable(True)
         self.advanced_button.clicked.connect(self._toggle_advanced)
         scenario_layout.addWidget(self.advanced_button)
         self.advanced_panel = QWidget()
         advanced_form = QFormLayout(self.advanced_panel)
         advanced_form.setContentsMargins(0, 4, 0, 0)
+        advanced_form.setSpacing(6)
+        self.distance = QSpinBox()
+        self.distance.setRange(0, 1000)
+        self.distance.setSuffix(" m")
+        self.distance.valueChanged.connect(self._schedule_analysis)
+        self.distance_decay = QCheckBox("实验性距离衰减（未实测）")
+        self.distance_decay.toggled.connect(self._schedule_analysis)
         self.iterations = QComboBox()
         self.iterations.addItem("1,000（快速）", 1000)
         self.iterations.addItem("10,000（标准）", 10000)
@@ -454,6 +613,8 @@ class MainWindow(QMainWindow):
         self.ruleset_combo.addItem("当前社区近似", "current")
         self.ruleset_combo.addItem("实验性距离强化", "experimental")
         self.ruleset_combo.currentIndexChanged.connect(self._ruleset_changed)
+        advanced_form.addRow("距离", self.distance)
+        advanced_form.addRow(self.distance_decay)
         advanced_form.addRow("蒙特卡洛", self.iterations)
         advanced_form.addRow("规则集", self.ruleset_combo)
         self.simulate_button = QPushButton("运行蒙特卡洛")
@@ -468,38 +629,61 @@ class MainWindow(QMainWindow):
         layout.addWidget(scenario_card)
 
         reset_all = QPushButton("重置所有")
+        reset_all.setObjectName("ghost")
         reset_all.clicked.connect(self._reset_all)
         layout.addWidget(reset_all)
         layout.addStretch()
         return panel
 
     def _build_results_workspace(self) -> QWidget:
-        panel, layout = self._card("计算结果")
+        panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(6, 0, 2, 0)
+        layout.setSpacing(8)
+
         hero = QFrame()
         hero.setObjectName("hero")
-        hero_layout = QVBoxLayout(hero)
-        hero_text = QVBoxLayout()
+        hero_layout = QHBoxLayout(hero)
+        hero_layout.setContentsMargins(14, 10, 14, 10)
+        hero_layout.setSpacing(14)
+
+        hero_left = QVBoxLayout()
+        hero_left.setSpacing(2)
         hero_label = QLabel("首发穿过全部护甲并到达人体")
-        hero_label.setObjectName("muted")
+        hero_label.setObjectName("metricLabel")
         self.penetration_metric = QLabel("—")
         self.penetration_metric.setObjectName("metric")
         self.conclusion = QLabel("选择弹药和护甲后自动计算")
         self.conclusion.setWordWrap(True)
-        hero_text.addWidget(hero_label)
-        hero_text.addWidget(self.penetration_metric)
-        hero_text.addWidget(self.conclusion)
-        hero_layout.addLayout(hero_text, 1)
+        hero_left.addWidget(hero_label)
+        hero_left.addWidget(self.penetration_metric)
+        hero_left.addWidget(self.conclusion)
+        hero_layout.addLayout(hero_left, 1)
+
+        hero_right = QVBoxLayout()
+        hero_right.setSpacing(6)
+        hero_right.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.result_context = QLabel("快速模式\n社区近似")
-        self.result_context.setAlignment(
-            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
-        )
-        self.result_context.setObjectName("muted")
-        self.result_context.setWordWrap(True)
-        self.result_context.setMaximumWidth(250)
-        hero_layout.addWidget(self.result_context)
+        self.result_context.setObjectName("badge")
+        self.result_context.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        self.result_context.setWordWrap(False)
+        hero_right.addWidget(self.result_context, 0, Qt.AlignmentFlag.AlignRight)
+        exports = QHBoxLayout()
+        exports.setSpacing(6)
+        export_csv_button = QPushButton("导出 CSV")
+        export_csv_button.setObjectName("ghost")
+        export_csv_button.clicked.connect(lambda: self._export("csv"))
+        export_json_button = QPushButton("导出 JSON")
+        export_json_button.setObjectName("ghost")
+        export_json_button.clicked.connect(lambda: self._export("json"))
+        exports.addWidget(export_csv_button)
+        exports.addWidget(export_json_button)
+        hero_right.addLayout(exports)
+        hero_layout.addLayout(hero_right)
         layout.addWidget(hero)
 
         metrics = QGridLayout()
+        metrics.setSpacing(6)
         self.metric_grid = metrics
         self.metric_cards = []
         self.result_values: dict[str, QLabel] = {}
@@ -517,8 +701,10 @@ class MainWindow(QMainWindow):
             card = QFrame()
             card.setObjectName("metricCard")
             card_layout = QVBoxLayout(card)
+            card_layout.setContentsMargins(10, 7, 10, 7)
+            card_layout.setSpacing(2)
             label = QLabel(title)
-            label.setObjectName("muted")
+            label.setObjectName("metricLabel")
             label.setWordWrap(True)
             value = QLabel("—")
             value.setObjectName("metricValue")
@@ -530,9 +716,25 @@ class MainWindow(QMainWindow):
             self.result_values[key] = value
             self.result_labels[key] = label
         layout.addLayout(metrics)
+
+        audit_bar = QHBoxLayout()
+        audit_bar.setSpacing(8)
+        self.audit_summary_label = QLabel()
+        self.audit_summary_label.setObjectName("muted")
+        self.audit_summary_label.setWordWrap(True)
+        audit_bar.addWidget(self.audit_summary_label, 1)
+        self.audit_toggle = QPushButton("展开说明  ›")
+        self.audit_toggle.setObjectName("link")
+        self.audit_toggle.setCheckable(True)
+        self.audit_toggle.clicked.connect(self._toggle_audit_details)
+        audit_bar.addWidget(self.audit_toggle)
+        layout.addLayout(audit_bar)
+
         self.audit_context = QLabel()
         self.audit_context.setWordWrap(True)
         self.audit_context.setObjectName("muted")
+        self.audit_context.setContentsMargins(6, 0, 6, 4)
+        self.audit_context.hide()
         layout.addWidget(self.audit_context)
 
         self.result_tabs = QTabWidget()
@@ -541,9 +743,12 @@ class MainWindow(QMainWindow):
         self.result_tabs.addTab(self._build_chart_tab(), "图表")
         self.result_tabs.addTab(self._build_compare_tab(), "比较")
         self.result_tabs.currentChanged.connect(self._tab_changed)
+
         self.empty_result_panel = QFrame()
         self.empty_result_panel.setObjectName("card")
         empty_layout = QVBoxLayout(self.empty_result_panel)
+        empty_layout.setContentsMargins(14, 12, 14, 12)
+        empty_layout.setSpacing(8)
         empty_title = QLabel("常用护甲测试")
         empty_title.setObjectName("section")
         empty_hint = QLabel("一键载入常见组合，立即查看当前弹药的效果。")
@@ -551,65 +756,98 @@ class MainWindow(QMainWindow):
         empty_layout.addWidget(empty_title)
         empty_layout.addWidget(empty_hint)
         common_grid = self.common_grid = QGridLayout()
+        common_grid.setSpacing(8)
         self.common_buttons = []
+        preset_icons = (
+            "ceramic.png",
+            "steel.png",
+            "aramid.png",
+            "steel.png",
+            "uhmwpe.png",
+            "steel.png",
+        )
         for index, (name, layers) in enumerate(default_armor_presets().items()):
             button = QPushButton(f"{self._t(name)}\n{self._t('载入并计算')}")
             button.setObjectName("choice")
-            button.setMinimumHeight(76)
-            button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-            button.setIcon(QIcon(str(resource_path("items", "armor", "armor-placeholder.svg"))))
-            button.setIconSize(QSize(48, 48))
+            button.setMinimumHeight(64)
+            button.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+            icon_file = resource_path("items", "armor", preset_icons[index % len(preset_icons)])
+            if not icon_file.exists():
+                icon_file = resource_path("items", "armor", "armor-placeholder.svg")
+            button.setIcon(QIcon(str(icon_file)))
+            button.setIconSize(QSize(36, 36))
             button.clicked.connect(
                 lambda _checked=False, value=index: self._choose_preset(value)
             )
             self.common_buttons.append(button)
             common_grid.addWidget(button, index // 3, index % 3)
-        empty_layout.addLayout(common_grid, 1)
+        empty_layout.addLayout(common_grid)
         custom_path = QPushButton("自定义护甲路径…")
         custom_path.setObjectName("primary")
         custom_path.clicked.connect(self._open_armor_editor)
         empty_layout.addWidget(custom_path)
+        empty_layout.addStretch()
         layout.addWidget(self.empty_result_panel, 1)
         layout.addWidget(self.result_tabs, 1)
-        exports = QHBoxLayout()
-        exports.addStretch()
-        export_csv_button = QPushButton("导出 CSV")
-        export_csv_button.clicked.connect(lambda: self._export("csv"))
-        export_json_button = QPushButton("导出 JSON")
-        export_json_button.clicked.connect(lambda: self._export("json"))
-        exports.addWidget(export_csv_button)
-        exports.addWidget(export_json_button)
-        layout.addLayout(exports)
         return panel
+
+    def _toggle_audit_details(self, checked: bool) -> None:
+        self.audit_context.setVisible(checked)
+        self.audit_toggle.setText(self._t("收起说明  ⌄" if checked else "展开说明  ›"))
+
+    def _configure_table(self, table: QTableWidget, stretch_col: int = 0) -> None:
+        table.verticalHeader().hide()
+        table.setAlternatingRowColors(True)
+        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        table.setShowGrid(False)
+        table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        table.verticalHeader().setDefaultSectionSize(32)
+        header = table.horizontalHeader()
+        header.setHighlightSections(False)
+        header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        for col in range(table.columnCount()):
+            mode = (
+                QHeaderView.ResizeMode.Stretch
+                if col == stretch_col
+                else QHeaderView.ResizeMode.ResizeToContents
+            )
+            header.setSectionResizeMode(col, mode)
 
     def _build_layer_tab(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
+        layout.setContentsMargins(0, 8, 0, 0)
+        layout.setSpacing(6)
         hint = QLabel("本表描述首发的第一颗弹丸；剩余伤害/穿深以该层被穿透为条件，不是整发霰弹总伤害。")
+        hint.setObjectName("muted")
         hint.setWordWrap(True)
         layout.addWidget(hint)
         self.layer_result_table = QTableWidget(0, 7)
         self.layer_result_table.setHorizontalHeaderLabels(
             ["层", "条件穿透", "累计穿透", "停止", "耐久损失", "剩余伤害", "剩余穿深"]
         )
-        self.layer_result_table.verticalHeader().hide()
-        layout.addWidget(self.layer_result_table)
+        self._configure_table(self.layer_result_table, stretch_col=0)
+        layout.addWidget(self.layer_result_table, 1)
         return page
 
     def _build_burst_tab(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
+        layout.setContentsMargins(0, 8, 0, 0)
         self.burst_table = QTableWidget(0, 4)
         self.burst_table.setHorizontalHeaderLabels(["发次", "本发穿透", "累计致死", "各层平均耐久"])
-        self.burst_table.verticalHeader().hide()
-        layout.addWidget(self.burst_table)
+        self._configure_table(self.burst_table, stretch_col=3)
+        layout.addWidget(self.burst_table, 1)
         return page
 
     def _build_chart_tab(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
-        pg.setConfigOption("background", "#101418")
-        pg.setConfigOption("foreground", "#aeb7bf")
+        layout.setContentsMargins(0, 8, 0, 0)
+        layout.setSpacing(6)
+        pg.setConfigOption("background", "#0e1217")
+        pg.setConfigOption("foreground", "#9aa7b5")
         self.plot = pg.PlotWidget(title="每发至少一颗弹丸穿透全部选定层")
         self.plot.setLabel("left", "穿透概率", units="%")
         self.plot.setLabel("bottom", "发次（扳机次数）")
@@ -622,37 +860,86 @@ class MainWindow(QMainWindow):
         self.durability_sweep.setLabel("left", "概率", units="%")
         self.durability_sweep.setLabel("bottom", "选中层当前耐久（其他层不变）")
         for plot in (self.plot, self.durability_plot, self.durability_sweep):
-            plot.showGrid(x=True, y=True, alpha=0.25)
-            plot.setMinimumHeight(160)
+            plot.showGrid(x=True, y=True, alpha=0.22)
+            plot.setMinimumHeight(150)
             layout.addWidget(plot)
         return page
 
     def _build_compare_tab(self) -> QWidget:
         page = QWidget()
         layout = QVBoxLayout(page)
+        layout.setContentsMargins(0, 8, 0, 0)
+        layout.setSpacing(6)
+        toolbar = QHBoxLayout()
+        toolbar.setSpacing(8)
+        self.compare_search = QLineEdit()
+        self.compare_search.setPlaceholderText("过滤弹药名称或口径…")
+        self.compare_search.setClearButtonEnabled(True)
+        self.compare_search.textChanged.connect(self._refresh_compare)
+        toolbar.addWidget(self.compare_search, 1)
+        self.compare_caliber = QComboBox()
+        self.compare_caliber.addItem("全部口径", "")
+        self.compare_caliber.addItem("仅当前口径", "__current__")
+        preferred = ("5.56x45", "5.45x39", "7.62x39", "7.62x51", "7.62x54R", "9x19", ".300 BLK", "4.6x30", "5.7x28", "5.8x42", ".45 ACP", "12/70")
+        calibers = {display_caliber(ammo.caliber) for ammo in self.database.all_ammo()}
+        for caliber in [v for v in preferred if v in calibers] + sorted(calibers - set(preferred)):
+            self.compare_caliber.addItem(caliber, caliber)
+        self.compare_caliber.currentIndexChanged.connect(self._refresh_compare)
+        toolbar.addWidget(self.compare_caliber)
+        self.compare_favorites_only = QCheckBox("仅看收藏")
+        self.compare_favorites_only.toggled.connect(self._refresh_compare)
+        toolbar.addWidget(self.compare_favorites_only)
+        layout.addLayout(toolbar)
+
         hint = QLabel("单颗弹丸、相同距离/护甲的解析比较；非整发霰弹概率。双击可选中弹药。")
         hint.setObjectName("muted")
         hint.setWordWrap(True)
         layout.addWidget(hint)
         self.compare_table = QTableWidget(0, 6)
         self.compare_table.setHorizontalHeaderLabels(
-            ["弹药", "口径", "首发穿透", "3 发内", "期望首穿", "首发肉伤"]
+            ["弹药", "口径", "首颗穿透", "每发弹丸数", "穿深", "首颗期望肉伤"]
         )
-        self.compare_table.verticalHeader().hide()
+        self._configure_table(self.compare_table, stretch_col=0)
         self.compare_table.setSortingEnabled(True)
+        self.compare_table.sortItems(2, Qt.SortOrder.DescendingOrder)
         self.compare_table.cellDoubleClicked.connect(self._use_compare_ammo)
-        layout.addWidget(self.compare_table)
+        layout.addWidget(self.compare_table, 1)
         return page
 
     def _build_search_dialog(self) -> QDialog:
         dialog = QDialog(self)
         dialog.setWindowTitle("选择弹药")
-        dialog.resize(850, 620)
+        dialog.resize(1020, 720)
         layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(14, 12, 14, 12)
+        layout.setSpacing(8)
+
+        top_bar = QHBoxLayout()
+        top_bar.setSpacing(8)
         self.search_input = QLineEdit()
         self.search_input.setPlaceholderText("名称 / 简称 / 别名 / 口径")
+        self.search_input.setClearButtonEnabled(True)
         self.search_input.textChanged.connect(self._search_dialog_changed)
-        layout.addWidget(self.search_input)
+        top_bar.addWidget(self.search_input, 1)
+
+        self.ammo_sort_combo = QComboBox()
+        self.ammo_sort_combo.addItem("按相关度", "relevance")
+        self.ammo_sort_combo.addItem("按穿深降序", "pen")
+        self.ammo_sort_combo.addItem("按伤害降序", "damage")
+        self.ammo_sort_combo.currentIndexChanged.connect(self._refresh_ammo)
+        top_bar.addWidget(self.ammo_sort_combo)
+
+        self.search_fav_toggle = QPushButton("★ 收藏")
+        self.search_fav_toggle.setObjectName("chip")
+        self.search_fav_toggle.setCheckable(True)
+        self.search_fav_toggle.toggled.connect(self._toggle_search_favorites)
+        top_bar.addWidget(self.search_fav_toggle)
+
+        self.ammo_count_label = QLabel()
+        self.ammo_count_label.setObjectName("badge")
+        top_bar.addWidget(self.ammo_count_label)
+        layout.addLayout(top_bar)
+
         self.completion_model = QStringListModel(self)
         self.completion_lookup: dict[str, str] = {}
         self.ammo_completer = QCompleter(self.completion_model, self)
@@ -661,50 +948,106 @@ class MainWindow(QMainWindow):
         self.ammo_completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
         self.ammo_completer.activated.connect(self._use_ammo_completion)
         self.global_search.setCompleter(self.ammo_completer)
+
         self.caliber_filter = QComboBox()
         self.caliber_filter.addItem("全部口径", "")
-        preferred = ("5.56x45", "5.45x39", "7.62x39", "7.62x51", "7.62x54R", "9x19", ".300 BLK", "4.6x30", "5.7x28", "5.8x42", ".45 ACP", "12/70")
+        preferred = (
+            "5.56x45",
+            "5.45x39",
+            "7.62x39",
+            "7.62x51",
+            "7.62x54R",
+            "9x19",
+            ".300 BLK",
+            "4.6x30",
+            "5.7x28",
+            "5.8x42",
+            ".45 ACP",
+            "12/70",
+        )
         calibers = {display_caliber(ammo.caliber) for ammo in self.database.all_ammo()}
-        ordered = [value for value in preferred if value in calibers] + sorted(calibers-set(preferred))
+        ordered = [value for value in preferred if value in calibers] + sorted(
+            calibers - set(preferred)
+        )
         for caliber in ordered:
             self.caliber_filter.addItem(caliber, caliber)
         self.caliber_filter.currentIndexChanged.connect(self._refresh_ammo)
         self.caliber_filter.hide()
+
         self.caliber_group = QButtonGroup(self)
         self.caliber_group.setExclusive(True)
-        caliber_row = QGridLayout()
+        primary_row = QHBoxLayout()
+        primary_row.setSpacing(5)
+        self.more_calibers_panel = QWidget()
+        more_grid = QGridLayout(self.more_calibers_panel)
+        more_grid.setContentsMargins(0, 4, 0, 2)
+        more_grid.setSpacing(5)
+
+        primary_limit = 9  # "全部口径" + 8 most popular calibers stay on one clean row
         for index in range(self.caliber_filter.count()):
             button = QPushButton(self.caliber_filter.itemText(index))
+            button.setObjectName("chip")
             button.setCheckable(True)
             button.clicked.connect(
                 lambda _checked=False, value=index: self.caliber_filter.setCurrentIndex(value)
             )
             self.caliber_group.addButton(button, index)
-            caliber_row.addWidget(button, index // 4, index % 4)
+            if index < primary_limit:
+                primary_row.addWidget(button)
+            else:
+                extra_index = index - primary_limit
+                more_grid.addWidget(button, extra_index // 7, extra_index % 7)
+
+        self.more_calibers_button = QPushButton("更多口径  ›")
+        self.more_calibers_button.setObjectName("link")
+        self.more_calibers_button.setCheckable(True)
+        self.more_calibers_button.clicked.connect(self._toggle_more_calibers)
+        primary_row.addWidget(self.more_calibers_button)
+        primary_row.addStretch(1)
         self.caliber_group.button(0).setChecked(True)
-        layout.addLayout(caliber_row)
+        layout.addLayout(primary_row)
+        self.more_calibers_panel.hide()
+        layout.addWidget(self.more_calibers_panel)
+
         self.ammo_list = QListWidget()
-        self.ammo_list.setIconSize(QSize(42, 42))
-        self.ammo_list.setMinimumHeight(100)
+        self.ammo_list.setIconSize(QSize(34, 34))
+        self.ammo_list.setAlternatingRowColors(True)
+        self.ammo_list.setMinimumHeight(300)
         self.ammo_list.itemActivated.connect(
             lambda item: self._select_ammo_by_id(item.data(Qt.ItemDataRole.UserRole), close=True)
         )
         self.ammo_list.currentRowChanged.connect(self._select_ammo)
         layout.addWidget(self.ammo_list, 1)
-        # Compatibility and touch-friendly quick choices, rebuilt from the first results.
+
+        # Compact single-row quick choices with caliber context (preserves ammo_choice_group contract).
         self.ammo_choice_group = QButtonGroup(self)
         self.ammo_choice_group.setExclusive(True)
         self.ammo_choice_host = QWidget()
         self.ammo_choice_grid = QGridLayout(self.ammo_choice_host)
+        self.ammo_choice_grid.setContentsMargins(0, 0, 0, 0)
+        self.ammo_choice_grid.setSpacing(5)
         layout.addWidget(self.ammo_choice_host)
+
+        bottom_bar = QHBoxLayout()
+        bottom_bar.setSpacing(8)
         self.custom_editor_toggle = QPushButton("手动编辑弹药参数  ›")
+        self.custom_editor_toggle.setObjectName("link")
         self.custom_editor_toggle.setCheckable(True)
         self.custom_editor_toggle.clicked.connect(self._toggle_custom_ammo_editor)
-        layout.addWidget(self.custom_editor_toggle)
+        bottom_bar.addWidget(self.custom_editor_toggle)
+        bottom_bar.addStretch(1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText("关闭")
+        buttons.rejected.connect(dialog.reject)
+        bottom_bar.addWidget(buttons)
+        layout.addLayout(bottom_bar)
+
         editor = QFrame()
         editor.setObjectName("card")
         self.custom_ammo_editor = editor
         editor_layout = QFormLayout(editor)
+        editor_layout.setContentsMargins(10, 8, 10, 8)
+        editor_layout.setSpacing(6)
         self.custom_ammo_name = QLineEdit()
         self.custom_ammo_damage = QDoubleSpinBox()
         self.custom_ammo_damage.setRange(0, 1000)
@@ -720,15 +1063,22 @@ class MainWindow(QMainWindow):
         editor_layout.addRow("甲伤 %", self.custom_ammo_armor_damage)
         editor_layout.addRow("弹丸数", self.custom_ammo_projectiles)
         use_custom = QPushButton("使用这些弹药数值")
+        use_custom.setObjectName("primary")
         use_custom.clicked.connect(self._apply_custom_ammo)
         editor_layout.addRow(use_custom)
         editor.hide()
         layout.addWidget(editor)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-        buttons.button(QDialogButtonBox.StandardButton.Close).setText("关闭")
-        buttons.rejected.connect(dialog.reject)
-        layout.addWidget(buttons)
         return dialog
+
+    def _toggle_more_calibers(self, checked: bool) -> None:
+        self.more_calibers_panel.setVisible(checked)
+        self.more_calibers_button.setText(
+            self._t("收起口径  ⌄" if checked else "更多口径  ›")
+        )
+
+    def _toggle_search_favorites(self, checked: bool) -> None:
+        self._favorites_only = checked
+        self._refresh_ammo()
 
     def _toggle_custom_ammo_editor(self, checked: bool) -> None:
         self.custom_ammo_editor.setVisible(checked)
@@ -739,12 +1089,53 @@ class MainWindow(QMainWindow):
     def _build_armor_dialog(self) -> QDialog:
         dialog = QDialog(self)
         dialog.setWindowTitle("护甲路径编辑器")
-        dialog.resize(780, 820)
-        layout = QVBoxLayout(dialog)
+        dialog.resize(1060, 680)
+        outer = QVBoxLayout(dialog)
+        outer.setContentsMargins(14, 12, 14, 12)
+        outer.setSpacing(8)
+
         hint = QLabel("按等级/材质筛选插板，或手动输入。载具仅为示例组合，不验证实际兼容性；仅计算你选定的同一命中路径。")
+        hint.setObjectName("muted")
         hint.setWordWrap(True)
-        layout.addWidget(hint)
+        outer.addWidget(hint)
+
+        body = QHBoxLayout()
+        body.setSpacing(12)
+
+        # Left column: Plate picker & layer parameters (scrollable if narrow/short)
+        left_scroll = QScrollArea()
+        left_scroll.setWidgetResizable(True)
+        left_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        left_widget = QWidget()
+        left = QVBoxLayout(left_widget)
+        left.setContentsMargins(0, 0, 6, 0)
+        left.setSpacing(8)
+
+        filter_row = QHBoxLayout()
+        filter_row.setSpacing(6)
+        self.plate_search_input = QLineEdit()
+        self.plate_search_input.setPlaceholderText("搜索插板名称…")
+        self.plate_search_input.setClearButtonEnabled(True)
+        self.plate_search_input.textChanged.connect(self._armor_slot_changed)
+        filter_row.addWidget(self.plate_search_input, 1)
+
+        self.plate_class_filter = QComboBox()
+        self.plate_class_filter.addItem("全部等级", 0)
+        for level in range(1, 7):
+            self.plate_class_filter.addItem(self._t("{armor_class} 级", armor_class=level), level)
+        self.plate_material_filter = QComboBox()
+        self.plate_material_filter.addItem("全部材质", "")
+        for value in MATERIAL_DESTRUCTIBILITY:
+            self.plate_material_filter.addItem(self._material_text(value), value)
+        self.plate_class_filter.currentIndexChanged.connect(self._armor_slot_changed)
+        self.plate_material_filter.currentIndexChanged.connect(self._armor_slot_changed)
+        filter_row.addWidget(self.plate_class_filter)
+        filter_row.addWidget(self.plate_material_filter)
+        left.addLayout(filter_row)
+
         preset_form = QFormLayout()
+        preset_form.setSpacing(6)
         self.carrier_combo = QComboBox()
         for carrier in ARMOR_CARRIERS:
             self.carrier_combo.addItem(carrier.display_name(self.i18n.locale), carrier.id)
@@ -752,24 +1143,18 @@ class MainWindow(QMainWindow):
         self.plate_slot_combo = QComboBox()
         self.plate_slot_combo.currentIndexChanged.connect(self._armor_slot_changed)
         self.plate_combo = QComboBox()
+        self.plate_combo.setIconSize(QSize(24, 24))
         self.plate_combo.currentIndexChanged.connect(self._armor_plate_changed)
-        self.plate_class_filter = QComboBox()
-        self.plate_class_filter.addItem("全部等级", 0)
-        for level in range(1, 7):
-            self.plate_class_filter.addItem(str(level), level)
-        self.plate_material_filter = QComboBox()
-        self.plate_material_filter.addItem("全部材质", "")
-        for value in MATERIAL_DESTRUCTIBILITY:
-            self.plate_material_filter.addItem(self._material_text(value), value)
-        self.plate_class_filter.currentIndexChanged.connect(self._armor_slot_changed)
-        self.plate_material_filter.currentIndexChanged.connect(self._armor_slot_changed)
-        preset_form.addRow("等级筛选", self.plate_class_filter)
-        preset_form.addRow("材质筛选", self.plate_material_filter)
+        for combo in (self.carrier_combo, self.plate_slot_combo, self.plate_combo):
+            combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            combo.setMinimumContentsLength(14)
         preset_form.addRow("载具示例", self.carrier_combo)
         preset_form.addRow("插板位置", self.plate_slot_combo)
         preset_form.addRow("具体插板", self.plate_combo)
-        layout.addLayout(preset_form)
+        left.addLayout(preset_form)
+
         type_row = QHBoxLayout()
+        type_row.setSpacing(5)
         self.armor_type_group = QButtonGroup(self)
         self.armor_type_group.setExclusive(True)
         for index, (title, value) in enumerate(
@@ -780,27 +1165,39 @@ class MainWindow(QMainWindow):
             )
         ):
             button = QPushButton(title)
+            button.setObjectName("chip")
             button.setCheckable(True)
             button.setProperty("armor_type", value)
             self.armor_type_group.addButton(button, index)
             type_row.addWidget(button)
         self.armor_type_group.button(0).setChecked(True)
-        layout.addLayout(type_row)
-        chooser = QGridLayout()
-        chooser.addWidget(QLabel("等级"), 0, 0)
-        chooser.addWidget(QLabel("材质"), 0, 1)
+        left.addLayout(type_row)
+
+        class_label = QLabel("等级")
+        class_label.setObjectName("metricLabel")
+        left.addWidget(class_label)
+        class_row = QHBoxLayout()
+        class_row.setSpacing(5)
         self.armor_class_group = QButtonGroup(self)
         self.armor_class_group.setExclusive(True)
         for armor_class in range(1, 7):
             button = QPushButton(self._t("{armor_class} 级", armor_class=armor_class))
+            button.setObjectName("chip")
             button.setCheckable(True)
             button.setProperty("armor_class", armor_class)
             button.clicked.connect(
                 lambda _checked=False, value=armor_class: self.manual_armor_class.setValue(value)
             )
             self.armor_class_group.addButton(button, armor_class)
-            chooser.addWidget(button, armor_class, 0)
+            class_row.addWidget(button)
         self.armor_class_group.button(5).setChecked(True)
+        left.addLayout(class_row)
+
+        mat_label = QLabel("材质")
+        mat_label.setObjectName("metricLabel")
+        left.addWidget(mat_label)
+        mat_grid = QGridLayout()
+        mat_grid.setSpacing(5)
         self.material_group = QButtonGroup(self)
         self.material_group.setExclusive(True)
         for row, (title, material) in enumerate(
@@ -817,22 +1214,40 @@ class MainWindow(QMainWindow):
             1,
         ):
             button = QPushButton(title)
+            button.setObjectName("chip")
             button.setCheckable(True)
             button.setProperty("material", material)
-            button.setIcon(QIcon(str(resource_path("items", "armor", "armor-placeholder.svg"))))
-            button.setIconSize(QSize(36, 36))
+            button.setProperty("keep_label", title == "UHMWPE")
+            button.setIcon(_material_badge_icon(material))
+            button.setIconSize(QSize(18, 18))
             self.material_group.addButton(button, row)
-            chooser.addWidget(button, row, 1)
+            mat_grid.addWidget(button, (row - 1) // 4, (row - 1) % 4)
         self.material_group.button(1).setChecked(True)
-        layout.addLayout(chooser)
-        manual_form = QFormLayout()
+        left.addLayout(mat_grid)
+
+        primary_form = QFormLayout()
+        primary_form.setSpacing(6)
         self.layer_name_input = QLineEdit()
-        self.manual_armor_class = QSpinBox()
-        self.manual_armor_class.setRange(1, 6)
-        self.manual_armor_class.setValue(5)
         self.manual_current_durability = QDoubleSpinBox()
         self.manual_current_durability.setRange(0, 1000)
         self.manual_current_durability.setValue(45)
+        primary_form.addRow("层名称", self.layer_name_input)
+        primary_form.addRow("当前耐久", self.manual_current_durability)
+        left.addLayout(primary_form)
+
+        self.armor_extra_toggle = QPushButton("维修与钝伤参数  ›")
+        self.armor_extra_toggle.setObjectName("link")
+        self.armor_extra_toggle.setCheckable(True)
+        self.armor_extra_toggle.clicked.connect(self._toggle_armor_extra)
+        left.addWidget(self.armor_extra_toggle)
+
+        self.armor_extra_panel = QWidget()
+        extra_form = QFormLayout(self.armor_extra_panel)
+        extra_form.setContentsMargins(0, 2, 0, 0)
+        extra_form.setSpacing(6)
+        self.manual_armor_class = QSpinBox()
+        self.manual_armor_class.setRange(1, 6)
+        self.manual_armor_class.setValue(5)
         self.manual_max_durability = QDoubleSpinBox()
         self.manual_max_durability.setRange(0.1, 1000)
         self.manual_max_durability.setValue(45)
@@ -844,50 +1259,71 @@ class MainWindow(QMainWindow):
         self.manual_blunt.setValue(10)
         self.manual_blunt.setSuffix(" %")
         self.manual_armor_class.valueChanged.connect(
-            lambda value: self.armor_class_group.button(value).setChecked(True))
+            lambda value: self.armor_class_group.button(value).setChecked(True)
+        )
         self.manual_max_durability.valueChanged.connect(self._limit_editor_durability)
         self.manual_repaired_durability.valueChanged.connect(self._limit_editor_durability)
-        manual_form.addRow("层名称", self.layer_name_input)
-        manual_form.addRow("手动等级", self.manual_armor_class)
-        manual_form.addRow("当前耐久", self.manual_current_durability)
-        manual_form.addRow("维修上限", self.manual_repaired_durability)
-        manual_form.addRow("出厂耐久（不可用维修值代替）", self.manual_max_durability)
-        manual_form.addRow("钝伤透过率（预设仅示例，可按数据改）", self.manual_blunt)
-        layout.addLayout(manual_form)
+        extra_form.addRow("手动等级", self.manual_armor_class)
+        extra_form.addRow("维修上限", self.manual_repaired_durability)
+        extra_form.addRow("出厂耐久（不可用维修值代替）", self.manual_max_durability)
+        extra_form.addRow("钝伤透过率（预设仅示例，可按数据改）", self.manual_blunt)
+        self.armor_extra_panel.hide()
+        left.addWidget(self.armor_extra_panel)
+
         self.confirm_layer_button = QPushButton("确认并添加为第 1 层")
         self.confirm_layer_button.setObjectName("primary")
+        self.confirm_layer_button.setMinimumHeight(36)
         self.confirm_layer_button.clicked.connect(self._confirm_armor_layer)
-        layout.addWidget(self.confirm_layer_button)
+        left.addWidget(self.confirm_layer_button)
+        left.addStretch(1)
+        left_scroll.setWidget(left_widget)
+        body.addWidget(left_scroll, 5)
+
+        # Right column: Active hit path always visible without scrolling
+        right = QVBoxLayout()
+        right.setSpacing(8)
+        right_title = QLabel("当前命中路径")
+        right_title.setObjectName("section")
+        right.addWidget(right_title)
         action_row = QHBoxLayout()
+        action_row.setSpacing(5)
         move_up = QPushButton("上移")
+        move_up.setObjectName("ghost")
         move_up.clicked.connect(lambda: self._move_layer(-1))
         move_down = QPushButton("下移")
+        move_down.setObjectName("ghost")
         move_down.clicked.connect(lambda: self._move_layer(1))
         toggle = QPushButton("启用 / 停用")
+        toggle.setObjectName("ghost")
         toggle.clicked.connect(self._toggle_layer_enabled)
         remove = QPushButton("删除")
+        remove.setObjectName("ghost")
         remove.clicked.connect(self._remove_layer)
         edit_existing = QPushButton("编辑所选")
+        edit_existing.setObjectName("ghost")
         edit_existing.clicked.connect(self._edit_layer)
         action_row.addWidget(edit_existing)
         action_row.addWidget(move_up)
         action_row.addWidget(move_down)
         action_row.addWidget(toggle)
         action_row.addWidget(remove)
-        layout.addLayout(action_row)
+        right.addLayout(action_row)
         self.layer_table = QTableWidget(0, 6)
         self.layer_table.setHorizontalHeaderLabels(
             ["层", "名称（双击编辑）", "等级", "材质", "当前/维修/出厂", "状态"]
         )
-        self.layer_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self._configure_table(self.layer_table, stretch_col=1)
+        self.layer_table.horizontalHeader().setMinimumSectionSize(36)
         self.layer_table.currentCellChanged.connect(self._layer_selection_changed)
         self.layer_table.cellDoubleClicked.connect(lambda *_: self._edit_layer())
-        self.layer_table.verticalHeader().hide()
-        layout.addWidget(self.layer_table)
+        right.addWidget(self.layer_table, 1)
+        body.addLayout(right, 6)
+        outer.addLayout(body, 1)
+
         close = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         close.button(QDialogButtonBox.StandardButton.Close).setText("关闭")
         close.rejected.connect(dialog.reject)
-        layout.addWidget(close)
+        outer.addWidget(close)
         self.preset_combo = QComboBox()
         self.preset_combo.addItems(default_armor_presets().keys())
         self.preset_combo.hide()
@@ -895,6 +1331,12 @@ class MainWindow(QMainWindow):
         self.layer_actions.hide()
         self._armor_carrier_changed()
         return dialog
+
+    def _toggle_armor_extra(self, checked: bool) -> None:
+        self.armor_extra_panel.setVisible(checked)
+        self.armor_extra_toggle.setText(
+            self._t("维修与钝伤参数  ⌄" if checked else "维修与钝伤参数  ›")
+        )
 
     def _build_shortcuts(self) -> None:
         QShortcut(QKeySequence("Ctrl+K"), self, activated=self._open_ammo_search)
@@ -913,8 +1355,15 @@ class MainWindow(QMainWindow):
         self.ammo_items = self.database.search_ammo(query, caliber, self.i18n.locale)
         if self._favorites_only:
             self.ammo_items = [item for item in self.ammo_items if self.database.is_favorite(item.id)]
+        sort_mode = self.ammo_sort_combo.currentData() if hasattr(self, "ammo_sort_combo") else "relevance"
+        if sort_mode == "pen":
+            self.ammo_items.sort(key=lambda item: (-item.penetration_power, -item.damage, item.short_name.casefold()))
+        elif sort_mode == "damage":
+            self.ammo_items.sort(key=lambda item: (-item.damage * item.projectile_count, -item.penetration_power, item.short_name.casefold()))
         if not hasattr(self, "ammo_list"):
             return
+        if hasattr(self, "ammo_count_label"):
+            self.ammo_count_label.setText(self._t("共 {count} 条", count=len(self.ammo_items)))
         current_id = self.selected_ammo.id if self.selected_ammo else None
         self.ammo_list.blockSignals(True)
         self.ammo_list.clear()
@@ -925,7 +1374,8 @@ class MainWindow(QMainWindow):
             localized = ammo.display_name(self.i18n.locale)
             english = ammo.localized_names.get("en", ammo.name)
             secondary = f" / {english}" if english != localized else ""
-            self.ammo_list.addItem(
+            pellets = f" · ×{ammo.projectile_count}" if ammo.projectile_count > 1 else ""
+            item = QListWidgetItem(
                 f"{prefix}{ammo.short_name} · {localized}{secondary}\n"
                 f"{display_caliber(ammo.caliber)}   "
                 + self._t(
@@ -933,13 +1383,11 @@ class MainWindow(QMainWindow):
                     damage=ammo.damage,
                     penetration=ammo.penetration_power,
                 )
+                + f" · {self._t('甲伤 %')[:-2].strip()} {ammo.armor_damage_percent:g}%{pellets}"
             )
-            self.ammo_list.item(self.ammo_list.count() - 1).setData(
-                Qt.ItemDataRole.UserRole, ammo.id
-            )
-            self.ammo_list.item(self.ammo_list.count() - 1).setIcon(
-                QIcon(str(self._ammo_icon(ammo)))
-            )
+            item.setData(Qt.ItemDataRole.UserRole, ammo.id)
+            item.setIcon(QIcon(str(self._ammo_icon(ammo))))
+            self.ammo_list.addItem(item)
             completion = f"{ammo.short_name} · {localized}"
             completion_labels.append(completion)
             self.completion_lookup[completion] = ammo.id
@@ -960,23 +1408,25 @@ class MainWindow(QMainWindow):
             if item.widget():
                 self.ammo_choice_group.removeButton(item.widget())
                 item.widget().deleteLater()
-        for index, ammo in enumerate(self.ammo_items[:6]):
+        # Show top 4 compact quick picks on a single row with caliber context
+        for index, ammo in enumerate(self.ammo_items[:4]):
             button = QPushButton(
-                f"{ammo.short_name}\n"
+                f"{ammo.short_name} ({display_caliber(ammo.caliber)})\n"
                 + self._t(
                     "伤害 {damage:g} · 穿深 {penetration:g}",
                     damage=ammo.damage,
                     penetration=ammo.penetration_power,
                 )
             )
+            button.setObjectName("chip")
             button.setCheckable(True)
             button.setIcon(QIcon(str(self._ammo_icon(ammo))))
-            button.setIconSize(QSize(42, 42))
+            button.setIconSize(QSize(26, 26))
             button.clicked.connect(
-                lambda _checked=False, item_id=ammo.id: self._select_ammo_by_id(item_id)
+                lambda _checked=False, item_id=ammo.id: self._select_ammo_by_id(item_id, close=True)
             )
             self.ammo_choice_group.addButton(button)
-            self.ammo_choice_grid.addWidget(button, index // 3, index % 3)
+            self.ammo_choice_grid.addWidget(button, 0, index)
 
     def _ammo_icon(self, ammo: Ammo) -> Path:
         # Only exact item IDs are allowed; a short name is not a globally unique identity.
@@ -1054,9 +1504,12 @@ class MainWindow(QMainWindow):
 
     def _open_ammo_search(self, *_args, favorites: bool = False) -> None:
         self._favorites_only = favorites
+        with QSignalBlocker(self.search_fav_toggle):
+            self.search_fav_toggle.setChecked(favorites)
         with QSignalBlocker(self.search_input):
             self.search_input.setText("" if favorites else self.global_search.text())
         self._refresh_ammo()
+        self._fit_dialog(self.search_dialog, max_w=1040, max_h=740)
         self.search_input.setFocus()
         self.search_dialog.show()
         self.search_dialog.raise_()
@@ -1142,7 +1595,7 @@ class MainWindow(QMainWindow):
     def _open_armor_editor(self) -> None:
         self._editing_layer = None
         self._refresh_layers()
-        self._fit_dialog(self.armor_dialog)
+        self._fit_dialog(self.armor_dialog, max_w=1080, max_h=700)
         self.armor_dialog.show()
         self.armor_dialog.raise_()
 
@@ -1179,10 +1632,13 @@ class MainWindow(QMainWindow):
             return
         carrier_id = self.carrier_combo.currentData()
         carrier = next(item for item in ARMOR_CARRIERS if item.id == carrier_id)
+        search_text = self.plate_search_input.text().strip().casefold() if hasattr(self, "plate_search_input") else ""
         self.plate_combo.blockSignals(True)
         self.plate_combo.clear()
         for plate in ARMOR_PLATES:
+            haystack = f"{plate.name} {plate.name_zh} {plate.material.value} {plate.armor_class}".casefold()
             if (slot in plate.slots
+                    and (not search_text or search_text in haystack)
                     and (not self.plate_class_filter.currentData()
                          or plate.armor_class == self.plate_class_filter.currentData())
                     and (not self.plate_material_filter.currentData()
@@ -1233,7 +1689,7 @@ class MainWindow(QMainWindow):
             self._editing_layer = None
             return
         if index is None and len(self.layers) >= 12:
-            QMessageBox.information(self, "护甲层数", "最多允许 12 层，请编辑或删除已有层。")
+            QMessageBox.information(self, self._t("护甲层数"), self._t("最多允许 12 层，请编辑或删除已有层。"))
             return
         material = ArmorMaterial(self.material_group.checkedButton().property("material"))
         layer_type = ArmorLayerType(self.armor_type_group.checkedButton().property("armor_type"))
@@ -1273,6 +1729,7 @@ class MainWindow(QMainWindow):
         self._schedule_analysis()
 
     def _refresh_layers(self) -> None:
+        previous_row = self.layer_table.currentRow()
         self.layer_table.blockSignals(True)
         self.layer_table.setRowCount(len(self.layers))
         path_parts = []
@@ -1286,7 +1743,10 @@ class MainWindow(QMainWindow):
                 self._t("启用") if layer.enabled else self._t("停用"),
             )
             for column, value in enumerate(values):
-                self.layer_table.setItem(row, column, QTableWidgetItem(value))
+                item = QTableWidgetItem(value)
+                if column in (0, 2, 4):
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.layer_table.setItem(row, column, item)
             path_parts.append(
                 f"{row + 1}. {self._t(layer.name)}  "
                 f"{layer.current_durability:.0f}/{layer.original_max_durability:.0f}"
@@ -1296,16 +1756,49 @@ class MainWindow(QMainWindow):
         self.empty_result_panel.setVisible(not self.layers)
         self.result_tabs.setVisible(bool(self.layers))
         self.path_summary.setText("\n".join(path_parts) if path_parts else self._t("尚未添加护甲"))
+        self.path_summary.setVisible(not self.layers)
         self.confirm_layer_button.setText(
             self._t("确认并添加为第 {layer} 层", layer=len(self.layers) + 1)
         )
+        selected_row = min(max(previous_row, 0), len(self.layers) - 1) if self.layers else -1
+        self._rebuild_inline_layers(selected_row)
         if self.layers:
-            row = min(max(self.layer_table.currentRow(), 0), len(self.layers) - 1)
-            self.layer_table.selectRow(row)
-            self._load_durability_controls(self.layers[row])
+            self.layer_table.selectRow(selected_row)
+            self._load_durability_controls(self.layers[selected_row])
         else:
             self.durability_spin.setRange(0, 0)
             self.durability_label.setText(self._t("请先添加护甲"))
+
+    def _rebuild_inline_layers(self, selected_row: int) -> None:
+        while self.inline_layer_layout.count():
+            item = self.inline_layer_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                if isinstance(widget, QAbstractButton):
+                    self.inline_layer_group.removeButton(widget)
+                widget.deleteLater()
+        self.inline_layer_host.setVisible(bool(self.layers))
+        for row, layer in enumerate(self.layers):
+            disabled_tag = "" if layer.enabled else self._t("（停用）")
+            text = (
+                f"{row + 1}. {self._t(layer.name)}  ·  "
+                f"C{layer.armor_class} {layer.current_durability:.0f}/{layer.original_max_durability:.0f}"
+                f"{disabled_tag}"
+            )
+            button = QPushButton(text)
+            button.setObjectName("layerRow")
+            button.setCheckable(True)
+            button.setChecked(row == selected_row)
+            button.clicked.connect(lambda _checked=False, idx=row: self._select_inline_layer(idx))
+            self.inline_layer_group.addButton(button, row)
+            self.inline_layer_layout.addWidget(button)
+
+    def _select_inline_layer(self, row: int) -> None:
+        if 0 <= row < len(self.layers):
+            self.layer_table.selectRow(row)
+            self._load_durability_controls(self.layers[row])
+            if self.current_result is not None:
+                self._plot_result(self.current_result)
 
     def _layer_selection_changed(
         self, current_row: int, _current_column: int, _previous_row: int, _previous_column: int
@@ -1386,8 +1879,8 @@ class MainWindow(QMainWindow):
         for button in self.armor_type_group.buttons():
             if button.property("armor_type") == layer.layer_type:
                 button.setChecked(True)
-        self.confirm_layer_button.setText(f"保存第 {row+1} 层（不添加新层）")
-        self._fit_dialog(self.armor_dialog)
+        self.confirm_layer_button.setText(self._t("保存第 {layer} 层（不添加新层）", layer=row + 1))
+        self._fit_dialog(self.armor_dialog, max_w=1080, max_h=700)
         self.armor_dialog.show()
 
     def _remove_layer(self) -> None:
@@ -1497,6 +1990,14 @@ class MainWindow(QMainWindow):
         self.result_context.setText(self._t("{ruleset}\n数据：{data}", ruleset=result.ruleset_version, data=result.data_version))
         conditional = result.conditional_penetrating_damage
         conditional_text = f"{conditional:.2f}" if conditional is not None else "—"
+        self.audit_summary_label.setText(
+            f"{sampling}  ·  "
+            + self._t(
+                "首穿 {prob} · 整轮期望伤 {dmg:.1f}",
+                prob=f"{result.final_penetration_probability:.1%}",
+                dmg=result.expected_burst_total_damage,
+            )
+        )
         self.audit_context.setText(
             self._t("成功穿透时首发肉伤合计：{damage}\n", damage=conditional_text)
             + sampling + "\n"
@@ -1506,6 +2007,8 @@ class MainWindow(QMainWindow):
         self._fill_layer_results(result)
         self._fill_burst_results(result)
         self._plot_result(result)
+        if self.result_tabs.currentIndex() == 3:
+            self._refresh_compare()
         self.status.setText(self._t("计算完成 · 参数、曲线和导出对应同一快照。"))
 
     def _set_empty_result_state(self) -> None:
@@ -1514,12 +2017,14 @@ class MainWindow(QMainWindow):
         self.empty_result_panel.show()
         self.result_tabs.hide()
         self.penetration_metric.setStyleSheet(
-            "font-size: 30px; font-weight: 850; color: #f2c86f;"
+            "font-size: 28px; font-weight: 800; color: #ecc26a;"
         )
         self.penetration_metric.setText(self._t("请选择护甲"))
         self.conclusion.setText(
             self._t("选择弹药后，使用护甲预设或打开路径编辑器添加第一层。")
         )
+        if hasattr(self, "audit_summary_label"):
+            self.audit_summary_label.setText("")
         for value in self.result_values.values():
             value.setText("—")
 
@@ -1536,8 +2041,10 @@ class MainWindow(QMainWindow):
                 f"{layer.remaining_penetration:.1f}",
             )
             for column, value in enumerate(values):
-                self.layer_result_table.setItem(row, column, QTableWidgetItem(value))
-        self.layer_result_table.resizeColumnsToContents()
+                item = QTableWidgetItem(value)
+                if column > 0:
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.layer_result_table.setItem(row, column, item)
 
     def _fill_burst_results(self, result) -> None:
         probabilities = result.penetration_probability_by_shot
@@ -1552,8 +2059,10 @@ class MainWindow(QMainWindow):
                 " / ".join(f"{value:.1f}" for value in snapshot.durability),
             )
             for column, value in enumerate(values):
-                self.burst_table.setItem(row, column, QTableWidgetItem(value))
-        self.burst_table.resizeColumnsToContents()
+                item = QTableWidgetItem(value)
+                if column < 3:
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                self.burst_table.setItem(row, column, item)
 
     def _plot_result(self, result) -> None:
         self.plot.clear()
@@ -1628,7 +2137,7 @@ class MainWindow(QMainWindow):
 
     def _toggle_advanced(self, checked: bool) -> None:
         self.advanced_panel.setVisible(checked)
-        self.advanced_button.setText(self._t("高级参数  ⌄" if checked else "高级参数  ›"))
+        self.advanced_button.setText(self._t("距离与高级参数  ⌄" if checked else "距离与高级参数  ›"))
 
     def _toggle_compact(self) -> None:
         self.input_panel.setVisible(not self.input_panel.isVisible())
@@ -1651,23 +2160,71 @@ class MainWindow(QMainWindow):
         if not self.layers:
             return
         from .engine import analyze
+
         self.compare_table.setHorizontalHeaderLabels(
-            [self._t(label) for label in ("弹药", "口径", "首颗穿透", "每发弹丸数", "穿深", "首颗期望肉伤")])
-        ammo_items = self.database.all_ammo()
-        self.compare_table.setSortingEnabled(False)
-        self.compare_table.setRowCount(len(ammo_items))
-        for row, ammo in enumerate(ammo_items):
-            scenario = replace(self._scenario(), ammo=replace(ammo, projectile_count=1), shot_count=1)
+            [self._t(label) for label in ("弹药", "口径", "首颗穿透", "每发弹丸数", "穿深", "首颗期望肉伤")]
+        )
+        query = self.compare_search.text().strip() if hasattr(self, "compare_search") else ""
+        selected_caliber = self.compare_caliber.currentData() if hasattr(self, "compare_caliber") else ""
+        if selected_caliber == "__current__" and self.selected_ammo is not None:
+            selected_caliber = display_caliber(self.selected_ammo.caliber)
+        favorites_only = (
+            self.compare_favorites_only.isChecked()
+            if hasattr(self, "compare_favorites_only")
+            else False
+        )
+        ammo_items = self.database.search_ammo(query, selected_caliber or "", self.i18n.locale)
+        if favorites_only:
+            ammo_items = [item for item in ammo_items if self.database.is_favorite(item.id)]
+
+        base_scenario = self._scenario()
+        scored = []
+        for ammo in ammo_items:
+            scenario = replace(base_scenario, ammo=replace(ammo, projectile_count=1), shot_count=1)
             result = analyze(scenario, self.ruleset)
-            values = (ammo.short_name, ammo.caliber, result.final_penetration_probability*100,
-                      ammo.projectile_count, ammo.penetration_power, result.expected_health_damage)
-            for col, value in enumerate(values):
-                item = QTableWidgetItem()
-                item.setData(Qt.ItemDataRole.DisplayRole, round(value, 2) if isinstance(value,float) else value)
-                item.setData(Qt.ItemDataRole.UserRole, ammo.id if col==0 else value)
-                self.compare_table.setItem(row,col,item)
+            scored.append((ammo, result))
+
+        # Default ranking: highest penetration probability first, then expected damage and pen power
+        scored.sort(
+            key=lambda pair: (
+                -pair[1].final_penetration_probability,
+                -pair[1].expected_health_damage,
+                -pair[0].penetration_power,
+                pair[0].short_name.casefold(),
+            )
+        )
+
+        selected_id = self.selected_ammo.id if self.selected_ammo else None
+        highlight_bg = QBrush(QColor("#262218"))
+        self.compare_table.setSortingEnabled(False)
+        self.compare_table.setRowCount(len(scored))
+        for row, (ammo, result) in enumerate(scored):
+            pen_pct = result.final_penetration_probability * 100.0
+            is_selected = ammo.id == selected_id
+            marker = "● " if is_selected else ("★ " if self.database.is_favorite(ammo.id) else "")
+            name_item = QTableWidgetItem(f"{marker}{ammo.short_name}")
+            name_item.setData(Qt.ItemDataRole.UserRole, ammo.id)
+            name_item.setToolTip(ammo.display_name(self.i18n.locale))
+            caliber_item = QTableWidgetItem(display_caliber(ammo.caliber))
+            pen_item = NumericTableWidgetItem(f"{pen_pct:.1f}%", pen_pct)
+            if pen_pct >= 80.0:
+                pen_item.setForeground(QBrush(QColor("#62d190")))
+            elif pen_pct >= 40.0:
+                pen_item.setForeground(QBrush(QColor("#ecc26a")))
+            else:
+                pen_item.setForeground(QBrush(QColor("#929fad")))
+            pellets_item = NumericTableWidgetItem(str(ammo.projectile_count), ammo.projectile_count)
+            pen_power_item = NumericTableWidgetItem(f"{ammo.penetration_power:g}", ammo.penetration_power)
+            dmg_item = NumericTableWidgetItem(
+                f"{result.expected_health_damage:.1f}", result.expected_health_damage
+            )
+            row_items = (name_item, caliber_item, pen_item, pellets_item, pen_power_item, dmg_item)
+            for col, item in enumerate(row_items):
+                if is_selected:
+                    item.setBackground(highlight_bg)
+                self.compare_table.setItem(row, col, item)
         self.compare_table.setSortingEnabled(True)
-        self.compare_table.resizeColumnsToContents()
+        self.compare_table.sortItems(2, Qt.SortOrder.DescendingOrder)
 
     def _use_compare_ammo(self, row: int, _column: int) -> None:
         item_id = self.compare_table.item(row, 0).data(Qt.ItemDataRole.UserRole)
@@ -1764,6 +2321,10 @@ class MainWindow(QMainWindow):
         )
         form.addRow("语言", language_combo)
         form.addRow("状态", QLabel(store.status()))
+        latest_audit = BUNDLED_CATALOG.get("audit", {}).get("latest_refresh", {})
+        form.addRow("游戏版本", QLabel(str(latest_audit.get("game_version", "1.3.5.1.48982"))))
+        form.addRow("数据模式", QLabel("PvP 正式版"))
+        form.addRow("核验时间", QLabel(str(latest_audit.get("reviewed_at_local", latest_audit.get("reviewed_at", DATA_VERSION[-10:])))))
         form.addRow(
             "当前快照",
             QLabel(snapshot.get("snapshot_id") if snapshot else DATA_VERSION),
@@ -1796,6 +2357,18 @@ class MainWindow(QMainWindow):
             ["ID", "字段", "采用值", "采用来源", "拒绝值", "拒绝来源"]
         )
         conflicts = snapshot.get("conflicts", []) if snapshot else []
+        if not conflicts:
+            for item in BUNDLED_CATALOG.get("conflicts", []):
+                conflicts.append(
+                    {
+                        "id": item.get("id", ""),
+                        "field": item.get("field", ""),
+                        "chosen": item.get("retained_value", item.get("wiki", "")),
+                        "chosen_source": "tarkov.dev (PvP)",
+                        "rejected": item.get("fandom_wiki", item.get("chart", "")),
+                        "rejected_source": item.get("status", "wiki/chart"),
+                    }
+                )
         conflict_table.setRowCount(len(conflicts))
         for row, conflict in enumerate(conflicts):
             for column, key in enumerate(
@@ -1827,6 +2400,7 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(geometry)
 
     def closeEvent(self, event) -> None:
+        self._startup_sync_timer.stop()
         self._analysis_timer.stop()
         self._ammo_icon_refresh_timer.stop()
         self._invalidate_worker()
@@ -1909,9 +2483,12 @@ class MainWindow(QMainWindow):
         self.manual_repaired_durability.setMaximum(original)
         self.manual_current_durability.setMaximum(self.manual_repaired_durability.value())
 
-    def _fit_dialog(self, dialog) -> None:
+    def _fit_dialog(self, dialog, *, max_w: int = 1040, max_h: int = 740) -> None:
         area = self.screen().availableGeometry()
-        dialog.resize(min(850, self.width(), area.width()-24), min(800, self.height(), area.height()-48))
+        dialog.resize(
+            min(max_w, max(640, self.width() - 40), area.width() - 24),
+            min(max_h, max(520, self.height() - 40), area.height() - 48),
+        )
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
@@ -1921,9 +2498,17 @@ class MainWindow(QMainWindow):
         desired = Qt.Orientation.Vertical if narrow else Qt.Orientation.Horizontal
         if self.splitter.orientation() != desired:
             self.splitter.setOrientation(desired)
-            self.splitter.setSizes([self.height()//2, self.height()//2] if narrow else [400,900])
-        self.brand_label.setVisible(self.width() >= 680)
-        self.data_version_label.setVisible(self.width() >= 600)
+            self.splitter.setSizes(
+                [int(self.height() * 0.48), int(self.height() * 0.52)]
+                if narrow
+                else [370, max(520, self.width() - 390)]
+            )
+        elif not narrow and self.width() >= 1400:
+            # Keep left rail focused and give wide 2K monitors generous space for results & comparison
+            left_w = min(410, max(350, int(self.width() * 0.22)))
+            self.splitter.setSizes([left_w, max(600, self.width() - left_w - 24)])
+        self.brand_label.setVisible(self.width() >= 760)
+        self.data_version_label.setVisible(self.width() >= 640)
         self.input_panel.setMinimumWidth(0)
         self.results_panel.setMinimumWidth(0)
         # Initial show/resize happens before the child scroll viewport is laid out.
