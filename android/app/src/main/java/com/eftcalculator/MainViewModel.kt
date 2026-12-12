@@ -7,6 +7,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.eftcalculator.data.AmmoEntity
 import com.eftcalculator.data.AppDatabase
+import com.eftcalculator.data.CatalogSync
 import com.eftcalculator.data.DataSyncWorker
 import com.eftcalculator.data.PreferencesRepository
 import com.eftcalculator.engine.PythonSimulationEngine
@@ -125,18 +126,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             val dao = database.ammoDao()
-            val existing = dao.all().associateBy { it.id }
-            val bundled = bundledAmmo()
-            val syncedAt = preferences.lastSync.first()
-            // Only replace the old shipped snapshot, never a newer/user-imported one.
-            val install = bundled.filter { item ->
-                existing[item.id]?.source.let { source -> source == null || source == "bundled" ||
-                    source == "TarkovTracker/tarkovdata" ||
-                    (source.startsWith("wiki-reviewed-") && source.takeLast(10) < item.source.takeLast(10)) ||
-                    (source == "tarkov.dev" && syncedAt < 1792857600000L) }
+            val bundled = application.assets.open("catalog.json").bufferedReader().use {
+                CatalogSync.readBundle(it.readText())
             }
+            val syncedAt = preferences.lastSync.first()
             database.withTransaction {
-                dao.upsertAll(install)
+                val existing = dao.all().associateBy { it.id }
+                dao.upsertAll(CatalogSync.rowsToInstall(bundled, existing, syncedAt))
                 bundled.forEach { item ->
                     legacyId(item)?.let { old ->
                         if (dao.isFavorite(old)) dao.addFavorite(com.eftcalculator.data.FavoriteEntity(item.id))
@@ -371,23 +367,5 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         "aluminum" -> 0.45
         "ceramic", "glass" -> 0.6
         else -> error("Unknown armor material: $material")
-    }
-
-    private fun bundledAmmo(): List<AmmoEntity> {
-        val raw = getApplication<Application>().assets.open("catalog.json").bufferedReader().use { it.readText() }
-        val root = JSONObject(raw)
-        val items = root.getJSONArray("ammo")
-        return (0 until items.length()).map { i ->
-            val item = items.getJSONObject(i)
-            val name = item.getString("name")
-            val short = item.getString("short_name")
-            val zh = item.optJSONObject("localized_names")?.optString("zh")
-            val caliber = item.getString("caliber")
-            AmmoEntity(item.getString("id"), name, short, caliber,
-                item.getDouble("damage"), item.getDouble("penetration_power"),
-                item.getDouble("armor_damage_percent"), item.getInt("projectile_count"),
-                item.optDouble("muzzle_velocity").takeIf { it.isFinite() },
-                root.getString("version"), "$name $short $caliber ${zh.orEmpty()} ${item.optJSONArray("aliases")?.let { aliases -> (0 until aliases.length()).joinToString(" ") { aliases.getString(it) } }.orEmpty()}", zh)
-        }
     }
 }

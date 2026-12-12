@@ -12,7 +12,7 @@ from pathlib import Path
 
 import httpx
 
-from .data_sources import DataSourceAdapter, TarkovDevAdapter, TarkovTrackerAdapter
+from .data_sources import DataSourceAdapter, TarkovDevAdapter
 from .models import Ammo
 
 LOGGER = logging.getLogger(__name__)
@@ -110,7 +110,8 @@ class DataSynchronizer:
         adapters: tuple[DataSourceAdapter, ...] | None = None,
     ) -> None:
         self.store = store
-        self.adapters = adapters or (TarkovDevAdapter(), TarkovTrackerAdapter())
+        # Historical mirrors can be injected for audits, never as a live update source.
+        self.adapters = (TarkovDevAdapter(),) if adapters is None else adapters
 
     async def sync(self, *, force: bool = False) -> SyncReport:
         if not self.store.should_sync(force=force):

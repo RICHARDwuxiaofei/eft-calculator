@@ -58,3 +58,26 @@ def test_desktop_session_restores_layers_conditions_and_custom_values(qtbot,tmp_
     assert second.layers[0].displayed_max_durability == 30
     second.close()
     second.thread_pool.waitForDone(10000)
+
+
+def test_invalid_and_future_sessions_survive_default_autosave(qtbot, tmp_path):
+    db = Database(tmp_path / "session-recovery.sqlite3")
+    w = MainWindow(db)
+    qtbot.addWidget(w)
+    w.close()
+    valid = db.load_session()
+    future = json.dumps(dict(valid, schema_version=999))
+    malformed_label = json.dumps(dict(valid, ammo=dict(valid["ammo"], localized_names=[])))
+    records = ["not valid json", "null", future, malformed_label]
+    for raw in records:
+        with db.connection:
+            db.connection.execute("UPDATE metadata SET value=? WHERE key='last_session'", (raw,))
+        restored = MainWindow(db)
+        qtbot.addWidget(restored)
+        restored.close()
+        assert db.load_session()["schema_version"] == 1
+
+    copies = db.connection.execute(
+        "SELECT value FROM metadata WHERE key LIKE 'recovery:last_session:%'"
+    ).fetchall()
+    assert sorted(row[0] for row in copies) == sorted(records)

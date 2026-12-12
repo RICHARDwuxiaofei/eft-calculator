@@ -18,7 +18,10 @@ from ..models import (
 def load_payload(value: str | dict[str, Any]) -> dict[str, Any]:
     def reject_constant(token: str):
         raise ValueError(f"Non-finite JSON number: {token}")
-    result = json.loads(value, parse_constant=reject_constant) if isinstance(value, str) else value
+    try:
+        result = json.loads(value, parse_constant=reject_constant) if isinstance(value, str) else value
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds supported depth") from exc
     if not isinstance(result, dict):
         raise ValueError("Scenario must be a JSON object")  # noqa: TRY004 - public validation boundary
     return result

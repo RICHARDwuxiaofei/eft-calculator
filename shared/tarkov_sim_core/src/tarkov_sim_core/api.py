@@ -4,10 +4,9 @@ from typing import Any
 
 from .engine import analyze, simulate
 from .rulesets import CurrentApproximation, ExperimentalRuleset
-from .serialization import dump_json, load_payload, result_to_dict, scenario_from_dict
-from .validation import validate_scenario_payload
+from .serialization import dump_json, load_payload, result_to_dict
+from .validation import SCHEMA_VERSION, parse_scenario_payload, validate_scenario_payload
 
-SCHEMA_VERSION = 1
 CORE_VERSION = "2.2.3"
 
 
@@ -45,32 +44,32 @@ def validate_scenario_json(value: str | dict[str, Any]) -> str:
     return dump_json({"schema_version": SCHEMA_VERSION, "valid": not errors, "errors": errors})
 
 
-def _calculate(value: str | dict[str, Any], *, monte_carlo: bool) -> str:
+def _calculate(value: str | dict[str, Any], *, monte_carlo: bool) -> dict[str, Any]:
     try:
         payload = load_payload(value)
-        errors = validate_scenario_payload(payload)
-        if errors:
-            return dump_json({"schema_version": SCHEMA_VERSION, "ok": False, "errors": errors})
-        scenario = scenario_from_dict(payload)
+        scenario, errors = parse_scenario_payload(payload)
+        if scenario is None:
+            return {"schema_version": SCHEMA_VERSION, "ok": False, "errors": errors}
         result = (
             simulate(scenario, _ruleset(payload))
             if monte_carlo
             else analyze(scenario, _ruleset(payload))
         )
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
-        return dump_json({"schema_version": SCHEMA_VERSION, "ok": False,
-                          "errors": [{"path": "$", "message": str(exc)}]})
-    return dump_json(
-        {"schema_version": SCHEMA_VERSION, "ok": True, "result": result_to_dict(result)}
-    )
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "ok": False,
+            "errors": [{"path": "$", "message": str(exc)}],
+        }
+    return {"schema_version": SCHEMA_VERSION, "ok": True, "result": result_to_dict(result)}
 
 
 def calculate_analytic_json(value: str | dict[str, Any]) -> str:
-    return _calculate(value, monte_carlo=False)
+    return dump_json(_calculate(value, monte_carlo=False))
 
 
 def simulate_json(value: str | dict[str, Any]) -> str:
-    return _calculate(value, monte_carlo=True)
+    return dump_json(_calculate(value, monte_carlo=True))
 
 
 def compare_json(value: str | dict[str, Any]) -> str:
@@ -80,9 +79,18 @@ def compare_json(value: str | dict[str, Any]) -> str:
         if not isinstance(scenarios, list) or not 1 <= len(scenarios) <= 64:
             raise ValueError("scenarios must be a list of 1 to 64 scenarios")
     except (ValueError, TypeError) as exc:
-        return dump_json({"schema_version": SCHEMA_VERSION, "ok": False,
-                          "errors": [{"path": "scenarios", "message": str(exc)}]})
-    results = [load_payload(calculate_analytic_json(item)) for item in scenarios]
+        return dump_json(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "ok": False,
+                "errors": [{"path": "scenarios", "message": str(exc)}],
+            }
+        )
+    results = [_calculate(item, monte_carlo=False) for item in scenarios]
     return dump_json(
-        {"schema_version": SCHEMA_VERSION, "ok": all(x.get("ok") for x in results), "items": results}
+        {
+            "schema_version": SCHEMA_VERSION,
+            "ok": all(x.get("ok") for x in results),
+            "items": results,
+        }
     )

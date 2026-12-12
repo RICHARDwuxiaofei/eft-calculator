@@ -10,6 +10,7 @@ from PySide6.QtCore import (
     QObject,
     QRunnable,
     QSettings,
+    QSignalBlocker,
     QSize,
     QStringListModel,
     Qt,
@@ -154,6 +155,7 @@ class MainWindow(QMainWindow):
         self.i18n = I18n(requested_locale)
         self.ruleset = CurrentApproximation()
         self.ammo_items: list[Ammo] = []
+        self._favorites_only = False
         self.selected_ammo: Ammo | None = None
         self.layers: list[ArmorLayer] = []
         self.current_result = None
@@ -325,7 +327,7 @@ class MainWindow(QMainWindow):
             scroll.setWidget(content)
             wrapper = QVBoxLayout(dialog)
             wrapper.addWidget(scroll)
-        self.search_dialog.finished.connect(lambda *_: self._refresh_ammo())
+        self.search_dialog.finished.connect(self._search_closed)
 
     def _card(self, title: str) -> tuple[QFrame, QVBoxLayout]:
         frame = QFrame()
@@ -905,10 +907,12 @@ class MainWindow(QMainWindow):
 
     def _refresh_ammo(self, *_args) -> None:
         query = self.global_search.text().strip()
-        if hasattr(self, "search_input") and self.search_dialog.isVisible():
+        if self._favorites_only or (hasattr(self, "search_dialog") and self.search_dialog.isVisible()):
             query = self.search_input.text().strip()
         caliber = self.caliber_filter.currentData() if hasattr(self, "caliber_filter") else ""
         self.ammo_items = self.database.search_ammo(query, caliber, self.i18n.locale)
+        if self._favorites_only:
+            self.ammo_items = [item for item in self.ammo_items if self.database.is_favorite(item.id)]
         if not hasattr(self, "ammo_list"):
             return
         current_id = self.selected_ammo.id if self.selected_ammo else None
@@ -939,14 +943,16 @@ class MainWindow(QMainWindow):
             completion = f"{ammo.short_name} · {localized}"
             completion_labels.append(completion)
             self.completion_lookup[completion] = ammo.id
-        self.ammo_list.blockSignals(False)
-        self.completion_model.setStringList(completion_labels)
-        self._rebuild_quick_ammo_buttons()
+        # Restoring a highlight is not a user selection. It must not cancel a
+        # running calculation or overwrite edits to the custom form.
         if current_id:
             for index, ammo in enumerate(self.ammo_items):
                 if ammo.id == current_id:
                     self.ammo_list.setCurrentRow(index)
                     break
+        self.ammo_list.blockSignals(False)
+        self.completion_model.setStringList(completion_labels)
+        self._rebuild_quick_ammo_buttons()
 
     def _rebuild_quick_ammo_buttons(self) -> None:
         while self.ammo_choice_grid.count():
@@ -1037,19 +1043,20 @@ class MainWindow(QMainWindow):
             self._open_ammo_search()
 
     def _search_dialog_changed(self, text: str) -> None:
-        self.global_search.blockSignals(True)
-        self.global_search.setText(text)
-        self.global_search.blockSignals(False)
+        if not self._favorites_only:
+            with QSignalBlocker(self.global_search):
+                self.global_search.setText(text)
+        self._refresh_ammo()
+
+    def _search_closed(self, *_args) -> None:
+        self._favorites_only = False
         self._refresh_ammo()
 
     def _open_ammo_search(self, *_args, favorites: bool = False) -> None:
-        self.search_input.setText("" if favorites else self.global_search.text())
+        self._favorites_only = favorites
+        with QSignalBlocker(self.search_input):
+            self.search_input.setText("" if favorites else self.global_search.text())
         self._refresh_ammo()
-        if favorites:
-            for index in reversed(range(self.ammo_list.count())):
-                item_id = self.ammo_list.item(index).data(Qt.ItemDataRole.UserRole)
-                if not self.database.is_favorite(item_id):
-                    self.ammo_list.takeItem(index)
         self.search_input.setFocus()
         self.search_dialog.show()
         self.search_dialog.raise_()
@@ -1445,9 +1452,7 @@ class MainWindow(QMainWindow):
         if self._restoring_session:
             return
         self._save_session()
-        self._generation += 1
-        if self.worker:
-            self.worker.cancelled = True
+        self._invalidate_worker()
         self.current_result = None
         self.current_scenario = None
         if hasattr(self, "status"):
@@ -1593,14 +1598,15 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             QMessageBox.information(self, self._t("无法模拟"), str(exc))
 
-    def _simulation_result(self, result) -> None:
-        self._show_result(result)
-        self.status.setText(self._t("蒙特卡洛模拟完成"))
+    def _invalidate_worker(self) -> None:
+        # A synchronous preview or empty state won't start another worker.
+        # Release the current controls now; late signals still carry the old ID.
+        self._generation += 1
+        if self.worker is not None:
+            self.worker.cancelled = True
+            self._release_worker_controls()
 
-    def _simulation_error(self, message: str) -> None:
-        self.status.setText(self._t("模拟失败：{message}", message=message))
-
-    def _simulation_finished(self) -> None:
+    def _release_worker_controls(self) -> None:
         self.progress.hide()
         self.simulate_button.setEnabled(True)
         self.worker = None
@@ -1687,18 +1693,27 @@ class MainWindow(QMainWindow):
     def _cache_store(self) -> SnapshotStore:
         return SnapshotStore(default_database_path().parent / "data")
 
+    def _apply_snapshot(self, snapshot: dict) -> None:
+        self.database.apply_ammo_snapshot(snapshot)
+        self.data_version_label.setText(snapshot["snapshot_id"])
+        self._refresh_ammo()
+        # Sync must update the chosen item even when a search currently hides it.
+        selected = self.selected_ammo
+        if selected is not None and selected.source_version != "manual-override":
+            current = next((a for a in self.database.all_ammo() if a.id == selected.id), None)
+            if current is not None and current != selected:
+                self._set_selected_ammo(current)
+
     def _load_cached_snapshot(self) -> None:
         store = self._cache_store()
         snapshot = store.read()
         if snapshot:
             try:
-                self.database.apply_ammo_snapshot(snapshot)
+                self._apply_snapshot(snapshot)
             except ValueError as exc:
                 self.status.setText(str(exc))
                 return
             self.sync_button.setText(self._t("数据 · {status}", status=self._t(store.status())))
-            self.data_version_label.setText(snapshot["snapshot_id"])
-            self._refresh_ammo()
         if store.should_sync():
             self.sync_button.setText(self._t("数据 · 可更新"))
             if os.getenv("QT_QPA_PLATFORM") != "offscreen":
@@ -1714,24 +1729,21 @@ class MainWindow(QMainWindow):
         self.thread_pool.start(self.sync_worker)
 
     def _sync_finished(self, report) -> None:
+        self.sync_button.setEnabled(True)
+        self.sync_worker = None
+        self.sync_button.setText(self._t("数据 · 保留旧版"))
         if report.ok:
             snapshot = self._cache_store().read()
-            if snapshot:
-                try:
-                    self.database.apply_ammo_snapshot(snapshot)
-                except ValueError as exc:
-                    self.status.setText(str(exc))
-                    self.sync_button.setEnabled(True)
-                    self.sync_worker = None
-                    return
-                self.data_version_label.setText(snapshot["snapshot_id"])
-                self._refresh_ammo()
+            if not snapshot:
+                self.status.setText(self._t("数据 · 保留旧版"))
+                return
+            try:
+                self._apply_snapshot(snapshot)
+            except ValueError as exc:
+                self.status.setText(str(exc))
+                return
             self.sync_button.setText(self._t("数据 · 已更新"))
-        else:
-            self.sync_button.setText(self._t("数据 · 保留旧版"))
-        self.sync_button.setEnabled(True)
         self.status.setText(report.message)
-        self.sync_worker = None
 
     def _show_data_settings(self) -> None:
         store = self._cache_store()
@@ -1815,9 +1827,10 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(geometry)
 
     def closeEvent(self, event) -> None:
+        self._analysis_timer.stop()
+        self._ammo_icon_refresh_timer.stop()
+        self._invalidate_worker()
         self._save_session()
-        if self.worker:
-            self.worker.cancelled = True
         self.settings.setValue("geometry", self.saveGeometry())
         super().closeEvent(event)
 
@@ -1833,14 +1846,19 @@ class MainWindow(QMainWindow):
             "simulation_iterations": self.iterations.currentData(), "random_seed": 20260916})
 
     def _restore_session(self) -> None:
-        from tarkov_sim_core.serialization import scenario_from_dict
+        from tarkov_sim_core.validation import parse_scenario_payload
 
         try:
             payload = self.database.load_session()
             if payload is None:
                 return
-            restored = scenario_from_dict(payload)
-        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+            restored, errors = parse_scenario_payload(payload)
+            if restored is None:
+                raise ValueError(errors)
+            if restored.distance_m > self.distance.maximum():
+                raise ValueError("Saved distance exceeds the desktop control range")
+        except (ValueError, TypeError, RecursionError) as exc:
+            self.database.preserve_invalid_session()
             LOGGER.warning("Saved session retained but cannot be restored: %s", exc)
             return
         # Resolve current catalogue values for real items; custom overrides retain their inputs.
@@ -1857,9 +1875,7 @@ class MainWindow(QMainWindow):
 
 
     def _launch_worker(self, scenario: ShotScenario, *, preview: bool) -> None:
-        if self.worker:
-            self.worker.cancelled = True
-        self._generation += 1
+        self._invalidate_worker()
         generation = self._generation
         worker = SimulationWorker(scenario, self.ruleset)
         self.worker = worker
@@ -1886,9 +1902,7 @@ class MainWindow(QMainWindow):
     def _finish_generation(self, generation) -> None:
         self._running_workers.pop(generation, None)
         if generation == self._generation:
-            self.worker = None
-            self.progress.hide()
-            self.simulate_button.setEnabled(True)
+            self._release_worker_controls()
 
     def _limit_editor_durability(self, *_args) -> None:
         original = self.manual_max_durability.value()

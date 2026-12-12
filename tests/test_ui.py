@@ -4,7 +4,7 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from tarkov_armor_sim.data import SEED_AMMO, Database
+from tarkov_armor_sim.data import DATA_VERSION, SEED_AMMO, Database
 from tarkov_armor_sim.ui import MainWindow
 
 
@@ -141,7 +141,7 @@ def test_tracker_caliber_filter_and_search_rows_use_item_icons(qtbot, tmp_path) 
     database.apply_ammo_snapshot(
         {
             "snapshot_id": "tracker-ui",
-            "created_at": "2026-10-25T00:00:00+00:00",
+            "created_at": f"{DATA_VERSION[-10:]}T00:00:00+00:00",
             "ammo": [asdict(m855), asdict(m855a1)],
         }
     )

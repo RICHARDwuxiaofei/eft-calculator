@@ -1,0 +1,1107 @@
+{
+  "reviewed_at": "2026-12-12",
+  "game_mode": "regular",
+  "baseline_commit": "a1d45af3f25cbdf0897eac7da0bf4a8aa3ad34f6",
+  "baseline_catalog_sha256": "b02d937bf2c637619891e177b99a574eabc608ff0f92b785973df895bf1e0afd",
+  "tarkov_dev_last_modified": "2026-12-12T15:10:22Z",
+  "sources": {
+    "regular-items-en.json": {
+      "url": "https://json.tarkov.dev/regular/items",
+      "sha256": "03f31a16e8c9ead845c1b560a0c70b97df1cdf125d8b0bd7cee2a0e02e76607f"
+    },
+    "item-translations-en.json": {
+      "url": "https://json.tarkov.dev/regular/items_en",
+      "sha256": "ab59a437b529d0110c3f3aab518b0ad1629c36a8520eea025db9e08ec14db6f5"
+    },
+    "item-translations-zh.json": {
+      "url": "https://json.tarkov.dev/regular/items_zh",
+      "sha256": "4ee1db705918a7df5bd1b03c581cb3900ea0094763673ee2814c2c5f635807dc"
+    },
+    "wiki-ammo.html": {
+      "url": "https://www.eftarkov.com/ammo",
+      "sha256": "ce4a4681e1c1b2c0492b1036aa09de4b7d5cc97332df0610d6fee28d66b6c977"
+    },
+    "new-wiki.webp": {
+      "url": "https://www.eftarkov.com/uploads/base/6a60f36fb3d057447a095aee-base-image.webp",
+      "sha256": "c808f2942e5dd1dffb26baae9a45ba10af5e32bc3f12569d76e2c9a95a1725ee"
+    }
+  },
+  "counts": {
+    "approved_ammo": 185,
+    "reviewed_plates": 38,
+    "exact_images": 223,
+    "matched_existing_ammo_ids": 184
+  },
+  "existing_combat_values_changed": 0,
+  "existing_metadata_changes": {
+    "fragmentation_chance": 171,
+    "ricochet_chance": 8
+  },
+  "existing_numeric_wiki_matches": {
+    "damage": 183,
+    "penetration_power": 183,
+    "armor_damage_percent": 183
+  },
+  "metadata_before_after_by_stable_id": {
+    "54527a984bdc2d4e668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "54527ac44bdc2d36668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.44
+      ]
+    },
+    "560d61e84bdc2da74d8b4571": {
+      "fragmentation_chance": [
+        null,
+        0.08
+      ]
+    },
+    "5656d7c34bdc2d9d198b4587": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "56d59d3ad2720bdb418b4577": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "56dfef82d2720bbd668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.16
+      ]
+    },
+    "56dff026d2720bb8668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.17
+      ]
+    },
+    "56dff061d2720bb5668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.164
+      ]
+    },
+    "56dff0bed2720bb0668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "56dff216d2720bbd668b4568": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "56dff2ced2720bb4668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.17
+      ]
+    },
+    "56dff338d2720bbd668b4569": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "56dff3afd2720bba668b4567": {
+      "fragmentation_chance": [
+        null,
+        0.4
+      ]
+    },
+    "56dff421d2720b5f5a8b4567": {
+      "fragmentation_chance": [
+        null,
+        0.45
+      ]
+    },
+    "56dff4a2d2720bbd668b456a": {
+      "fragmentation_chance": [
+        null,
+        0.16
+      ]
+    },
+    "56dff4ecd2720b5f5a8b4568": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5735fdcd2459776445391d61": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "5735ff5c245977640e39ba7e": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "573601b42459776410737435": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "573602322459776445391df1": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "5736026a245977644601dc61": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "573603562459776430731618": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "573603c924597764442bd9cb": {
+      "fragmentation_chance": [
+        null,
+        0.166
+      ]
+    },
+    "573718ba2459775a75491131": {
+      "fragmentation_chance": [
+        null,
+        0.17
+      ]
+    },
+    "573719762459775a626ccbc1": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "573719df2459775a626ccbc2": {
+      "fragmentation_chance": [
+        null,
+        0.16
+      ]
+    },
+    "57371aab2459775a77142f22": {
+      "fragmentation_chance": [
+        null,
+        0.17
+      ]
+    },
+    "57371b192459775a9f58a5e0": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "57371e4124597760ff7b25f1": {
+      "fragmentation_chance": [
+        null,
+        0.166
+      ]
+    },
+    "57371eb62459776125652ac1": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "57371f2b24597761224311f1": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "57371f8d24597761006c6a81": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "5737201124597760fc4431f1": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5737207f24597760ff7b25f2": {
+      "fragmentation_chance": [
+        null,
+        0.4
+      ]
+    },
+    "573720e02459776143012541": {
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "57372140245977611f70ee91": {
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "5737218f245977612125ba51": {
+      "fragmentation_chance": [
+        null,
+        0.6
+      ]
+    },
+    "57a0dfb82459774d3078b56c": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "57a0e5022459774d1673f889": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "58820d1224597753c90aeb13": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "58864a4f2459770fcc257101": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "5887431f2459777e1612938f": {
+      "fragmentation_chance": [
+        null,
+        0.18
+      ]
+    },
+    "58dd3ad986f77403051cba8f": {
+      "fragmentation_chance": [
+        null,
+        0.17
+      ]
+    },
+    "59e0d99486f7744a32234762": {
+      "fragmentation_chance": [
+        null,
+        0.12
+      ]
+    },
+    "59e4cf5286f7741778269d8a": {
+      "fragmentation_chance": [
+        null,
+        0.12
+      ]
+    },
+    "59e4d24686f7741776641ac7": {
+      "fragmentation_chance": [
+        null,
+        0.075
+      ]
+    },
+    "59e4d3d286f774176a36250a": {
+      "fragmentation_chance": [
+        null,
+        0.4
+      ]
+    },
+    "59e6542b86f77411dc52a77a": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "59e655cb86f77411dc52a77b": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "59e6658b86f77411d949b250": {
+      "fragmentation_chance": [
+        null,
+        0.45
+      ]
+    },
+    "59e68f6f86f7746c9f75e846": {
+      "fragmentation_chance": [
+        null,
+        0.328
+      ]
+    },
+    "59e6906286f7746c9f75e847": {
+      "fragmentation_chance": [
+        null,
+        0.428
+      ]
+    },
+    "59e690b686f7746c9f75e848": {
+      "fragmentation_chance": [
+        null,
+        0.42
+      ]
+    },
+    "59e6918f86f7746c9f75e849": {
+      "fragmentation_chance": [
+        null,
+        0.03
+      ]
+    },
+    "59e6920f86f77411d82aa167": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "59e6927d86f77411da468256": {
+      "fragmentation_chance": [
+        null,
+        0.7
+      ]
+    },
+    "59e77a2386f7742ee578960a": {
+      "fragmentation_chance": [
+        null,
+        0.083
+      ]
+    },
+    "5a269f97c4a282000b151807": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5a26abfac4a28232980eabff": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "5a26ac06c4a282000c5a90a8": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "5a26ac0ec4a28200741e1e18": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5a3c16fe86f77452b62de32a": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "5a6086ea4f39f99cd479502f": {
+      "ricochet_chance": [
+        0.3,
+        0.25
+      ],
+      "fragmentation_chance": [
+        null,
+        0.14
+      ]
+    },
+    "5a608bf24f39f98ffc77720e": {
+      "fragmentation_chance": [
+        null,
+        0.14
+      ]
+    },
+    "5ba2678ad4351e44f824b344": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5ba26812d4351e003201fef1": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "5ba26835d4351e0035628ff5": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5ba26844d4351e00334c9475": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5c0d56a986f774449d5de529": {
+      "fragmentation_chance": [
+        null,
+        1
+      ]
+    },
+    "5c0d591486f7744c505b416f": {
+      "fragmentation_chance": [
+        null,
+        1
+      ]
+    },
+    "5c0d5ae286f7741e46554302": {
+      "fragmentation_chance": [
+        null,
+        0.9
+      ]
+    },
+    "5c0d5e4486f77478390952fe": {
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "5c0d668f86f7747ccb7f13b2": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5c0d688c86f77413ae3407b2": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5c3df7d588a4501f290594e5": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "5c925fa22e221601da359b7b": {
+      "fragmentation_chance": [
+        null,
+        0.05
+      ]
+    },
+    "5cadf6ddae9215051e1c23b2": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "5cadf6e5ae921500113bb973": {
+      "fragmentation_chance": [
+        null,
+        0.7
+      ]
+    },
+    "5cadf6eeae921500134b2799": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "5cc80f38e4a949001152b560": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5cc80f53e4a949000e1ea4f8": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5cc80f67e4a949035e43bbba": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "5cc80f79e4a949033c7343b2": {
+      "fragmentation_chance": [
+        null,
+        0.8
+      ]
+    },
+    "5cc80f8fe4a949033b0224a2": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "5cc86832d7f00c000d3a6e6c": {
+      "fragmentation_chance": [
+        null,
+        1
+      ]
+    },
+    "5cc86840d7f00c002412c56c": {
+      "fragmentation_chance": [
+        null,
+        0.7
+      ]
+    },
+    "5d6e6869a4b9361c140bcfde": {
+      "fragmentation_chance": [
+        null,
+        0.12
+      ]
+    },
+    "5d6e6891a4b9361bd473feea": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5d6e689ca4b9361bc8618956": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "5d6e68a8a4b9360b6c0d54e2": {
+      "fragmentation_chance": [
+        null,
+        0.03
+      ]
+    },
+    "5d6e68b3a4b9361bca7e50b5": {
+      "fragmentation_chance": [
+        null,
+        0.38
+      ]
+    },
+    "5d6e68c4a4b9361b93413f79": {
+      "fragmentation_chance": [
+        null,
+        0.05
+      ]
+    },
+    "5d6e68d1a4b93622fe60e845": {
+      "fragmentation_chance": [
+        null,
+        0.39
+      ]
+    },
+    "5d6e68dea4b9361bcc29e659": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5d6e68e6a4b9361c140bcfe0": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5d6e6a05a4b93618084f58d0": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5d6e6a42a4b9364f07165f52": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "5d6e6a53a4b9361bd473feec": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5d6e6a5fa4b93614ec501745": {
+      "fragmentation_chance": [
+        null,
+        1
+      ]
+    },
+    "5e023cf8186a883be655e54f": {
+      "fragmentation_chance": [
+        null,
+        0.18
+      ]
+    },
+    "5e023d34e8a400319a28ed44": {
+      "fragmentation_chance": [
+        null,
+        0.081
+      ]
+    },
+    "5e023d48186a883be655e551": {
+      "fragmentation_chance": [
+        null,
+        0.083
+      ]
+    },
+    "5e023e53d4353e3302577c4c": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5e023e6e34d52a55c3304f71": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "5e023e88277cce2b522ff2b1": {
+      "fragmentation_chance": [
+        null,
+        0.7
+      ]
+    },
+    "5e81f423763d9f754677bf2e": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "5e85a9f4add9fe03027d9bf1": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "5e85aa1a988a8701445df1f5": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5ea2a8e200685063ec28c05a": {
+      "fragmentation_chance": [
+        null,
+        1
+      ]
+    },
+    "5efb0c1bd79ff02a1f5e68d9": {
+      "fragmentation_chance": [
+        null,
+        0.13
+      ]
+    },
+    "5efb0cabfb3e451d70735af5": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "5efb0d4f4bc50b58e81710f3": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "5efb0da7a29a85116f6ea05f": {
+      "fragmentation_chance": [
+        null,
+        0.05
+      ]
+    },
+    "5efb0e16aeb21837e749c7ff": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "5efb0fc6aeb21837e749c801": {
+      "ricochet_chance": [
+        0.066,
+        0.065
+      ],
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "5f0596629e22f464da6bbdd9": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "5fbe3ffdf8b6a877a729ea82": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "5fc275cf85fd526b824a571a": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "5fc382a9d724d907e2077dab": {
+      "fragmentation_chance": [
+        null,
+        0.13
+      ]
+    },
+    "5fc382b6d6fa9c00c571bbc3": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "5fc382c1016cce60e8341b20": {
+      "fragmentation_chance": [
+        null,
+        0.6
+      ]
+    },
+    "5fd20ff893a8961fc660a954": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "60194943740c5d77f6705eea": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "601949593ae8f707c4608daa": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "601aa3d2b2bcb34913271e6d": {
+      "fragmentation_chance": [
+        null,
+        0.05
+      ]
+    },
+    "61962b617c6c7b169525f168": {
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "61962d879bb3d20b0946d385": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "6196364158ef8c428c287d9f": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "6196365d58ef8c428c287da1": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "619636be6db0f2477964e710": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "62330b3ed4dc74626d570b95": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "62330bfadc5883093563729b": {
+      "fragmentation_chance": [
+        null,
+        0.6
+      ]
+    },
+    "62330c18744e5e31df12f516": {
+      "fragmentation_chance": [
+        null,
+        0.6
+      ]
+    },
+    "62330c40bdd19b369e1e53d1": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "64b6979341772715af0f9c39": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "64b7af434b75259c590fa893": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "64b7af5a8532cf95ee0a0dbd": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "64b7af734b75259c590fa895": {
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "64b7bbb74b75259c590fa897": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "64b8725c4b75259c590fa899": {
+      "fragmentation_chance": [
+        null,
+        0.15
+      ]
+    },
+    "64b8f7968532cf95ee0a0dbf": {
+      "fragmentation_chance": [
+        null,
+        0.2
+      ]
+    },
+    "64b8f7b5389d7ffd620ccba2": {
+      "fragmentation_chance": [
+        null,
+        0.24
+      ]
+    },
+    "64b8f7c241772715af0f9c3d": {
+      "fragmentation_chance": [
+        null,
+        0.4
+      ]
+    },
+    "6529243824cbe3c74a05e5c1": {
+      "fragmentation_chance": [
+        null,
+        0.12
+      ]
+    },
+    "6529302b8c26af6326029fb7": {
+      "fragmentation_chance": [
+        null,
+        0.18
+      ]
+    },
+    "6576f4708ca9c4381d16cd9d": {
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "6576f93989f0062e741ba952": {
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "6576f96220d53a5b8f3e395e": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "660137d8481cc6907a0c5cda": {
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "660137ef76c1b56143052be8": {
+      "fragmentation_chance": [
+        null,
+        0.03
+      ]
+    },
+    "668fe62ac62660a5d8071446": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "66a0d1c87d0d369e270bb9de": {
+      "fragmentation_chance": [
+        null,
+        0.7
+      ]
+    },
+    "66a0d1e0ed648d72fe064d06": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "66a0d1f88486c69fce00fdf6": {
+      "fragmentation_chance": [
+        null,
+        0.3
+      ]
+    },
+    "6768c25aa7b238f14a08d3f6": {
+      "ricochet_chance": [
+        0.25,
+        0.3
+      ],
+      "fragmentation_chance": [
+        null,
+        0.13
+      ]
+    },
+    "67c540c3d0538d12ec036c08": {
+      "ricochet_chance": [
+        null,
+        0.3
+      ],
+      "fragmentation_chance": [
+        null,
+        0.1
+      ]
+    },
+    "67c540cfb032bbdb530201b8": {
+      "ricochet_chance": [
+        null,
+        0.2
+      ],
+      "fragmentation_chance": [
+        null,
+        0.35
+      ]
+    },
+    "67d41936f378a36c4706eeb9": {
+      "fragmentation_chance": [
+        null,
+        0.12
+      ]
+    },
+    "67dc212493ce32834b0fa446": {
+      "fragmentation_chance": [
+        null,
+        0.07
+      ]
+    },
+    "67dc255ee3028a8b120efc48": {
+      "fragmentation_chance": [
+        null,
+        0.05
+      ]
+    },
+    "67dc2648ba5b79876906a166": {
+      "fragmentation_chance": [
+        null,
+        0.01
+      ]
+    },
+    "68aeed8a8906b00bc800fdd6": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "68bac6ca653ee6b1e406d978": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "68bad8376cb22acf1107a586": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "68c15a033173b556890b5959": {
+      "ricochet_chance": [
+        null,
+        0.065
+      ],
+      "fragmentation_chance": [
+        null,
+        0.02
+      ]
+    },
+    "68c15b4bb30038a118088bd6": {
+      "ricochet_chance": [
+        null,
+        0.065
+      ],
+      "fragmentation_chance": [
+        null,
+        0.08
+      ]
+    },
+    "68c15f77ed3d7df9220debd6": {
+      "ricochet_chance": [
+        null,
+        0.065
+      ],
+      "fragmentation_chance": [
+        null,
+        0.25
+      ]
+    },
+    "6a07208057b2695f9d001e63": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "6a42661705016139300b2085": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "6a42662fcb506840dd053827": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    },
+    "6a426637ddc63098d100ae67": {
+      "fragmentation_chance": [
+        null,
+        0.5
+      ]
+    }
+  },
+  "new_game_item_id": "6a60f36fb3d057447a095aee",
+  "limits": "Game community references, not a version assertion about the closed-source server. Uncorroborated optional fields and out-of-scope game items were not promoted."
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "wiki-reviewed-2026-10-25",
+  "version": "wiki-reviewed-2026-12-12",
   "ammo": [
     {
       "id": "54527a984bdc2d4e668b4567",
@@ -12,7 +12,7 @@
       "armor_damage_percent": 37.0,
       "projectile_count": 1,
       "muzzle_velocity": 922.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "m855"
       ],
@@ -22,7 +22,8 @@
       },
       "image_url": "https://assets.tarkov.dev/54527a984bdc2d4e668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_M855",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "54527ac44bdc2d36668b4567",
@@ -34,7 +35,7 @@
       "armor_damage_percent": 47.0,
       "projectile_count": 1,
       "muzzle_velocity": 945.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "m855a1"
       ],
@@ -44,7 +45,8 @@
       },
       "image_url": "https://assets.tarkov.dev/54527ac44bdc2d36668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_M855A1",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.44
     },
     {
       "id": "560d5e524bdc2d25448b4571",
@@ -56,7 +58,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 8,
       "muzzle_velocity": 415.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 7mm buckshot",
@@ -76,7 +78,7 @@
       "armor_damage_percent": 87.0,
       "projectile_count": 1,
       "muzzle_velocity": 875.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R SNB gzh",
@@ -84,7 +86,8 @@
       },
       "image_url": "https://assets.tarkov.dev/560d61e84bdc2da74d8b4571-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_SNB_gzh",
-      "ricochet_chance": 0.285
+      "ricochet_chance": 0.285,
+      "fragmentation_chance": 0.08
     },
     {
       "id": "5656d7c34bdc2d9d198b4587",
@@ -96,7 +99,7 @@
       "armor_damage_percent": 52.0,
       "projectile_count": 1,
       "muzzle_velocity": 717.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm PS gzh",
@@ -104,7 +107,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5656d7c34bdc2d9d198b4587-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_PS_gzh",
-      "ricochet_chance": 0.35
+      "ricochet_chance": 0.35,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "56d59d3ad2720bdb418b4577",
@@ -116,7 +120,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 457.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm Pst gzh",
@@ -124,7 +128,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56d59d3ad2720bdb418b4577-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_Pst_gzh",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "56dfef82d2720bbd668b4567",
@@ -136,7 +141,7 @@
       "armor_damage_percent": 46.0,
       "projectile_count": 1,
       "muzzle_velocity": 890.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm BP gs",
@@ -144,7 +149,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dfef82d2720bbd668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_BP_gs",
-      "ricochet_chance": 0.36
+      "ricochet_chance": 0.36,
+      "fragmentation_chance": 0.16
     },
     {
       "id": "56dff026d2720bb8668b4567",
@@ -156,7 +162,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 830.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "545bp"
       ],
@@ -166,7 +172,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff026d2720bb8668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_BS_gs",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.17
     },
     {
       "id": "56dff061d2720bb5668b4567",
@@ -178,7 +185,7 @@
       "armor_damage_percent": 44.0,
       "projectile_count": 1,
       "muzzle_velocity": 880.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm BT gs",
@@ -186,7 +193,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff061d2720bb5668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_BT_gs",
-      "ricochet_chance": 0.37
+      "ricochet_chance": 0.37,
+      "fragmentation_chance": 0.164
     },
     {
       "id": "56dff0bed2720bb0668b4567",
@@ -198,7 +206,7 @@
       "armor_damage_percent": 38.0,
       "projectile_count": 1,
       "muzzle_velocity": 884.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm FMJ",
@@ -206,7 +214,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff0bed2720bb0668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_FMJ",
-      "ricochet_chance": 0.26
+      "ricochet_chance": 0.26,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "56dff216d2720bbd668b4568",
@@ -218,7 +227,7 @@
       "armor_damage_percent": 15.0,
       "projectile_count": 1,
       "muzzle_velocity": 884.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm HP",
@@ -226,7 +235,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff216d2720bbd668b4568-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_HP",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "56dff2ced2720bb4668b4567",
@@ -238,7 +248,7 @@
       "armor_damage_percent": 42.0,
       "projectile_count": 1,
       "muzzle_velocity": 886.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm PP gs",
@@ -246,7 +256,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff2ced2720bb4668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_PP_gs",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.17
     },
     {
       "id": "56dff338d2720bbd668b4569",
@@ -258,7 +269,7 @@
       "armor_damage_percent": 24.0,
       "projectile_count": 1,
       "muzzle_velocity": 866.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm PRS gs",
@@ -266,7 +277,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff338d2720bbd668b4569-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_PRS_gs",
-      "ricochet_chance": 0.04
+      "ricochet_chance": 0.04,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "56dff3afd2720bba668b4567",
@@ -278,7 +290,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 890.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm PS gs",
@@ -286,7 +298,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff3afd2720bba668b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_PS_gs",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.4
     },
     {
       "id": "56dff421d2720b5f5a8b4567",
@@ -298,7 +311,7 @@
       "armor_damage_percent": 31.0,
       "projectile_count": 1,
       "muzzle_velocity": 873.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm SP",
@@ -306,7 +319,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff421d2720b5f5a8b4567-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_SP",
-      "ricochet_chance": 0.15
+      "ricochet_chance": 0.15,
+      "fragmentation_chance": 0.45
     },
     {
       "id": "56dff4a2d2720bbd668b456a",
@@ -318,7 +332,7 @@
       "armor_damage_percent": 36.0,
       "projectile_count": 1,
       "muzzle_velocity": 883.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm T gs",
@@ -326,7 +340,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff4a2d2720bbd668b456a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_T_gs",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.16
     },
     {
       "id": "56dff4ecd2720b5f5a8b4568",
@@ -338,7 +353,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 303.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm US gs",
@@ -346,7 +361,8 @@
       },
       "image_url": "https://assets.tarkov.dev/56dff4ecd2720b5f5a8b4568-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_US_gs",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5735fdcd2459776445391d61",
@@ -358,7 +374,7 @@
       "armor_damage_percent": 32.0,
       "projectile_count": 1,
       "muzzle_velocity": 425.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT AKBS",
@@ -366,7 +382,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5735fdcd2459776445391d61-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_AKBS",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "5735ff5c245977640e39ba7e",
@@ -378,7 +395,7 @@
       "armor_damage_percent": 29.0,
       "projectile_count": 1,
       "muzzle_velocity": 427.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT FMJ43",
@@ -386,7 +403,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5735ff5c245977640e39ba7e-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_FMJ43",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "573601b42459776410737435",
@@ -398,7 +416,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 375.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT LRN",
@@ -406,7 +424,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573601b42459776410737435-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_LRN",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "573602322459776445391df1",
@@ -418,7 +437,7 @@
       "armor_damage_percent": 27.0,
       "projectile_count": 1,
       "muzzle_velocity": 385.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT LRNPC",
@@ -426,7 +445,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573602322459776445391df1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_LRNPC",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "5736026a245977644601dc61",
@@ -438,7 +458,7 @@
       "armor_damage_percent": 32.0,
       "projectile_count": 1,
       "muzzle_velocity": 430.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT P gl",
@@ -446,7 +466,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5736026a245977644601dc61-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_P_gl",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "573603562459776430731618",
@@ -458,7 +479,7 @@
       "armor_damage_percent": 36.0,
       "projectile_count": 1,
       "muzzle_velocity": 430.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT Pst gzh",
@@ -466,7 +487,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573603562459776430731618-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_Pst_gzh",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "573603c924597764442bd9cb",
@@ -478,7 +500,7 @@
       "armor_damage_percent": 34.0,
       "projectile_count": 1,
       "muzzle_velocity": 415.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT PT gzh",
@@ -486,7 +508,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573603c924597764442bd9cb-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_PT_gzh",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.166
     },
     {
       "id": "573718ba2459775a75491131",
@@ -498,7 +521,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 325.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM BZhT gzh",
@@ -506,7 +529,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573718ba2459775a75491131-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_BZhT_gzh",
-      "ricochet_chance": 0.095
+      "ricochet_chance": 0.095,
+      "fragmentation_chance": 0.17
     },
     {
       "id": "573719762459775a626ccbc1",
@@ -518,7 +542,7 @@
       "armor_damage_percent": 16.0,
       "projectile_count": 1,
       "muzzle_velocity": 302.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM P gzh",
@@ -526,7 +550,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573719762459775a626ccbc1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_P_gzh",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "573719df2459775a626ccbc2",
@@ -538,7 +563,7 @@
       "armor_damage_percent": 30.0,
       "projectile_count": 1,
       "muzzle_velocity": 519.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PBM gzh",
@@ -546,7 +571,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573719df2459775a626ccbc2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PBM_gzh",
-      "ricochet_chance": 0.09
+      "ricochet_chance": 0.09,
+      "fragmentation_chance": 0.16
     },
     {
       "id": "57371aab2459775a77142f22",
@@ -558,7 +584,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 420.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PMM PstM gzh",
@@ -566,7 +592,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371aab2459775a77142f22-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PMM_PstM_gzh",
-      "ricochet_chance": 0.075
+      "ricochet_chance": 0.075,
+      "fragmentation_chance": 0.17
     },
     {
       "id": "57371b192459775a9f58a5e0",
@@ -578,7 +605,7 @@
       "armor_damage_percent": 15.0,
       "projectile_count": 1,
       "muzzle_velocity": 297.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PPe gzh",
@@ -586,7 +613,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371b192459775a9f58a5e0-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PPe_gzh",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "57371e4124597760ff7b25f1",
@@ -598,7 +626,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 301.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PPT gzh",
@@ -606,7 +634,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371e4124597760ff7b25f1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PPT_gzh",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.166
     },
     {
       "id": "57371eb62459776125652ac1",
@@ -618,7 +647,7 @@
       "armor_damage_percent": 16.0,
       "projectile_count": 1,
       "muzzle_velocity": 302.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PRS gs",
@@ -626,7 +655,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371eb62459776125652ac1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PRS_gs",
-      "ricochet_chance": 0.005
+      "ricochet_chance": 0.005,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "57371f2b24597761224311f1",
@@ -638,7 +668,7 @@
       "armor_damage_percent": 16.0,
       "projectile_count": 1,
       "muzzle_velocity": 330.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PS gs PPO",
@@ -646,7 +676,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371f2b24597761224311f1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PS_gs_PPO",
-      "ricochet_chance": 0.03
+      "ricochet_chance": 0.03,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "57371f8d24597761006c6a81",
@@ -658,7 +689,7 @@
       "armor_damage_percent": 13.0,
       "projectile_count": 1,
       "muzzle_velocity": 315.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PSO gzh",
@@ -666,7 +697,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57371f8d24597761006c6a81-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PSO_gzh",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "5737201124597760fc4431f1",
@@ -678,7 +710,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 1,
       "muzzle_velocity": 298.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM Pst gzh",
@@ -686,7 +718,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5737201124597760fc4431f1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_Pst_gzh",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5737207f24597760ff7b25f2",
@@ -698,7 +731,7 @@
       "armor_damage_percent": 5.0,
       "projectile_count": 1,
       "muzzle_velocity": 280.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM PSV",
@@ -706,7 +739,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5737207f24597760ff7b25f2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_PSV",
-      "ricochet_chance": 0.01
+      "ricochet_chance": 0.01,
+      "fragmentation_chance": 0.4
     },
     {
       "id": "573720e02459776143012541",
@@ -718,7 +752,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 1,
       "muzzle_velocity": 330.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM RG028 gzh",
@@ -726,7 +760,8 @@
       },
       "image_url": "https://assets.tarkov.dev/573720e02459776143012541-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_RG028_gzh",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "57372140245977611f70ee91",
@@ -738,7 +773,7 @@
       "armor_damage_percent": 5.0,
       "projectile_count": 1,
       "muzzle_velocity": 420.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM SP7 gzh",
@@ -746,7 +781,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57372140245977611f70ee91-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_SP7_gzh",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "5737218f245977612125ba51",
@@ -758,7 +794,7 @@
       "armor_damage_percent": 2.0,
       "projectile_count": 1,
       "muzzle_velocity": 250.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x18mm PM SP8 gzh",
@@ -766,7 +802,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5737218f245977612125ba51-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x18mm_PM_SP8_gzh",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.6
     },
     {
       "id": "57a0dfb82459774d3078b56c",
@@ -778,7 +815,7 @@
       "armor_damage_percent": 39.0,
       "projectile_count": 1,
       "muzzle_velocity": 290.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm SP-5 gs",
@@ -786,7 +823,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57a0dfb82459774d3078b56c-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_SP-5_gs",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "57a0e5022459774d1673f889",
@@ -798,7 +836,7 @@
       "armor_damage_percent": 64.0,
       "projectile_count": 1,
       "muzzle_velocity": 305.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm SP-6 gs",
@@ -806,7 +844,8 @@
       },
       "image_url": "https://assets.tarkov.dev/57a0e5022459774d1673f889-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_SP-6_gs",
-      "ricochet_chance": 0.5
+      "ricochet_chance": 0.5,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "58820d1224597753c90aeb13",
@@ -818,7 +857,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 370.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 lead slug",
@@ -826,7 +865,8 @@
       },
       "image_url": "https://assets.tarkov.dev/58820d1224597753c90aeb13-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_lead_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "58864a4f2459770fcc257101",
@@ -838,7 +878,7 @@
       "armor_damage_percent": 32.0,
       "projectile_count": 1,
       "muzzle_velocity": 340.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm PSO gzh",
@@ -846,7 +886,8 @@
       },
       "image_url": "https://assets.tarkov.dev/58864a4f2459770fcc257101-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_PSO_gzh",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "5887431f2459777e1612938f",
@@ -858,7 +899,7 @@
       "armor_damage_percent": 78.0,
       "projectile_count": 1,
       "muzzle_velocity": 865.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R LPS gzh",
@@ -866,7 +907,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5887431f2459777e1612938f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_LPS_gzh",
-      "ricochet_chance": 0.39
+      "ricochet_chance": 0.39,
+      "fragmentation_chance": 0.18
     },
     {
       "id": "58dd3ad986f77403051cba8f",
@@ -878,7 +920,7 @@
       "armor_damage_percent": 67.0,
       "projectile_count": 1,
       "muzzle_velocity": 820.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "m80"
       ],
@@ -888,7 +930,8 @@
       },
       "image_url": "https://assets.tarkov.dev/58dd3ad986f77403051cba8f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_M80",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.17
     },
     {
       "id": "59e0d99486f7744a32234762",
@@ -900,7 +943,7 @@
       "armor_damage_percent": 63.0,
       "projectile_count": 1,
       "muzzle_velocity": 730.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "762bp"
       ],
@@ -910,7 +953,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e0d99486f7744a32234762-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_BP_gzh",
-      "ricochet_chance": 0.315
+      "ricochet_chance": 0.315,
+      "fragmentation_chance": 0.12
     },
     {
       "id": "59e4cf5286f7741778269d8a",
@@ -922,7 +966,7 @@
       "armor_damage_percent": 46.0,
       "projectile_count": 1,
       "muzzle_velocity": 720.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm T-45M1 gzh",
@@ -930,7 +974,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e4cf5286f7741778269d8a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_T-45M1_gzh",
-      "ricochet_chance": 0.35
+      "ricochet_chance": 0.35,
+      "fragmentation_chance": 0.12
     },
     {
       "id": "59e4d24686f7741776641ac7",
@@ -942,7 +987,7 @@
       "armor_damage_percent": 42.0,
       "projectile_count": 1,
       "muzzle_velocity": 301.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm US gzh",
@@ -950,7 +995,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e4d24686f7741776641ac7-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_US_gzh",
-      "ricochet_chance": 0.358
+      "ricochet_chance": 0.358,
+      "fragmentation_chance": 0.075
     },
     {
       "id": "59e4d3d286f774176a36250a",
@@ -962,7 +1008,7 @@
       "armor_damage_percent": 20.0,
       "projectile_count": 1,
       "muzzle_velocity": 754.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm HP",
@@ -970,7 +1016,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e4d3d286f774176a36250a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_HP",
-      "ricochet_chance": 0.175
+      "ricochet_chance": 0.175,
+      "fragmentation_chance": 0.4
     },
     {
       "id": "59e6542b86f77411dc52a77a",
@@ -982,7 +1029,7 @@
       "armor_damage_percent": 48.0,
       "projectile_count": 1,
       "muzzle_velocity": 580.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".366 TKM FMJ",
@@ -990,7 +1037,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6542b86f77411dc52a77a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.366_TKM_FMJ",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "59e655cb86f77411dc52a77b",
@@ -1002,7 +1050,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 770.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".366 TKM EKO",
@@ -1010,7 +1058,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e655cb86f77411dc52a77b-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.366_TKM_EKO",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "59e6658b86f77411d949b250",
@@ -1022,7 +1071,7 @@
       "armor_damage_percent": 38.0,
       "projectile_count": 1,
       "muzzle_velocity": 550.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".366 TKM Geksa",
@@ -1030,7 +1079,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6658b86f77411d949b250-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.366_TKM_Geksa",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.45
     },
     {
       "id": "59e68f6f86f7746c9f75e846",
@@ -1042,7 +1092,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 1,
       "muzzle_velocity": 874.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm M856",
@@ -1050,7 +1100,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e68f6f86f7746c9f75e846-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_M856",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.328
     },
     {
       "id": "59e6906286f7746c9f75e847",
@@ -1062,7 +1113,7 @@
       "armor_damage_percent": 44.0,
       "projectile_count": 1,
       "muzzle_velocity": 940.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm M856A1",
@@ -1070,7 +1121,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6906286f7746c9f75e847-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_M856A1",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.428
     },
     {
       "id": "59e690b686f7746c9f75e848",
@@ -1082,7 +1134,7 @@
       "armor_damage_percent": 52.0,
       "projectile_count": 1,
       "muzzle_velocity": 1013.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "m995"
       ],
@@ -1092,7 +1144,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e690b686f7746c9f75e848-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_M995",
-      "ricochet_chance": 0.36
+      "ricochet_chance": 0.36,
+      "fragmentation_chance": 0.42
     },
     {
       "id": "59e6918f86f7746c9f75e849",
@@ -1104,7 +1157,7 @@
       "armor_damage_percent": 24.0,
       "projectile_count": 1,
       "muzzle_velocity": 936.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm MK 255 Mod 0 (RRLP)",
@@ -1112,7 +1165,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6918f86f7746c9f75e849-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_MK_255_Mod_0_(RRLP)",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.03
     },
     {
       "id": "59e6920f86f77411d82aa167",
@@ -1124,7 +1178,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 957.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm FMJ",
@@ -1132,7 +1186,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6920f86f77411d82aa167-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_FMJ",
-      "ricochet_chance": 0.26
+      "ricochet_chance": 0.26,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "59e6927d86f77411da468256",
@@ -1144,7 +1199,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 947.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm HP",
@@ -1152,7 +1207,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e6927d86f77411da468256-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_HP",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.7
     },
     {
       "id": "59e77a2386f7742ee578960a",
@@ -1164,7 +1220,7 @@
       "armor_damage_percent": 84.0,
       "projectile_count": 1,
       "muzzle_velocity": 875.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R PS gzh",
@@ -1172,7 +1228,8 @@
       },
       "image_url": "https://assets.tarkov.dev/59e77a2386f7742ee578960a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_PS_gzh",
-      "ricochet_chance": 0.285
+      "ricochet_chance": 0.285,
+      "fragmentation_chance": 0.083
     },
     {
       "id": "5a269f97c4a282000b151807",
@@ -1184,7 +1241,7 @@
       "armor_damage_percent": 39.0,
       "projectile_count": 1,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm PS gzh",
@@ -1192,7 +1249,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a269f97c4a282000b151807-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_PS_gzh",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5a26abfac4a28232980eabff",
@@ -1204,7 +1262,7 @@
       "armor_damage_percent": 44.0,
       "projectile_count": 1,
       "muzzle_velocity": 413.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm P gzh",
@@ -1212,7 +1270,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a26abfac4a28232980eabff-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_P_gzh",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "5a26ac06c4a282000c5a90a8",
@@ -1224,7 +1283,7 @@
       "armor_damage_percent": 63.0,
       "projectile_count": 1,
       "muzzle_velocity": 415.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm PE gzh",
@@ -1232,7 +1291,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a26ac06c4a282000c5a90a8-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_PE_gzh",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "5a26ac0ec4a28200741e1e18",
@@ -1244,7 +1304,7 @@
       "armor_damage_percent": 42.0,
       "projectile_count": 1,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm BT gzh",
@@ -1252,7 +1312,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a26ac0ec4a28200741e1e18-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_BT_gzh",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5a38ebd9c4a282000d722a5b",
@@ -1264,7 +1325,7 @@
       "armor_damage_percent": 14.0,
       "projectile_count": 8,
       "muzzle_velocity": 430.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 7.5mm buckshot",
@@ -1284,7 +1345,7 @@
       "armor_damage_percent": 38.0,
       "projectile_count": 1,
       "muzzle_velocity": 420.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm Luger CCI",
@@ -1292,7 +1353,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a3c16fe86f77452b62de32a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_Luger_CCI",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "5a6086ea4f39f99cd479502f",
@@ -1304,7 +1366,7 @@
       "armor_damage_percent": 79.0,
       "projectile_count": 1,
       "muzzle_velocity": 833.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm M61",
@@ -1312,7 +1374,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a6086ea4f39f99cd479502f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_M61",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.25,
+      "fragmentation_chance": 0.14
     },
     {
       "id": "5a608bf24f39f98ffc77720e",
@@ -1324,7 +1387,7 @@
       "armor_damage_percent": 65.0,
       "projectile_count": 1,
       "muzzle_velocity": 820.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm M62 Tracer",
@@ -1332,7 +1395,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5a608bf24f39f98ffc77720e-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_M62_Tracer",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.14
     },
     {
       "id": "5ba2678ad4351e44f824b344",
@@ -1344,7 +1408,7 @@
       "armor_damage_percent": 41.0,
       "projectile_count": 1,
       "muzzle_velocity": 620.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "4.6x30mm FMJ SX",
@@ -1352,7 +1416,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5ba2678ad4351e44f824b344-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/4.6x30mm_FMJ_SX",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5ba26812d4351e003201fef1",
@@ -1364,7 +1429,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 690.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "4.6x30mm Action SX",
@@ -1372,7 +1437,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5ba26812d4351e003201fef1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/4.6x30mm_Action_SX",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "5ba26835d4351e0035628ff5",
@@ -1384,7 +1450,7 @@
       "armor_damage_percent": 46.0,
       "projectile_count": 1,
       "muzzle_velocity": 680.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "4.6x30mm AP SX",
@@ -1392,7 +1458,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5ba26835d4351e0035628ff5-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/4.6x30mm_AP_SX",
-      "ricochet_chance": 0.6
+      "ricochet_chance": 0.6,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5ba26844d4351e00334c9475",
@@ -1404,7 +1471,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 290.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "4.6x30mm Subsonic SX",
@@ -1412,7 +1479,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5ba26844d4351e00334c9475-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/4.6x30mm_Subsonic_SX",
-      "ricochet_chance": 0.5
+      "ricochet_chance": 0.5,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5c0d56a986f774449d5de529",
@@ -1424,7 +1492,7 @@
       "armor_damage_percent": 11.0,
       "projectile_count": 1,
       "muzzle_velocity": 381.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm RIP",
@@ -1432,7 +1500,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d56a986f774449d5de529-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_RIP",
-      "ricochet_chance": 0.002
+      "ricochet_chance": 0.002,
+      "fragmentation_chance": 1
     },
     {
       "id": "5c0d591486f7744c505b416f",
@@ -1444,7 +1513,7 @@
       "armor_damage_percent": 11.0,
       "projectile_count": 1,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 RIP",
@@ -1452,7 +1521,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d591486f7744c505b416f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_RIP",
-      "ricochet_chance": 0.01
+      "ricochet_chance": 0.01,
+      "fragmentation_chance": 1
     },
     {
       "id": "5c0d5ae286f7741e46554302",
@@ -1464,7 +1534,7 @@
       "armor_damage_percent": 11.0,
       "projectile_count": 1,
       "muzzle_velocity": 936.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm Warmageddon",
@@ -1472,7 +1542,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d5ae286f7741e46554302-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_Warmageddon",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.9
     },
     {
       "id": "5c0d5e4486f77478390952fe",
@@ -1484,7 +1555,7 @@
       "armor_damage_percent": 59.0,
       "projectile_count": 1,
       "muzzle_velocity": 905.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.45x39mm PPBS gs Igolnik",
@@ -1492,7 +1563,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d5e4486f77478390952fe-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_PPBS_gs_Igolnik",
-      "ricochet_chance": 0.38
+      "ricochet_chance": 0.38,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "5c0d668f86f7747ccb7f13b2",
@@ -1504,7 +1576,7 @@
       "armor_damage_percent": 48.0,
       "projectile_count": 1,
       "muzzle_velocity": 310.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm SPP gs",
@@ -1512,7 +1584,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d668f86f7747ccb7f13b2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_SPP_gs",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5c0d688c86f77413ae3407b2",
@@ -1524,7 +1597,7 @@
       "armor_damage_percent": 69.0,
       "projectile_count": 1,
       "muzzle_velocity": 295.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm BP gs",
@@ -1532,7 +1605,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c0d688c86f77413ae3407b2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_BP_gs",
-      "ricochet_chance": 0.5
+      "ricochet_chance": 0.5,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5c3df7d588a4501f290594e5",
@@ -1544,7 +1618,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 365.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm Green Tracer",
@@ -1552,7 +1626,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c3df7d588a4501f290594e5-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_Green_Tracer",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "5c925fa22e221601da359b7b",
@@ -1564,7 +1639,7 @@
       "armor_damage_percent": 48.0,
       "projectile_count": 1,
       "muzzle_velocity": 392.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm AP 6.3",
@@ -1572,7 +1647,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5c925fa22e221601da359b7b-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_AP_6.3",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.05
     },
     {
       "id": "5cadf6ddae9215051e1c23b2",
@@ -1584,7 +1660,7 @@
       "armor_damage_percent": 60.0,
       "projectile_count": 1,
       "muzzle_velocity": 300.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12.7x55mm PS12",
@@ -1592,7 +1668,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cadf6ddae9215051e1c23b2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12.7x55mm_PS12",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "5cadf6e5ae921500113bb973",
@@ -1604,7 +1681,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 870.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12.7x55mm PS12A",
@@ -1612,7 +1689,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cadf6e5ae921500113bb973-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12.7x55mm_PS12A",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.7
     },
     {
       "id": "5cadf6eeae921500134b2799",
@@ -1624,7 +1702,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 570.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12.7x55mm PS12B",
@@ -1632,7 +1710,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cadf6eeae921500134b2799-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12.7x55mm_PS12B",
-      "ricochet_chance": 0.5
+      "ricochet_chance": 0.5,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "5cc80f38e4a949001152b560",
@@ -1644,7 +1723,7 @@
       "armor_damage_percent": 43.0,
       "projectile_count": 1,
       "muzzle_velocity": 715.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm SS190",
@@ -1652,7 +1731,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc80f38e4a949001152b560-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_SS190",
-      "ricochet_chance": 0.6
+      "ricochet_chance": 0.6,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5cc80f53e4a949000e1ea4f8",
@@ -1664,7 +1744,7 @@
       "armor_damage_percent": 41.0,
       "projectile_count": 1,
       "muzzle_velocity": 715.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm L191",
@@ -1672,7 +1752,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc80f53e4a949000e1ea4f8-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_L191",
-      "ricochet_chance": 0.6
+      "ricochet_chance": 0.6,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5cc80f67e4a949035e43bbba",
@@ -1684,7 +1765,7 @@
       "armor_damage_percent": 37.0,
       "projectile_count": 1,
       "muzzle_velocity": 299.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm SB193",
@@ -1692,7 +1773,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc80f67e4a949035e43bbba-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_SB193",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "5cc80f79e4a949033c7343b2",
@@ -1704,7 +1786,7 @@
       "armor_damage_percent": 19.0,
       "projectile_count": 1,
       "muzzle_velocity": 792.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm SS198LF",
@@ -1712,7 +1794,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc80f79e4a949033c7343b2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_SS198LF",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.8
     },
     {
       "id": "5cc80f8fe4a949033b0224a2",
@@ -1724,7 +1807,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 594.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm SS197SR",
@@ -1732,7 +1815,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc80f8fe4a949033b0224a2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_SS197SR",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "5cc86832d7f00c000d3a6e6c",
@@ -1744,7 +1828,7 @@
       "armor_damage_percent": 7.0,
       "projectile_count": 1,
       "muzzle_velocity": 729.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm R37.F",
@@ -1752,7 +1836,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc86832d7f00c000d3a6e6c-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_R37.F",
-      "ricochet_chance": 0.05
+      "ricochet_chance": 0.05,
+      "fragmentation_chance": 1
     },
     {
       "id": "5cc86840d7f00c002412c56c",
@@ -1764,7 +1849,7 @@
       "armor_damage_percent": 9.0,
       "projectile_count": 1,
       "muzzle_velocity": 724.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.7x28mm R37.X",
@@ -1772,7 +1857,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5cc86840d7f00c002412c56c-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.7x28mm_R37.X",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.7
     },
     {
       "id": "5d6e6772a4b936088465b17c",
@@ -1784,7 +1870,7 @@
       "armor_damage_percent": 15.0,
       "projectile_count": 8,
       "muzzle_velocity": 330.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 5.25mm buckshot",
@@ -1804,7 +1890,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 9,
       "muzzle_velocity": 430.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 6.5mm Express buckshot",
@@ -1824,7 +1910,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 8,
       "muzzle_velocity": 385.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "buckshot"
       ],
@@ -1846,7 +1932,7 @@
       "armor_damage_percent": 48.0,
       "projectile_count": 1,
       "muzzle_velocity": 390.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Grizzly 40 slug",
@@ -1854,7 +1940,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6869a4b9361c140bcfde-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Grizzly_40_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.12
     },
     {
       "id": "5d6e6891a4b9361bd473feea",
@@ -1866,7 +1953,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Poleva-3 slug",
@@ -1874,7 +1961,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6891a4b9361bd473feea-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Poleva-3_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5d6e689ca4b9361bc8618956",
@@ -1886,7 +1974,7 @@
       "armor_damage_percent": 50.0,
       "projectile_count": 1,
       "muzzle_velocity": 430.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Poleva-6u slug",
@@ -1894,7 +1982,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e689ca4b9361bc8618956-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Poleva-6u_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "5d6e68a8a4b9360b6c0d54e2",
@@ -1906,7 +1995,7 @@
       "armor_damage_percent": 65.0,
       "projectile_count": 1,
       "muzzle_velocity": 510.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "ap20",
         "ap20",
@@ -1919,7 +2008,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68a8a4b9360b6c0d54e2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_AP-20_armor-piercing_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.03
     },
     {
       "id": "5d6e68b3a4b9361bca7e50b5",
@@ -1931,7 +2021,7 @@
       "armor_damage_percent": 46.0,
       "projectile_count": 1,
       "muzzle_velocity": 442.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Copper Sabot Premier HP slug",
@@ -1939,7 +2029,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68b3a4b9361bca7e50b5-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Copper_Sabot_Premier_HP_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.38
     },
     {
       "id": "5d6e68c4a4b9361b93413f79",
@@ -1951,7 +2042,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 makeshift .50 BMG slug",
@@ -1959,7 +2050,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68c4a4b9361b93413f79-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_makeshift_.50_BMG_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.05
     },
     {
       "id": "5d6e68d1a4b93622fe60e845",
@@ -1971,7 +2063,7 @@
       "armor_damage_percent": 12.0,
       "projectile_count": 1,
       "muzzle_velocity": 594.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 SuperFormance HP slug",
@@ -1979,7 +2071,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68d1a4b93622fe60e845-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_SuperFormance_HP_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.39
     },
     {
       "id": "5d6e68dea4b9361bcc29e659",
@@ -1991,7 +2084,7 @@
       "armor_damage_percent": 65.0,
       "projectile_count": 2,
       "muzzle_velocity": 415.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Dual Sabot slug",
@@ -1999,7 +2092,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68dea4b9361bcc29e659-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_Dual_Sabot_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5d6e68e6a4b9361c140bcfe0",
@@ -2011,7 +2105,7 @@
       "armor_damage_percent": 50.0,
       "projectile_count": 1,
       "muzzle_velocity": 480.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 FTX Custom Lite slug",
@@ -2019,7 +2113,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e68e6a4b9361c140bcfe0-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/12/70_FTX_Custom_Lite_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5d6e6911a4b9361bd5780d52",
@@ -2031,7 +2126,7 @@
       "armor_damage_percent": 26.0,
       "projectile_count": 8,
       "muzzle_velocity": 320.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 flechette",
@@ -2051,7 +2146,7 @@
       "armor_damage_percent": 12.0,
       "projectile_count": 8,
       "muzzle_velocity": 340.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 5.6mm buckshot",
@@ -2071,7 +2166,7 @@
       "armor_damage_percent": 13.0,
       "projectile_count": 8,
       "muzzle_velocity": 410.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 6.2mm buckshot",
@@ -2091,7 +2186,7 @@
       "armor_damage_percent": 13.0,
       "projectile_count": 9,
       "muzzle_velocity": 475.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 7.3mm buckshot",
@@ -2111,7 +2206,7 @@
       "armor_damage_percent": 42.0,
       "projectile_count": 1,
       "muzzle_velocity": 415.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 Star slug",
@@ -2119,7 +2214,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6a05a4b93618084f58d0-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_Star_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5d6e6a42a4b9364f07165f52",
@@ -2131,7 +2227,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 445.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 Poleva-6u slug",
@@ -2139,7 +2235,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6a42a4b9364f07165f52-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_Poleva-6u_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "5d6e6a53a4b9361bd473feec",
@@ -2151,7 +2248,7 @@
       "armor_damage_percent": 35.0,
       "projectile_count": 1,
       "muzzle_velocity": 425.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 Poleva-3 slug",
@@ -2159,7 +2256,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6a53a4b9361bd473feec-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_Poleva-3_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5d6e6a5fa4b93614ec501745",
@@ -2171,7 +2269,7 @@
       "armor_damage_percent": 13.0,
       "projectile_count": 1,
       "muzzle_velocity": 405.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 Devastator slug",
@@ -2179,7 +2277,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5d6e6a5fa4b93614ec501745-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_Devastator_slug",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 1
     },
     {
       "id": "5e023cf8186a883be655e54f",
@@ -2191,7 +2290,7 @@
       "armor_damage_percent": 83.0,
       "projectile_count": 1,
       "muzzle_velocity": 800.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R T-46M gzh",
@@ -2199,7 +2298,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023cf8186a883be655e54f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_T-46M_gzh",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.18
     },
     {
       "id": "5e023d34e8a400319a28ed44",
@@ -2211,7 +2311,7 @@
       "armor_damage_percent": 87.0,
       "projectile_count": 1,
       "muzzle_velocity": 875.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R BT gzh",
@@ -2219,7 +2319,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023d34e8a400319a28ed44-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_BT_gzh",
-      "ricochet_chance": 0.265
+      "ricochet_chance": 0.265,
+      "fragmentation_chance": 0.081
     },
     {
       "id": "5e023d48186a883be655e551",
@@ -2231,7 +2332,7 @@
       "armor_damage_percent": 88.0,
       "projectile_count": 1,
       "muzzle_velocity": 785.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R BS gs",
@@ -2239,7 +2340,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023d48186a883be655e551-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_BS_gs",
-      "ricochet_chance": 0.34
+      "ricochet_chance": 0.34,
+      "fragmentation_chance": 0.083
     },
     {
       "id": "5e023e53d4353e3302577c4c",
@@ -2251,7 +2353,7 @@
       "armor_damage_percent": 56.0,
       "projectile_count": 1,
       "muzzle_velocity": 840.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm BCP FMJ",
@@ -2259,7 +2361,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023e53d4353e3302577c4c-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_BCP_FMJ",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5e023e6e34d52a55c3304f71",
@@ -2271,7 +2374,7 @@
       "armor_damage_percent": 25.0,
       "projectile_count": 1,
       "muzzle_velocity": 800.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm TCW SP",
@@ -2279,7 +2382,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023e6e34d52a55c3304f71-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_TCW_SP",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "5e023e88277cce2b522ff2b1",
@@ -2291,7 +2395,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 800.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm Ultra Nosler",
@@ -2299,7 +2403,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e023e88277cce2b522ff2b1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_Ultra_Nosler",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.7
     },
     {
       "id": "5e81f423763d9f754677bf2e",
@@ -2311,7 +2416,7 @@
       "armor_damage_percent": 36.0,
       "projectile_count": 1,
       "muzzle_velocity": 340.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".45 ACP Match FMJ",
@@ -2319,7 +2424,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e81f423763d9f754677bf2e-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.45_ACP_Match_FMJ",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "5e85a9a6eacf8c039e4e2ac1",
@@ -2331,7 +2437,7 @@
       "armor_damage_percent": 20.0,
       "projectile_count": 8,
       "muzzle_velocity": 270.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "23x75mm Shrapnel-10 buckshot",
@@ -2351,7 +2457,7 @@
       "armor_damage_percent": 0.0,
       "projectile_count": 1,
       "muzzle_velocity": 80.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "23x75mm Zvezda flashbang round",
@@ -2359,7 +2465,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e85a9f4add9fe03027d9bf1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/23x75mm_Zvezda_flashbang_round",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "5e85aa1a988a8701445df1f5",
@@ -2371,7 +2478,7 @@
       "armor_damage_percent": 75.0,
       "projectile_count": 1,
       "muzzle_velocity": 420.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "23x75mm Barrikada slug",
@@ -2379,7 +2486,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5e85aa1a988a8701445df1f5-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/23x75mm_Barrikada_slug",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5ea2a8e200685063ec28c05a",
@@ -2391,7 +2499,7 @@
       "armor_damage_percent": 12.0,
       "projectile_count": 1,
       "muzzle_velocity": 293.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".45 ACP RIP",
@@ -2399,7 +2507,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5ea2a8e200685063ec28c05a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.45_ACP_RIP",
-      "ricochet_chance": 0.002
+      "ricochet_chance": 0.002,
+      "fragmentation_chance": 1
     },
     {
       "id": "5efb0c1bd79ff02a1f5e68d9",
@@ -2411,7 +2520,7 @@
       "armor_damage_percent": 85.0,
       "projectile_count": 1,
       "muzzle_velocity": 930.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm M993",
@@ -2419,7 +2528,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0c1bd79ff02a1f5e68d9-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_M993",
-      "ricochet_chance": 0.28
+      "ricochet_chance": 0.28,
+      "fragmentation_chance": 0.13
     },
     {
       "id": "5efb0cabfb3e451d70735af5",
@@ -2431,7 +2541,7 @@
       "armor_damage_percent": 48.0,
       "projectile_count": 1,
       "muzzle_velocity": 299.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".45 ACP AP",
@@ -2439,7 +2549,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0cabfb3e451d70735af5-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.45_ACP_AP",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "5efb0d4f4bc50b58e81710f3",
@@ -2451,7 +2562,7 @@
       "armor_damage_percent": 37.0,
       "projectile_count": 1,
       "muzzle_velocity": 290.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".45 ACP Lasermatch FMJ",
@@ -2459,7 +2570,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0d4f4bc50b58e81710f3-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.45_ACP_Lasermatch_FMJ",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "5efb0da7a29a85116f6ea05f",
@@ -2471,7 +2583,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 560.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm PBP gzh",
@@ -2479,7 +2591,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0da7a29a85116f6ea05f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_PBP_gzh",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.05
     },
     {
       "id": "5efb0e16aeb21837e749c7ff",
@@ -2491,7 +2604,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 290.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm QuakeMaker",
@@ -2499,7 +2612,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0e16aeb21837e749c7ff-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_QuakeMaker",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "5efb0fc6aeb21837e749c801",
@@ -2511,7 +2625,7 @@
       "armor_damage_percent": 30.0,
       "projectile_count": 1,
       "muzzle_velocity": 274.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".45 ACP Hydra-Shok",
@@ -2519,7 +2633,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5efb0fc6aeb21837e749c801-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.45_ACP_Hydra-Shok",
-      "ricochet_chance": 0.066
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "5f0596629e22f464da6bbdd9",
@@ -2531,7 +2646,7 @@
       "armor_damage_percent": 60.0,
       "projectile_count": 1,
       "muzzle_velocity": 602.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".366 TKM AP-M",
@@ -2539,7 +2654,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5f0596629e22f464da6bbdd9-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.366_TKM_AP-M",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "5f647f31b6238e5dd066e196",
@@ -2551,7 +2667,7 @@
       "armor_damage_percent": 20.0,
       "projectile_count": 8,
       "muzzle_velocity": 375.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "23x75mm Shrapnel-25 buckshot",
@@ -2571,7 +2687,7 @@
       "armor_damage_percent": 36.0,
       "projectile_count": 1,
       "muzzle_velocity": 605.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Blackout BCP FMJ",
@@ -2579,7 +2695,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fbe3ffdf8b6a877a729ea82-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Blackout_BCP_FMJ",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "5fc275cf85fd526b824a571a",
@@ -2591,7 +2708,7 @@
       "armor_damage_percent": 83.0,
       "projectile_count": 1,
       "muzzle_velocity": 900.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".338 Lapua Magnum FMJ",
@@ -2599,7 +2716,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fc275cf85fd526b824a571a-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.338_Lapua_Magnum_FMJ",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "5fc382a9d724d907e2077dab",
@@ -2611,7 +2729,7 @@
       "armor_damage_percent": 89.0,
       "projectile_count": 1,
       "muzzle_velocity": 849.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".338 Lapua Magnum AP",
@@ -2619,7 +2737,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fc382a9d724d907e2077dab-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.338_Lapua_Magnum_AP",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.13
     },
     {
       "id": "5fc382b6d6fa9c00c571bbc3",
@@ -2631,7 +2750,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 880.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".338 Lapua Magnum TAC-X",
@@ -2639,7 +2758,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fc382b6d6fa9c00c571bbc3-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.338_Lapua_Magnum_TAC-X",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "5fc382c1016cce60e8341b20",
@@ -2651,7 +2771,7 @@
       "armor_damage_percent": 70.0,
       "projectile_count": 1,
       "muzzle_velocity": 849.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".338 Lapua Magnum UCW",
@@ -2659,7 +2779,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fc382c1016cce60e8341b20-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.338_Lapua_Magnum_UCW",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.6
     },
     {
       "id": "5fd20ff893a8961fc660a954",
@@ -2671,7 +2792,7 @@
       "armor_damage_percent": 65.0,
       "projectile_count": 1,
       "muzzle_velocity": 635.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Blackout AP",
@@ -2679,7 +2800,8 @@
       },
       "image_url": "https://assets.tarkov.dev/5fd20ff893a8961fc660a954-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Blackout_AP",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "60194943740c5d77f6705eea",
@@ -2691,7 +2813,7 @@
       "armor_damage_percent": 39.0,
       "projectile_count": 1,
       "muzzle_velocity": 902.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm MK 318 Mod 0 (SOST)",
@@ -2699,7 +2821,8 @@
       },
       "image_url": "https://assets.tarkov.dev/60194943740c5d77f6705eea-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_MK_318_Mod_0_(SOST)",
-      "ricochet_chance": 0.35
+      "ricochet_chance": 0.35,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "601949593ae8f707c4608daa",
@@ -2711,7 +2834,7 @@
       "armor_damage_percent": 58.0,
       "projectile_count": 1,
       "muzzle_velocity": 1013.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.56x45mm SSA AP",
@@ -2719,7 +2842,8 @@
       },
       "image_url": "https://assets.tarkov.dev/601949593ae8f707c4608daa-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.56x45mm_SSA_AP",
-      "ricochet_chance": 0.48
+      "ricochet_chance": 0.48,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "601aa3d2b2bcb34913271e6d",
@@ -2731,7 +2855,7 @@
       "armor_damage_percent": 76.0,
       "projectile_count": 1,
       "muzzle_velocity": 875.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm MAI AP",
@@ -2739,7 +2863,8 @@
       },
       "image_url": "https://assets.tarkov.dev/601aa3d2b2bcb34913271e6d-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_MAI_AP",
-      "ricochet_chance": 0.435
+      "ricochet_chance": 0.435,
+      "fragmentation_chance": 0.05
     },
     {
       "id": "61962b617c6c7b169525f168",
@@ -2751,7 +2876,7 @@
       "armor_damage_percent": 45.0,
       "projectile_count": 1,
       "muzzle_velocity": 915.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [
         "7n40"
       ],
@@ -2761,7 +2886,8 @@
       },
       "image_url": "https://assets.tarkov.dev/61962b617c6c7b169525f168-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.45x39mm_7N40",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "61962d879bb3d20b0946d385",
@@ -2773,7 +2899,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 320.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm PAB-9 gs",
@@ -2781,7 +2907,8 @@
       },
       "image_url": "https://assets.tarkov.dev/61962d879bb3d20b0946d385-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_PAB-9_gs",
-      "ricochet_chance": 0.48
+      "ricochet_chance": 0.48,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "6196364158ef8c428c287d9f",
@@ -2793,7 +2920,7 @@
       "armor_damage_percent": 25.0,
       "projectile_count": 1,
       "muzzle_velocity": 723.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Blackout V-Max",
@@ -2801,7 +2928,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6196364158ef8c428c287d9f-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Blackout_V-Max",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "6196365d58ef8c428c287da1",
@@ -2813,7 +2941,7 @@
       "armor_damage_percent": 18.0,
       "projectile_count": 1,
       "muzzle_velocity": 853.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Whisper",
@@ -2821,7 +2949,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6196365d58ef8c428c287da1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Whisper",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "619636be6db0f2477964e710",
@@ -2833,7 +2962,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 442.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Blackout M62 Tracer",
@@ -2841,7 +2970,8 @@
       },
       "image_url": "https://assets.tarkov.dev/619636be6db0f2477964e710-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Blackout_M62_Tracer",
-      "ricochet_chance": 0.37
+      "ricochet_chance": 0.37,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "62330b3ed4dc74626d570b95",
@@ -2853,7 +2983,7 @@
       "armor_damage_percent": 43.0,
       "projectile_count": 1,
       "muzzle_velocity": 385.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".357 Magnum FMJ",
@@ -2861,7 +2991,8 @@
       },
       "image_url": "https://assets.tarkov.dev/62330b3ed4dc74626d570b95-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.357_Magnum_FMJ",
-      "ricochet_chance": 0.065
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "62330bfadc5883093563729b",
@@ -2873,7 +3004,7 @@
       "armor_damage_percent": 20.0,
       "projectile_count": 1,
       "muzzle_velocity": 481.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".357 Magnum HP",
@@ -2881,7 +3012,8 @@
       },
       "image_url": "https://assets.tarkov.dev/62330bfadc5883093563729b-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.357_Magnum_HP",
-      "ricochet_chance": 0.025
+      "ricochet_chance": 0.025,
+      "fragmentation_chance": 0.6
     },
     {
       "id": "62330c18744e5e31df12f516",
@@ -2893,7 +3025,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 425.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".357 Magnum JHP",
@@ -2901,7 +3033,8 @@
       },
       "image_url": "https://assets.tarkov.dev/62330c18744e5e31df12f516-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.357_Magnum_JHP",
-      "ricochet_chance": 0.055
+      "ricochet_chance": 0.055,
+      "fragmentation_chance": 0.6
     },
     {
       "id": "62330c40bdd19b369e1e53d1",
@@ -2913,7 +3046,7 @@
       "armor_damage_percent": 15.0,
       "projectile_count": 1,
       "muzzle_velocity": 455.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".357 Magnum SP",
@@ -2921,7 +3054,8 @@
       },
       "image_url": "https://assets.tarkov.dev/62330c40bdd19b369e1e53d1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.357_Magnum_SP",
-      "ricochet_chance": 0.03
+      "ricochet_chance": 0.03,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "64b6979341772715af0f9c39",
@@ -2933,7 +3067,7 @@
       "armor_damage_percent": 37.0,
       "projectile_count": 1,
       "muzzle_velocity": 579.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "4.6x30mm JSP SX",
@@ -2941,7 +3075,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b6979341772715af0f9c39-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/4.6x30mm_JSP_SX",
-      "ricochet_chance": 0.35
+      "ricochet_chance": 0.35,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "64b7af434b75259c590fa893",
@@ -2953,7 +3088,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 732.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm PP gzh",
@@ -2961,7 +3096,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b7af434b75259c590fa893-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_PP_gzh",
-      "ricochet_chance": 0.33
+      "ricochet_chance": 0.33,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "64b7af5a8532cf95ee0a0dbd",
@@ -2973,7 +3109,7 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 775.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm FMJ",
@@ -2981,7 +3117,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b7af5a8532cf95ee0a0dbd-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_FMJ",
-      "ricochet_chance": 0.25
+      "ricochet_chance": 0.25,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "64b7af734b75259c590fa895",
@@ -2993,7 +3130,7 @@
       "armor_damage_percent": 27.0,
       "projectile_count": 1,
       "muzzle_velocity": 772.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x39mm SP",
@@ -3001,7 +3138,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b7af734b75259c590fa895-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x39mm_SP",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "64b7bbb74b75259c590fa897",
@@ -3013,7 +3151,7 @@
       "armor_damage_percent": 35.0,
       "projectile_count": 1,
       "muzzle_velocity": 385.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x19mm FMJ M882",
@@ -3021,7 +3159,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b7bbb74b75259c590fa897-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x19mm_FMJ_M882",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "64b8725c4b75259c590fa899",
@@ -3033,7 +3172,7 @@
       "armor_damage_percent": 57.0,
       "projectile_count": 1,
       "muzzle_velocity": 725.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".300 Blackout CBJ",
@@ -3041,7 +3180,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b8725c4b75259c590fa899-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.300_Blackout_CBJ",
-      "ricochet_chance": 0.2
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.15
     },
     {
       "id": "64b8ee384b75259c590fa89b",
@@ -3053,7 +3193,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 10,
       "muzzle_velocity": 310.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "12/70 Piranha",
@@ -3073,7 +3213,7 @@
       "armor_damage_percent": 63.0,
       "projectile_count": 1,
       "muzzle_velocity": 760.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R FMJ",
@@ -3081,7 +3221,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b8f7968532cf95ee0a0dbf-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_FMJ",
-      "ricochet_chance": 0.16
+      "ricochet_chance": 0.16,
+      "fragmentation_chance": 0.2
     },
     {
       "id": "64b8f7b5389d7ffd620ccba2",
@@ -3093,7 +3234,7 @@
       "armor_damage_percent": 56.0,
       "projectile_count": 1,
       "muzzle_velocity": 703.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R SP BT",
@@ -3101,7 +3242,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b8f7b5389d7ffd620ccba2-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_SP_BT",
-      "ricochet_chance": 0.12
+      "ricochet_chance": 0.12,
+      "fragmentation_chance": 0.24
     },
     {
       "id": "64b8f7c241772715af0f9c3d",
@@ -3113,7 +3255,7 @@
       "armor_damage_percent": 37.0,
       "projectile_count": 1,
       "muzzle_velocity": 807.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x54mm R HP BT",
@@ -3121,7 +3263,8 @@
       },
       "image_url": "https://assets.tarkov.dev/64b8f7c241772715af0f9c3d-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x54mm_R_HP_BT",
-      "ricochet_chance": 0.1
+      "ricochet_chance": 0.1,
+      "fragmentation_chance": 0.4
     },
     {
       "id": "6529243824cbe3c74a05e5c1",
@@ -3133,7 +3276,7 @@
       "armor_damage_percent": 58.0,
       "projectile_count": 1,
       "muzzle_velocity": 914.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "6.8x51mm SIG Hybrid",
@@ -3141,7 +3284,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6529243824cbe3c74a05e5c1-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6.8x51mm_SIG_Hybrid",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.12
     },
     {
       "id": "6529302b8c26af6326029fb7",
@@ -3153,7 +3297,7 @@
       "armor_damage_percent": 49.0,
       "projectile_count": 1,
       "muzzle_velocity": 899.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "6.8x51mm SIG FMJ",
@@ -3161,7 +3305,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6529302b8c26af6326029fb7-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6.8x51mm_SIG_FMJ",
-      "ricochet_chance": 0.27
+      "ricochet_chance": 0.27,
+      "fragmentation_chance": 0.18
     },
     {
       "id": "6576f4708ca9c4381d16cd9d",
@@ -3173,7 +3318,7 @@
       "armor_damage_percent": 47.0,
       "projectile_count": 1,
       "muzzle_velocity": 400.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm 7n42",
@@ -3181,7 +3326,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6576f4708ca9c4381d16cd9d-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_7N42_Zubilo",
-      "ricochet_chance": 0.5
+      "ricochet_chance": 0.5,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "6576f93989f0062e741ba952",
@@ -3193,7 +3339,7 @@
       "armor_damage_percent": 44.0,
       "projectile_count": 1,
       "muzzle_velocity": 300.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x21mm 7U4",
@@ -3201,7 +3347,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6576f93989f0062e741ba952-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x21mm_7U4",
-      "ricochet_chance": 0.3
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "6576f96220d53a5b8f3e395e",
@@ -3213,7 +3360,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 330.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9x39mm FMJ",
@@ -3221,7 +3368,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6576f96220d53a5b8f3e395e-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9x39mm_FMJ",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "660137d8481cc6907a0c5cda",
@@ -3233,7 +3381,7 @@
       "armor_damage_percent": 54.0,
       "projectile_count": 1,
       "muzzle_velocity": 482.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 TSS Armor Piercing Slug",
@@ -3241,7 +3389,8 @@
       },
       "image_url": "https://assets.tarkov.dev/660137d8481cc6907a0c5cda-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_TSS_Armor_Piercing_Slug",
-      "ricochet_chance": 0.18
+      "ricochet_chance": 0.18,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "660137ef76c1b56143052be8",
@@ -3253,7 +3402,7 @@
       "armor_damage_percent": 47.0,
       "projectile_count": 1,
       "muzzle_velocity": 476.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 Dangerous Game Slug",
@@ -3261,7 +3410,8 @@
       },
       "image_url": "https://assets.tarkov.dev/660137ef76c1b56143052be8-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/20/70_Dangerous_Game_Slug",
-      "ricochet_chance": 0.15
+      "ricochet_chance": 0.15,
+      "fragmentation_chance": 0.03
     },
     {
       "id": "6601380580e77cfd080e3418",
@@ -3273,7 +3423,7 @@
       "armor_damage_percent": 24.0,
       "projectile_count": 8,
       "muzzle_velocity": 400.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "20/70 flechette",
@@ -3293,7 +3443,7 @@
       "armor_damage_percent": 50.0,
       "projectile_count": 1,
       "muzzle_velocity": 440.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 AE FMJ",
@@ -3301,7 +3451,8 @@
       },
       "image_url": "https://assets.tarkov.dev/668fe62ac62660a5d8071446-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_AE_FMJ",
-      "ricochet_chance": 0.08
+      "ricochet_chance": 0.08,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "66a0d1c87d0d369e270bb9de",
@@ -3313,7 +3464,7 @@
       "armor_damage_percent": 23.0,
       "projectile_count": 1,
       "muzzle_velocity": 440.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 AE JHP",
@@ -3321,7 +3472,8 @@
       },
       "image_url": "https://assets.tarkov.dev/66a0d1c87d0d369e270bb9de-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_AE_JHP",
-      "ricochet_chance": 0.02
+      "ricochet_chance": 0.02,
+      "fragmentation_chance": 0.7
     },
     {
       "id": "66a0d1e0ed648d72fe064d06",
@@ -3333,7 +3485,7 @@
       "armor_damage_percent": 56.0,
       "projectile_count": 1,
       "muzzle_velocity": 460.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 AE Copper Solid",
@@ -3341,7 +3493,8 @@
       },
       "image_url": "https://assets.tarkov.dev/66a0d1e0ed648d72fe064d06-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_AE_Copper_Solid",
-      "ricochet_chance": 0.06
+      "ricochet_chance": 0.06,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "66a0d1f88486c69fce00fdf6",
@@ -3353,7 +3506,7 @@
       "armor_damage_percent": 28.0,
       "projectile_count": 1,
       "muzzle_velocity": 465.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 AE Hawk JSP",
@@ -3361,7 +3514,8 @@
       },
       "image_url": "https://assets.tarkov.dev/66a0d1f88486c69fce00fdf6-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_AE_Hawk_JSP",
-      "ricochet_chance": 0.004
+      "ricochet_chance": 0.004,
+      "fragmentation_chance": 0.3
     },
     {
       "id": "6768c25aa7b238f14a08d3f6",
@@ -3373,7 +3527,7 @@
       "armor_damage_percent": 74.0,
       "projectile_count": 1,
       "muzzle_velocity": 929.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x51mm M80A1",
@@ -3381,7 +3535,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6768c25aa7b238f14a08d3f6-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x51mm_M80A1",
-      "ricochet_chance": 0.25
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.13
     },
     {
       "id": "67c540c3d0538d12ec036c08",
@@ -3393,14 +3548,16 @@
       "armor_damage_percent": 78.0,
       "projectile_count": 1,
       "muzzle_velocity": 838.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".308 ME",
         "zh": ".308 ME"
       },
       "image_url": "https://assets.tarkov.dev/67c540c3d0538d12ec036c08-icon.webp",
-      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.308_ME"
+      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.308_ME",
+      "ricochet_chance": 0.3,
+      "fragmentation_chance": 0.1
     },
     {
       "id": "67c540cfb032bbdb530201b8",
@@ -3412,14 +3569,16 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 838.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".308 ME LOKT",
         "zh": ".308 ME LOKT"
       },
       "image_url": "https://assets.tarkov.dev/67c540cfb032bbdb530201b8-icon.webp",
-      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.308_ME_LOKT"
+      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.308_ME_LOKT",
+      "ricochet_chance": 0.2,
+      "fragmentation_chance": 0.35
     },
     {
       "id": "67d41936f378a36c4706eeb9",
@@ -3431,7 +3590,7 @@
       "armor_damage_percent": 22.0,
       "projectile_count": 1,
       "muzzle_velocity": 880.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 BMG HP",
@@ -3439,7 +3598,8 @@
       },
       "image_url": "https://assets.tarkov.dev/67d41936f378a36c4706eeb9-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_BMG_HP",
-      "ricochet_chance": 0.02
+      "ricochet_chance": 0.02,
+      "fragmentation_chance": 0.12
     },
     {
       "id": "67dc212493ce32834b0fa446",
@@ -3451,7 +3611,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 867.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 BMG M21",
@@ -3459,7 +3619,8 @@
       },
       "image_url": "https://assets.tarkov.dev/67dc212493ce32834b0fa446-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_BMG_M21",
-      "ricochet_chance": 0.15
+      "ricochet_chance": 0.15,
+      "fragmentation_chance": 0.07
     },
     {
       "id": "67dc255ee3028a8b120efc48",
@@ -3471,7 +3632,7 @@
       "armor_damage_percent": 85.0,
       "projectile_count": 1,
       "muzzle_velocity": 887.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 BMG M33",
@@ -3479,7 +3640,8 @@
       },
       "image_url": "https://assets.tarkov.dev/67dc255ee3028a8b120efc48-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_BMG_M33",
-      "ricochet_chance": 0.35
+      "ricochet_chance": 0.35,
+      "fragmentation_chance": 0.05
     },
     {
       "id": "67dc2648ba5b79876906a166",
@@ -3491,7 +3653,7 @@
       "armor_damage_percent": 90.0,
       "projectile_count": 1,
       "muzzle_velocity": 1220.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": ".50 BMG M903 SLAP",
@@ -3499,7 +3661,8 @@
       },
       "image_url": "https://assets.tarkov.dev/67dc2648ba5b79876906a166-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/.50_BMG_M903_SLAP",
-      "ricochet_chance": 0.45
+      "ricochet_chance": 0.45,
+      "fragmentation_chance": 0.01
     },
     {
       "id": "68aeed8a8906b00bc800fdd6",
@@ -3511,7 +3674,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 697.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9.3x64mm SP",
@@ -3519,7 +3682,8 @@
       },
       "image_url": "https://assets.tarkov.dev/68aeed8a8906b00bc800fdd6-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9.3x64mm_SP",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "68bac6ca653ee6b1e406d978",
@@ -3531,7 +3695,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 793.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9.3x64mm FMJ",
@@ -3539,7 +3703,8 @@
       },
       "image_url": "https://assets.tarkov.dev/68bac6ca653ee6b1e406d978-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9.3x64mm_FMJ",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "68bad8376cb22acf1107a586",
@@ -3551,7 +3716,7 @@
       "armor_damage_percent": 55.0,
       "projectile_count": 1,
       "muzzle_velocity": 790.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "9.3x64mm 7N33",
@@ -3559,7 +3724,8 @@
       },
       "image_url": "https://assets.tarkov.dev/68bad8376cb22acf1107a586-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/9.3x64mm_7N33",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "68c15a033173b556890b5959",
@@ -3571,14 +3737,16 @@
       "armor_damage_percent": 33.0,
       "projectile_count": 1,
       "muzzle_velocity": 900.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT M855A1",
         "zh": "7.62x25毫米 TT M855A1"
       },
       "image_url": "https://assets.tarkov.dev/68c15a033173b556890b5959-icon.webp",
-      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M855A1"
+      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M855A1",
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.02
     },
     {
       "id": "68c15b4bb30038a118088bd6",
@@ -3590,14 +3758,16 @@
       "armor_damage_percent": 31.0,
       "projectile_count": 1,
       "muzzle_velocity": 900.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT M856A1",
         "zh": "7.62x25毫米 TT M856A1"
       },
       "image_url": "https://assets.tarkov.dev/68c15b4bb30038a118088bd6-icon.webp",
-      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M856A1"
+      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M856A1",
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.08
     },
     {
       "id": "68c15f77ed3d7df9220debd6",
@@ -3609,14 +3779,16 @@
       "armor_damage_percent": 36.0,
       "projectile_count": 1,
       "muzzle_velocity": 940.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "7.62x25mm TT M995",
         "zh": "7.62x25毫米 TT M995"
       },
       "image_url": "https://assets.tarkov.dev/68c15f77ed3d7df9220debd6-icon.webp",
-      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M995"
+      "wiki_url": "https://escapefromtarkov.fandom.com/wiki/7.62x25mm_TT_M995",
+      "ricochet_chance": 0.065,
+      "fragmentation_chance": 0.25
     },
     {
       "id": "6a07208057b2695f9d001e63",
@@ -3628,7 +3800,7 @@
       "armor_damage_percent": 43.0,
       "projectile_count": 1,
       "muzzle_velocity": 840.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.8x42mm DBP191",
@@ -3636,7 +3808,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6a07208057b2695f9d001e63-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.8x42mm_DBP191",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "6a42661705016139300b2085",
@@ -3648,7 +3821,7 @@
       "armor_damage_percent": 40.0,
       "projectile_count": 1,
       "muzzle_velocity": 910.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.8x42mm DBX95",
@@ -3656,7 +3829,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6a42661705016139300b2085-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.8x42mm_DBX95",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "6a42662fcb506840dd053827",
@@ -3668,7 +3842,7 @@
       "armor_damage_percent": 60.0,
       "projectile_count": 1,
       "muzzle_velocity": 872.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.8x42mm DVC12",
@@ -3676,7 +3850,8 @@
       },
       "image_url": "https://assets.tarkov.dev/6a42662fcb506840dd053827-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.8x42mm_DVC12",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
     },
     {
       "id": "6a426637ddc63098d100ae67",
@@ -3688,7 +3863,7 @@
       "armor_damage_percent": 54.0,
       "projectile_count": 1,
       "muzzle_velocity": 850.0,
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "aliases": [],
       "localized_names": {
         "en": "5.8x42mm DVX12",
@@ -3696,7 +3871,29 @@
       },
       "image_url": "https://assets.tarkov.dev/6a426637ddc63098d100ae67-icon.webp",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/5.8x42mm_DVX12",
-      "ricochet_chance": 0.4
+      "ricochet_chance": 0.4,
+      "fragmentation_chance": 0.5
+    },
+    {
+      "id": "6a60f36fb3d057447a095aee",
+      "name": ".50 AE FMJ Bull",
+      "short_name": "FMJ B",
+      "caliber": ".50 AE",
+      "projectile_count": 1,
+      "muzzle_velocity": 635,
+      "source_version": "wiki-reviewed-2026-12-12",
+      "aliases": [],
+      "localized_names": {
+        "en": ".50 AE FMJ Bull",
+        "zh": ".50 AE FMJ Bull"
+      },
+      "image_url": "https://www.eftarkov.com/uploads/base/6a60f36fb3d057447a095aee-base-image.webp",
+      "wiki_url": "https://www.eftarkov.com/item/6a60f36fb3d057447a095aee",
+      "damage": 113,
+      "penetration_power": 57,
+      "armor_damage_percent": 50,
+      "ricochet_chance": 0.08,
+      "fragmentation_chance": 0.01
     }
   ],
   "armor": [
@@ -3711,7 +3908,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Tac-Kek_SAPI_Level_III+_ballistic_plate_(Replica)",
       "image_url": "https://assets.tarkov.dev/6943c85be2f21398e70378cc-icon.webp"
     },
@@ -3726,7 +3923,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/PRTCTR_Lightweight_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fac30c6baea13cd07e10c-icon.webp"
     },
@@ -3740,7 +3937,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Zhuk-3_ballistic_plate_(Front)",
       "image_url": "https://assets.tarkov.dev/656f57dc27aed95beb08f628-icon.webp"
     },
@@ -3754,7 +3951,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6B12_ballistic_plates_(Front)",
       "image_url": "https://assets.tarkov.dev/654a4dea7c17dec2f50cc86a-icon.webp"
     },
@@ -3769,7 +3966,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/AR500_Legacy_Plate_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656f9d5900d62bcd2e02407c-icon.webp"
     },
@@ -3784,7 +3981,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Monoclete_level_III_PE_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fad8c498d1b7e3e071da0-icon.webp"
     },
@@ -3799,7 +3996,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/NewSphereTech_level_III_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fb21fa0dce000a2020f7c-icon.webp"
     },
@@ -3814,7 +4011,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/SPRTN_Elaphros_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fb0bd7c2d57afe200c0dc-icon.webp"
     },
@@ -3829,7 +4026,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/SPRTN_Omega_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656f9fa0498d1b7e3e071d98-icon.webp"
     },
@@ -3844,7 +4041,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Kiba_Arms_Titan_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa25e94b480b8a500c0e0-icon.webp"
     },
@@ -3858,7 +4055,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6B13_custom_ballistic_plates_(Back)",
       "image_url": "https://assets.tarkov.dev/656efd66034e8e01c407f35c-icon.webp"
     },
@@ -3872,7 +4069,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6B23-2_ballistic_plate_(Back)",
       "image_url": "https://assets.tarkov.dev/657b22485f444d6dff0c6c2f-icon.webp"
     },
@@ -3886,7 +4083,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/6B33_ballistic_plate_(Front)",
       "image_url": "https://assets.tarkov.dev/656f603f94b480b8a500c0d6-icon.webp"
     },
@@ -3901,7 +4098,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Global_Armor%E2%80%99s_Steel_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa0fb498d1b7e3e071d9c-icon.webp"
     },
@@ -3916,7 +4113,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/SAPI_level_III+_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/655746010177119f4a097ff7-icon.webp"
     },
@@ -3931,7 +4128,7 @@
         "left",
         "right"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/SSAPI_level_III+_ballistic_plate_(Side)",
       "image_url": "https://assets.tarkov.dev/6557458f83942d705f0c4962-icon.webp"
     },
@@ -3946,7 +4143,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/TallCom_Guardian_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa53d94b480b8a500c0e4-icon.webp"
     },
@@ -3961,7 +4158,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Cult_Locust_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa8d700d62bcd2e024084-icon.webp"
     },
@@ -3976,7 +4173,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/GAC_3s15m_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fae5f7c2d57afe200c0d7-icon.webp"
     },
@@ -3990,7 +4187,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_4_ballistic_plate_(Front)",
       "image_url": "https://assets.tarkov.dev/656f611f94b480b8a500c0db-icon.webp"
     },
@@ -4004,7 +4201,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_4_ballistic_plates_(Back)",
       "image_url": "https://assets.tarkov.dev/656efaf54772930db4031ff5-icon.webp"
     },
@@ -4019,7 +4216,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_Br4_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/65573fa5655447403702a816-icon.webp"
     },
@@ -4033,7 +4230,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Korund-VM_ballistic_plates_(Front)",
       "image_url": "https://assets.tarkov.dev/656f664200d62bcd2e024077-icon.webp"
     },
@@ -4047,7 +4244,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Korund-VM_ballistic_plate_(Back)",
       "image_url": "https://assets.tarkov.dev/657b2797c3dbcb01d60c35ea-icon.webp"
     },
@@ -4062,7 +4259,7 @@
         "left",
         "right"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Korund-VM_ballistic_plate_(Side)",
       "image_url": "https://assets.tarkov.dev/654a4f8bc721968a4404ef18-icon.webp"
     },
@@ -4076,7 +4273,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Korund-VM-K_ballistic_plates_(Front)",
       "image_url": "https://assets.tarkov.dev/656f66b5c6baea13cd07e108-icon.webp"
     },
@@ -4090,7 +4287,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Korund-VM-K_ballistic_plate_(Back)",
       "image_url": "https://assets.tarkov.dev/657b28d25f444d6dff0c6c77-icon.webp"
     },
@@ -4105,7 +4302,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/NESCO_4400-SA-MC_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa61e94b480b8a500c0e8-icon.webp"
     },
@@ -4120,7 +4317,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/ESAPI_level_IV_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/64afdcb83efdfea28601d041-icon.webp"
     },
@@ -4135,7 +4332,7 @@
         "left",
         "right"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/ESBI_level_IV_ballistic_plate_(Side)",
       "image_url": "https://assets.tarkov.dev/64afdb577bb3bfe8fe03fd1d-icon.webp"
     },
@@ -4150,7 +4347,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/GAC_4sss2_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656faf0ca0dce000a2020f77-icon.webp"
     },
@@ -4165,7 +4362,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Cult_Termite_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa99800d62bcd2e024088-icon.webp"
     },
@@ -4179,7 +4376,7 @@
       "slots": [
         "front"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_4RS_ballistic_plate_(Front)",
       "image_url": "https://assets.tarkov.dev/656f63c027aed95beb08f62c-icon.webp"
     },
@@ -4193,7 +4390,7 @@
       "slots": [
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_4RS_ballistic_plates_(Back)",
       "image_url": "https://assets.tarkov.dev/654a4a964b446df1ad03f192-icon.webp"
     },
@@ -4208,7 +4405,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_Br5_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/64afc71497cf3a403c01ff38-icon.webp"
     },
@@ -4223,7 +4420,7 @@
         "left",
         "right"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Granit_ballistic_plate_(Side)",
       "image_url": "https://assets.tarkov.dev/64afd81707e2cf40e903a316-icon.webp"
     },
@@ -4238,7 +4435,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/Kiba_Arms_Steel_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fa76500d62bcd2e024080-icon.webp"
     },
@@ -4253,7 +4450,7 @@
         "front",
         "back"
       ],
-      "source_version": "wiki-reviewed-2026-10-25",
+      "source_version": "wiki-reviewed-2026-12-12",
       "wiki_url": "https://escapefromtarkov.fandom.com/wiki/KITECO_SC-IV_SA_ballistic_plate",
       "image_url": "https://assets.tarkov.dev/656fafe3498d1b7e3e071da4-icon.webp"
     }
@@ -4391,6 +4588,30 @@
         "armor.durability"
       ],
       "notes": "Side/back names override erroneous broad area tags. Effective durability is recomputed with primary Wiki material coefficients (ceramic 0.6), not copied from this index."
+    },
+    {
+      "url": "https://json.tarkov.dev/regular/items",
+      "file_sha256": "03f31a16e8c9ead845c1b560a0c70b97df1cdf125d8b0bd7cee2a0e02e76607f",
+      "fields": [
+        "item identity",
+        "game metadata",
+        "projectile_count",
+        "muzzle_velocity",
+        "plate review"
+      ]
+    },
+    {
+      "url": "https://www.eftarkov.com/ammo",
+      "file_sha256": "ce4a4681e1c1b2c0492b1036aa09de4b7d5cc97332df0610d6fee28d66b6c977",
+      "fields": [
+        "game item identity",
+        "damage",
+        "penetration_power",
+        "armor_damage_percent",
+        "fragmentation_chance",
+        "ricochet_chance",
+        "exact item image link"
+      ]
     }
   ],
   "legacy_armor_ids": {
@@ -4418,6 +4639,12 @@
     "item_id_verified": 222,
     "unresolved_source_conflicts": 3,
     "status": "identity-reviewed; conflicting damage/wear inputs retained and documented",
-    "report": "docs/AUDIT_2026-10-25.md"
+    "report": "docs/AUDIT_2026-10-25.md",
+    "latest_refresh": {
+      "reviewed_at": "2026-12-12",
+      "game_mode": "regular",
+      "report": "docs/AUDIT_2026-12-12.md",
+      "evidence": "docs/data-audit-2026-12-12.json"
+    }
   }
 }

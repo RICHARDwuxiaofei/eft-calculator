@@ -11,11 +11,11 @@ closed-source EFT server code. Read [the research and limitations](docs/RESEARCH
 
 See [the 2026-10-25 audit](docs/AUDIT_2026-10-25.md) for the starting commit,
 independent numerical experiments, source conflicts, real UI captures and runtime
-evidence. Three public-source numeric conflicts remain explicitly unresolved;
-2.2.3 is not automatically published as a formal release.
+evidence. That historical report retains its source conflicts. The December reassessment is
+tracked separately; this review branch does not publish a formal release.
 
-184 cartridges, 38 individual plates, four 5.8x42 cartridges, and 222 item-ID-keyed
-images. Shotguns always resolve ALL pellets sequentially against updated armor.
+185 cartridges, 38 individual plates, four 5.8x42 cartridges, and 223 item-ID-keyed
+images. See the [December game data refresh](docs/AUDIT_2026-12-12.md). Shotguns always resolve ALL pellets sequentially against updated armor.
 Current, repaired maximum and original factory durability are separate. First-trigger,
 conditional penetrating and entire-burst damage are separately labeled. Exact
 single-projectile expectations and sampled multi-shot trajectories are distinguished.

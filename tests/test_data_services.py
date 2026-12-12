@@ -3,6 +3,7 @@ from dataclasses import asdict, replace
 
 from tarkov_armor_sim.data import (
     ARMOR_CARRIERS,
+    DATA_VERSION,
     SEED_AMMO,
     Database,
     armor_plate_by_id,
@@ -41,7 +42,7 @@ def test_api_caliber_identifiers_match_human_readable_filters(tmp_path) -> None:
     db.apply_ammo_snapshot(
         {
             "snapshot_id": "tracker-calibers",
-            "created_at": "2026-10-25T00:00:00+00:00",
+            "created_at": f"{DATA_VERSION[-10:]}T00:00:00+00:00",
             "ammo": [asdict(online)],
         }
     )

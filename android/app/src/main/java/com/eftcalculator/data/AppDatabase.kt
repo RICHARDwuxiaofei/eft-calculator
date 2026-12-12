@@ -18,22 +18,6 @@ import kotlinx.coroutines.flow.Flow
 import java.io.File
 import java.util.UUID
 
-@Entity(tableName = "ammo")
-data class AmmoEntity(
-    @PrimaryKey val id: String,
-    val name: String,
-    val shortName: String,
-    val caliber: String,
-    val damage: Double,
-    val penetrationPower: Double,
-    val armorDamagePercent: Double,
-    val projectileCount: Int,
-    val initialSpeed: Double?,
-    val source: String,
-    val searchText: String,
-    val nameZh: String? = null,
-)
-
 @Entity(tableName = "favorites")
 data class FavoriteEntity(@PrimaryKey val ammoId: String)
 

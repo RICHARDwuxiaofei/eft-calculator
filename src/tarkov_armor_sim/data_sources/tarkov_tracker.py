@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import httpx
 
+from ..calibers import display_caliber
 from ..models import Ammo
 from .base import AdapterResult, DataSourceAdapter, FieldProvenance, SourceManifest, utc_now
-from .tarkov_dev import _clean_caliber, _optional_float
 
 
 class TarkovTrackerAdapter(DataSourceAdapter):
@@ -29,7 +29,7 @@ class TarkovTrackerAdapter(DataSourceAdapter):
                     id=item_id,
                     name=record.get("name") or item_id,
                     short_name=record.get("shortName") or record.get("name") or item_id,
-                    caliber=_clean_caliber(record.get("caliber") or ""),
+                    caliber=display_caliber(record.get("caliber") or ""),
                     damage=float(ballistics.get("damage") or 0),
                     penetration_power=float(ballistics.get("penetrationPower") or 0),
                     armor_damage_percent=float(ballistics.get("armorDamage") or 0),
@@ -64,3 +64,7 @@ class TarkovTrackerAdapter(DataSourceAdapter):
             ammo,
             provenance,
         )
+
+
+def _optional_float(value: object) -> float | None:
+    return float(value) if type(value) in (int, float) else None

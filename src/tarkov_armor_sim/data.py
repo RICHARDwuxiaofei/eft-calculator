@@ -9,8 +9,8 @@ from pathlib import Path
 from .calibers import caliber_matches
 from .models import Ammo, ArmorLayer, ArmorLayerType, ArmorMaterial
 
-DATA_VERSION = "wiki-reviewed-2026-10-25"
 BUNDLED_CATALOG = json.loads((Path(__file__).parent / "resources/items/catalog.json").read_text(encoding="utf-8"))
+DATA_VERSION = BUNDLED_CATALOG["version"]
 LEGACY_AMMO_IDS = BUNDLED_CATALOG["legacy_ids"]
 
 SEED_AMMO = (
@@ -590,7 +590,19 @@ class Database:
         row = self.connection.execute("SELECT value FROM metadata WHERE key='last_session'").fetchone()
         if row is None:
             return None
-        return json.loads(row[0])
+        payload = json.loads(row[0])
+        if not isinstance(payload, dict):
+            raise TypeError("Saved session must be an object")
+        return payload
+
+    def preserve_invalid_session(self) -> None:
+        """Keep the original value, even malformed JSON, before startup autosaves defaults."""
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO metadata(key, value) "
+                "SELECT 'recovery:last_session:' || lower(hex(randomblob(16))), value "
+                "FROM metadata WHERE key='last_session'"
+            )
 
 
 def default_database_path() -> Path:

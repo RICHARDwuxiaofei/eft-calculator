@@ -6,18 +6,20 @@ from dataclasses import asdict, replace
 import pytest
 from test_sync import FakeAdapter
 
-from tarkov_armor_sim.data import SEED_AMMO, Database
+from tarkov_armor_sim.data import DATA_VERSION, SEED_AMMO, Database
 from tarkov_armor_sim.sync import DataSynchronizer, SnapshotStore
 
+REVIEW_DATE = DATA_VERSION[-10:]
 
-def snapshot(record, date="2026-10-25T00:00:00+00:00"):
+
+def snapshot(record, date=f"{REVIEW_DATE}T00:00:00+00:00"):
     return {"snapshot_id":"audit", "created_at":date, "ammo":[asdict(record)]}
 
 
 def test_older_snapshot_does_not_rollback_newer_database(tmp_path):
     db = Database(tmp_path/"data.sqlite3")
     original = db.all_ammo()[0]
-    newer = replace(original, damage=123, source_version="tarkov.dev-2026-10-25")
+    newer = replace(original, damage=123, source_version=f"tarkov.dev-{REVIEW_DATE}")
     db.apply_ammo_snapshot(snapshot(newer))
     before = db.all_ammo()
     with pytest.raises(ValueError, match="older"):
@@ -30,7 +32,7 @@ def test_online_merge_preserves_manual_overrides(tmp_path):
     db = Database(tmp_path/"data.sqlite3")
     original = db.all_ammo()[0]
     db.apply_ammo_snapshot(snapshot(replace(original, damage=123, source_version="manual-override")))
-    db.apply_ammo_snapshot(snapshot(replace(original, damage=22, source_version="tarkov.dev-2026-10-25")))
+    db.apply_ammo_snapshot(snapshot(replace(original, damage=22, source_version=f"tarkov.dev-{REVIEW_DATE}")))
     assert next(x for x in db.all_ammo() if x.id == original.id).damage == 123
     db.connection.close()
 

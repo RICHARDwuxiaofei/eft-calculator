@@ -1,5 +1,5 @@
 {
-  "version": "wiki-reviewed-2026-09-16",
+  "version": "wiki-reviewed-2026-12-12",
   "source_run": 35055738070,
   "items": {
     "54527a984bdc2d4e668b4567": {
@@ -1333,6 +1333,13 @@
       "path": "armor-live/656fafe3498d1b7e3e071da4.webp",
       "url": "https://assets.tarkov.dev/656fafe3498d1b7e3e071da4-icon.webp",
       "sha256": "ec4a387fece84cb7cafc2919dc9799f0cf730164ca5a784747af9296d1f5e0e8"
+    },
+    "6a60f36fb3d057447a095aee": {
+      "kind": "ammo",
+      "path": "ammo-live/6a60f36fb3d057447a095aee.webp",
+      "url": "https://www.eftarkov.com/uploads/base/6a60f36fb3d057447a095aee-base-image.webp",
+      "sha256": "c808f2942e5dd1dffb26baae9a45ba10af5e32bc3f12569d76e2c9a95a1725ee"
     }
-  }
+  },
+  "latest_additions_evidence": "docs/data-audit-2026-12-12.json"
 }

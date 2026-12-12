@@ -1,122 +1,159 @@
 from __future__ import annotations
 
+import json
+import re
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+from math import isfinite
+from pathlib import Path
+
 import httpx
 
-from ..calibers import display_caliber
 from ..models import Ammo
 from .base import AdapterResult, DataSourceAdapter, FieldProvenance, SourceManifest, utc_now
+
+CATALOG_PATH = Path(__file__).parents[1] / "resources" / "items" / "catalog.json"
+REGULAR_ITEMS_URL = "https://json.tarkov.dev/regular/items"
+MAX_ITEMS_BYTES = 32 * 1024 * 1024
+
+# These are game values only. The checked-in catalog sets the allowed item set,
+# supported calibers, localized names, aliases and reviewed artwork.
+FIELDS = {
+    "damage": ("damage", 1_000),
+    "penetration_power": ("penetrationPower", 200),
+    "armor_damage_percent": ("armorDamage", 100),
+}
+OPTIONAL_FIELDS = {
+    "muzzle_velocity": "initialSpeed",
+    "fragmentation_chance": "fragmentationChance",
+    "ricochet_chance": "ricochetChance",
+}
+
+
+def _number(value: object, item_id: str, field: str, hi: float) -> float:
+    if type(value) not in (int, float) or not 0 <= value <= hi or not isfinite(value):
+        raise ValueError(f"{item_id}: invalid {field}")
+    return float(value)
+
+
+def _checked_item(
+    expected: dict, record: object, revision_date: str,
+) -> tuple[Ammo, list[str]]:
+    item_id = expected["id"]
+    if (
+        not isinstance(record, dict)
+        or record.get("id") != item_id
+        or not isinstance(record.get("types"), list)
+        or "ammo" not in record["types"]
+    ):
+        raise ValueError(f"{item_id}: missing or mismatched approved game item")
+    properties = record.get("properties")
+    if not isinstance(properties, dict) or properties.get("propertiesType") != "ItemPropertiesAmmo":
+        raise ValueError(f"{item_id}: unsupported properties type")
+
+    parsed = expected.copy()
+    parsed["source_version"] = f"tarkov.dev-{revision_date}"
+    parsed["aliases"] = tuple(parsed.get("aliases", ()))
+    facts = []
+    for target, (source, maximum) in FIELDS.items():
+        parsed[target] = _number(properties.get(source), item_id, source, maximum)
+        facts.append(source)
+    count = properties.get("projectileCount")
+    if type(count) is not int or not 1 <= count <= 64:
+        raise ValueError(f"{item_id}: invalid projectileCount")
+    parsed["projectile_count"] = count
+    facts.append("projectileCount")
+
+    for target, source in OPTIONAL_FIELDS.items():
+        if properties.get(source) is None:
+            continue  # An omitted optional field does not erase a reviewed value.
+        high = 3_000 if target == "muzzle_velocity" else 1
+        value = _number(properties[source], item_id, source, high)
+        if target == "muzzle_velocity" and value == 0:
+            raise ValueError(f"{item_id}: invalid initialSpeed")
+        parsed[target] = value
+        facts.append(source)
+    return Ammo(**parsed), facts
+
+
+def parse_regular_items(payload: object, catalog: dict, fetched_at: str, revision_date: str):
+    """Parse a complete PvP response without promoting unreviewed game identities."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+        raise TypeError("Invalid Tarkov.dev JSON response")
+    items = payload["data"].get("items")
+    if not isinstance(items, dict):
+        raise TypeError("Missing Tarkov.dev item map")
+    approved = catalog["ammo"]
+    ids = [row["id"] for row in approved]
+    if not ids or any(
+        not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{24}", value) is None
+        for value in ids
+    ) or len(ids) != len(set(ids)):
+        raise ValueError("Invalid approved game item IDs")
+    ammo = []
+    provenance = {}
+    for row in approved:
+        item_id = row["id"]
+        normalized, facts = _checked_item(row, items.get(item_id), revision_date)
+        ammo.append(normalized)
+        keys = {source: target for target, (source, _) in FIELDS.items()}
+        keys.update({source: target for target, source in OPTIONAL_FIELDS.items()})
+        keys["projectileCount"] = "projectile_count"
+        provenance[item_id] = {
+            keys[source]: FieldProvenance(
+                "tarkov.dev", fetched_at, f"data.items.{item_id}.properties.{source}",
+            )
+            for source in facts
+        }
+    return ammo, provenance
+
+
+def _revision_date(header: str | None, reviewed_version: str, fetched_at: str) -> str:
+    if not header:
+        raise ValueError("Tarkov.dev response is missing Last-Modified")
+    modified = parsedate_to_datetime(header)
+    if modified is None or modified.tzinfo is None:
+        raise ValueError("Invalid Tarkov.dev Last-Modified")
+    revision = modified.date().isoformat()
+    if revision < reviewed_version[-10:]:
+        raise ValueError("Tarkov.dev response predates the bundled data review")
+    if revision > datetime.fromisoformat(fetched_at).date().isoformat():
+        raise ValueError("Tarkov.dev response is unexpectedly future-dated")
+    return revision
 
 
 class TarkovDevAdapter(DataSourceAdapter):
     name = "tarkov.dev"
     priority = 100
-    url = "https://api.tarkov.dev/graphql"
-    query = """
-      query EftCalculatorAmmoBilingual {
-        en: ammo(lang: en) {
-          item { id name shortName iconLink wikiLink }
-          caliber
-          damage
-          penetrationPower
-          armorDamage
-          projectileCount
-          initialSpeed
-          fragmentationChance
-          ricochetChance
-        }
-        zh: ammo(lang: zh) {
-          item { id name shortName }
-        }
-      }
-    """
+    url = REGULAR_ITEMS_URL
 
     async def fetch(self) -> AdapterResult:
         fetched_at = utc_now()
-        async with httpx.AsyncClient(timeout=25, follow_redirects=True) as client:
-            response = await client.post(self.url, json={"query": self.query})
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        async with (
+            httpx.AsyncClient(timeout=25, follow_redirects=False) as client,
+            client.stream("GET", self.url, headers={"Accept": "application/json"}) as response,
+        ):
             response.raise_for_status()
-            payload = response.json()
-        if payload.get("errors"):
-            raise RuntimeError(f"tarkov.dev GraphQL error: {payload['errors']}")
-        data = payload.get("data", {})
-        records = data.get("en") or []
-        chinese = {
-            record["item"]["id"]: record["item"]
-            for record in data.get("zh") or []
-            if record.get("item", {}).get("id")
-        }
-        ammo: list[Ammo] = []
-        provenance: dict[str, dict[str, FieldProvenance]] = {}
-        for record in records:
-            item = record.get("item") or {}
-            item_id = item.get("id")
-            if not item_id:
-                continue
-            localized_names = {"en": item.get("name") or item_id}
-            aliases: list[str] = []
-            translated = chinese.get(item_id)
-            if translated and translated.get("name"):
-                localized_names["zh"] = translated["name"]
-                if translated.get("shortName") not in (
-                    None,
-                    "",
-                    item.get("shortName"),
-                ):
-                    aliases.append(translated["shortName"])
-            for field in ("damage", "penetrationPower", "armorDamage", "projectileCount"):
-                if field not in record or record[field] is None or isinstance(record[field], bool):
-                    raise ValueError(f"{item_id}: missing or invalid {field}")
-            if not isinstance(record["projectileCount"], int):
-                raise ValueError(f"{item_id}: projectile count must be an integer")  # noqa: TRY004 - public validation boundary
-            ammo.append(
-                Ammo(
-                    id=item_id,
-                    name=item.get("name") or item_id,
-                    short_name=item.get("shortName") or item.get("name") or item_id,
-                    caliber=_clean_caliber(record.get("caliber") or ""),
-                    damage=float(record.get("damage") or 0),
-                    penetration_power=float(record.get("penetrationPower") or 0),
-                    armor_damage_percent=float(record.get("armorDamage") or 0),
-                    projectile_count=int(record.get("projectileCount") or 1),
-                    muzzle_velocity=_optional_float(record.get("initialSpeed")),
-                    fragmentation_chance=_optional_float(record.get("fragmentationChance")),
-                    ricochet_chance=_optional_float(record.get("ricochetChance")),
-                    source_version=f"tarkov.dev-{fetched_at[:10]}",
-                    aliases=tuple(aliases),
-                    localized_names=localized_names,
-                    image_url=item.get("iconLink"),
-                    wiki_url=item.get("wikiLink"),
-                )
+            if response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
+                raise ValueError("Tarkov.dev response is not JSON")
+            revision_date = _revision_date(
+                response.headers.get("Last-Modified"), catalog["version"], fetched_at,
             )
-            provenance[item_id] = {
-                field: FieldProvenance(self.name, fetched_at, f"ammo.{field}")
-                for field in (
-                    "name",
-                    "short_name",
-                    "caliber",
-                    "damage",
-                    "penetration_power",
-                    "armor_damage_percent",
-                    "localized_names",
-                )
-            }
+            buffer = bytearray()
+            async for chunk in response.aiter_bytes(chunk_size=65536):
+                if len(buffer) + len(chunk) > MAX_ITEMS_BYTES:
+                    raise ValueError("Tarkov.dev response exceeded the size limit")
+                buffer.extend(chunk)
+            etag = response.headers.get("ETag")
+
+        ammo, provenance = parse_regular_items(
+            json.loads(buffer), catalog, fetched_at, revision_date,
+        )
         return AdapterResult(
             SourceManifest(
-                self.name,
-                self.url,
-                fetched_at,
-                self.priority,
-                len(ammo),
-                response.headers.get("etag"),
+                self.name, self.url, fetched_at, self.priority, len(ammo), etag, revision_date,
             ),
             ammo,
             provenance,
         )
-
-
-def _clean_caliber(value: str) -> str:
-    return display_caliber(value)
-
-
-def _optional_float(value: object) -> float | None:
-    return float(value) if isinstance(value, (int, float)) else None
