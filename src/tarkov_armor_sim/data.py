@@ -157,6 +157,8 @@ class ArmorPlatePreset:
     durability: float
     material: ArmorMaterial
     slots: tuple[str, ...]
+    blunt_throughput: float = 0.1
+    layer_type: ArmorLayerType = ArmorLayerType.PLATE
 
     def display_name(self, locale: str) -> str:
         return self.name_zh if locale.lower().startswith("zh") else self.name
@@ -174,9 +176,20 @@ class ArmorCarrierPreset:
 
 
 LEGACY_ARMOR_IDS = BUNDLED_CATALOG["legacy_armor_ids"]
-ARMOR_PLATES = tuple(ArmorPlatePreset(item["id"], item["name"], item["name_zh"],
-    item["armor_class"], item["durability"], ArmorMaterial(item["material"]),
-    tuple(item["slots"])) for item in BUNDLED_CATALOG["armor"])
+ARMOR_PLATES = tuple(
+    ArmorPlatePreset(
+        item["id"],
+        item["name"],
+        item["name_zh"],
+        item["armor_class"],
+        item["durability"],
+        ArmorMaterial(item["material"]),
+        tuple(item["slots"]),
+        float(item.get("blunt_throughput", 0.1)),
+        ArmorLayerType(item.get("layer_type", "plate")),
+    )
+    for item in BUNDLED_CATALOG["armor"]
+)
 
 
 ARMOR_CARRIERS = (
@@ -184,7 +197,19 @@ ARMOR_CARRIERS = (
         "free",
         "No carrier restriction",
         "不限载具（手动搭配）",
-        {"front": "monoclete", "back": "monoclete", "left": "korund-side", "right": "korund-side"},
+        {
+            "front": "monoclete",
+            "back": "monoclete",
+            "left": "korund-side",
+            "right": "korund-side",
+            "helmet": "5ea18c84ecf1982c7712d9a2",
+        },
+    ),
+    ArmorCarrierPreset(
+        "helmet-addon",
+        "Helmet add-on plates (SLAAP / Bastion / Ronin)",
+        "头盔外挂板（SLAAP / Bastion / 浪人）",
+        {"helmet": "5ea18c84ecf1982c7712d9a2"},
     ),
     ArmorCarrierPreset(
         "6b23-2",
@@ -217,8 +242,13 @@ ARMOR_CARRIERS = (
     ),
 )
 
-ARMOR_CARRIERS = tuple(replace(carrier, defaults={slot: LEGACY_ARMOR_IDS[plate]
-    for slot, plate in carrier.defaults.items()}) for carrier in ARMOR_CARRIERS)
+ARMOR_CARRIERS = tuple(
+    replace(
+        carrier,
+        defaults={slot: LEGACY_ARMOR_IDS.get(plate, plate) for slot, plate in carrier.defaults.items()},
+    )
+    for carrier in ARMOR_CARRIERS
+)
 
 
 ARMOR_SLOT_NAMES = {
@@ -226,6 +256,7 @@ ARMOR_SLOT_NAMES = {
     "back": {"en": "Back plate", "zh": "后插板"},
     "left": {"en": "Left side plate", "zh": "左侧插板"},
     "right": {"en": "Right side plate", "zh": "右侧插板"},
+    "helmet": {"en": "Helmet add-on plate", "zh": "头盔外挂板"},
 }
 
 

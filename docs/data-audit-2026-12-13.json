@@ -762,5 +762,351 @@
       "reason": "Helmet add-on plate (types lack armorPlate); kept out of chest/back/side ballistic plate catalog"
     }
   ],
-  "formula_boundary": "Verified game data does not prove the community armor penetration formula matches EFT server code; calculation formulas were not modified."
+  "formula_boundary": "Verified game data does not prove the community armor penetration formula matches EFT server code; calculation formulas were not modified.",
+  "tarkov_dev_primary_expansion_2026_12_14": {
+    "version": "tarkov.dev-2026-12-13",
+    "baseline_sha256": "6b92f0fc00d2b93421054a46249feeaf094a30671ca52d534c029ec366b62845",
+    "updated_sha256": "eda2ce132959084009d9324ae31acf3222aaaa883e9e1c7c53049b7a51704d90",
+    "ammo_total": 200,
+    "ammo_added_count": 15,
+    "ammo_added": [
+      {
+        "id": "5656eb674bdc2d35148b457c",
+        "name": "40mm VOG-25 grenade",
+        "name_zh": "40毫米VOG-25榴弹",
+        "caliber": "40mm RU",
+        "damage": 199.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "5ede4739e0350d05467f73e8",
+        "name": "40x46mm M406 (HE) grenade",
+        "name_zh": "40x46毫米 M406(HE)",
+        "caliber": "40x46",
+        "damage": 199.0,
+        "penetration_power": 1.0
+      },
+      {
+        "id": "5ede47405b097655935d7d16",
+        "name": "40x46mm M441 (HE) grenade",
+        "name_zh": "40x46毫米 M441(HE)",
+        "caliber": "40x46",
+        "damage": 199.0,
+        "penetration_power": 1.0
+      },
+      {
+        "id": "5ede474b0c226a66f5402622",
+        "name": "40x46mm M381 (HE) grenade",
+        "name_zh": "40x46毫米 M381(HE)",
+        "caliber": "40x46",
+        "damage": 199.0,
+        "penetration_power": 1.0
+      },
+      {
+        "id": "5ede475339ee016e8c534742",
+        "name": "40x46mm M576 (MP-APERS) grenade",
+        "name_zh": "40x46毫米 M576(MP-APERS)",
+        "caliber": "40x46",
+        "damage": 160.0,
+        "penetration_power": 5.0
+      },
+      {
+        "id": "5ede475b549eed7c6d5c18fb",
+        "name": "40x46mm M386 (HE) grenade",
+        "name_zh": "40x46毫米 M386(HE)",
+        "caliber": "40x46",
+        "damage": 199.0,
+        "penetration_power": 1.0
+      },
+      {
+        "id": "5f0c892565703e5c461894e9",
+        "name": "40x46mm M433 (HEDP) grenade",
+        "name_zh": "40x46毫米 M433 (HEDP)",
+        "caliber": "40x46",
+        "damage": 199.0,
+        "penetration_power": 1.0
+      },
+      {
+        "id": "62389aaba63f32501b1b444f",
+        "name": "26x75mm flare cartridge (Green)",
+        "name_zh": "26x75 毫米照明信号弹（绿色）",
+        "caliber": "26x75",
+        "damage": 37.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "62389ba9a63f32501b1b4451",
+        "name": "26x75mm flare cartridge (Red)",
+        "name_zh": "26x75 毫米照明信号弹（红色）",
+        "caliber": "26x75",
+        "damage": 37.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "62389bc9423ed1685422dc57",
+        "name": "26x75mm flare cartridge (White)",
+        "name_zh": "26x75 毫米照明信号弹（白色）",
+        "caliber": "26x75",
+        "damage": 37.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "62389be94d5d474bf712e709",
+        "name": "26x75mm flare cartridge (Yellow)",
+        "name_zh": "26x75燃烧照明信号弹（黄色）",
+        "caliber": "26x75",
+        "damage": 37.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "635267f063651329f75a4ee8",
+        "name": "26x75mm flare cartridge (Acid Green)",
+        "name_zh": "26x75 毫米照明信号弹（酸绿）",
+        "caliber": "26x75",
+        "damage": 37.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "6601546f86889319850bd566",
+        "name": "20x1mm disk",
+        "name_zh": "20x1毫米塑料片",
+        "caliber": "20x1mm",
+        "damage": 1.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "66d97834d2985e11480d5c1e",
+        "name": "Signal flare (Blue)",
+        "name_zh": "信号弹（蓝）",
+        "caliber": "26x75",
+        "damage": 40.0,
+        "penetration_power": 0.0
+      },
+      {
+        "id": "675ea4891b2579e8fe0250aa",
+        "name": "Signal flare (New Year)",
+        "name_zh": "信号弹（新年）",
+        "caliber": "26x75",
+        "damage": 40.0,
+        "penetration_power": 0.0
+      }
+    ],
+    "ammo_value_changes": [],
+    "armor_total": 52,
+    "armor_added_count": 14,
+    "armor_added": [
+      {
+        "id": "5c0e66e2d174af02a96252f4",
+        "name": "Velocity Systems SLAAP Plate (Tan)",
+        "name_zh": "Ops-Core SLAAP 附加防弹板（黄褐色）",
+        "armor_class": 5,
+        "durability": 30.0,
+        "material": "uhmwpe",
+        "blunt_throughput": 0.0792,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "5ea18c84ecf1982c7712d9a2",
+        "name": "Diamond Age Bastion helmet armor plate",
+        "name_zh": "Bastion 头盔附加装甲",
+        "armor_class": 6,
+        "durability": 40.0,
+        "material": "ceramic",
+        "blunt_throughput": 0.0495,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a8433e8cd06047e8e0ad363",
+        "name": "DevTac Ronin Crown Plate",
+        "name_zh": "DevTac 浪人头盔头甲",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a8433f15917e01c560716fc",
+        "name": "DevTac Ronin Reinforced Crown Plate",
+        "name_zh": "DevTac 浪人头盔增强型头甲",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845d18cd06047e8e0ad377",
+        "name": "DevTac Ronin Crown Plate (Raptor)",
+        "name_zh": "DevTac 浪人头盔头甲（猛禽）",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845d2adc351247420fd2fe",
+        "name": "DevTac Ronin Crown Plate (Prototype)",
+        "name_zh": "DevTac 浪人头盔头甲（试作机）",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845d4013c5fb027c0768b2",
+        "name": "DevTac Ronin Crown Plate (Olive)",
+        "name_zh": "DevTac 浪人头盔头甲（橄榄色）",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845d94dc8388b0e609e16e",
+        "name": "DevTac Ronin Crown Plate (Olive Drab)",
+        "name_zh": "DevTac 浪人头盔头甲（橄榄绿）",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845db3cd06047e8e0ad37c",
+        "name": "DevTac Ronin Crown Plate (Plague)",
+        "name_zh": "DevTac 浪人头盔头甲（瘟疫）",
+        "armor_class": 3,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845dce7d4cbd3ee50a191b",
+        "name": "DevTac Ronin Reinforced Crown Plate (Raptor)",
+        "name_zh": "DevTac 浪人头盔增强型头甲（猛禽）",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.2,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845ddeeaa1d4d30d038f6d",
+        "name": "DevTac Ronin Reinforced Crown Plate (Prototype)",
+        "name_zh": "DevTac 浪人头盔增强型头甲（试作机）",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845ded7d4cbd3ee50a191f",
+        "name": "DevTac Ronin Reinforced Crown Plate (Olive)",
+        "name_zh": "DevTac 浪人头盔增强型头甲（橄榄色）",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845e00eaa1d4d30d038f71",
+        "name": "DevTac Ronin Reinforced Crown Plate (Olive Drab)",
+        "name_zh": "DevTac 浪人头盔增强型头甲（橄榄绿）",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      },
+      {
+        "id": "6a845e117d4cbd3ee50a1923",
+        "name": "DevTac Ronin Reinforced Crown Plate (Plague)",
+        "name_zh": "DevTac 浪人头盔增强型头甲（瘟疫）",
+        "armor_class": 4,
+        "durability": 14.0,
+        "material": "aramid",
+        "blunt_throughput": 0.22,
+        "layer_type": "helmet",
+        "slots": [
+          "helmet"
+        ]
+      }
+    ],
+    "armor_changes_count": 38,
+    "new_icons_fetched": 29,
+    "manifest_total": 252,
+    "meta_items": {
+      "url": "https://json.tarkov.dev/regular/items",
+      "status": 200,
+      "last_modified": "Sun, 13 Dec 2026 20:30:24 GMT",
+      "etag": "W/\"2c8324b727fc6e50652b7f6ef1e4fcb9\"",
+      "bytes": 17288465,
+      "sha256": "fd0331a2d5cbc72f3b818d347d3e030dc17cfffdf1bc7b5ea59a7b69f61af872",
+      "fetched_at": "2026-12-13T20:34:56.494854+00:00"
+    },
+    "meta_en": {
+      "url": "https://json.tarkov.dev/regular/items_en",
+      "status": 200,
+      "last_modified": "Sat, 12 Dec 2026 12:50:27 GMT",
+      "etag": "W/\"af1e5cc623e8b30934a7b7d67ade4be5\"",
+      "bytes": 1701923,
+      "sha256": "ab59a437b529d0110c3f3aab518b0ad1629c36a8520eea025db9e08ec14db6f5",
+      "fetched_at": "2026-12-13T20:34:57.095939+00:00"
+    },
+    "meta_zh": {
+      "url": "https://json.tarkov.dev/regular/items_zh",
+      "status": 200,
+      "last_modified": "Sat, 12 Dec 2026 12:50:27 GMT",
+      "etag": "W/\"13569f0aecfe2f9705df84f58863561a\"",
+      "bytes": 1661132,
+      "sha256": "4ee1db705918a7df5bd1b03c581cb3900ea0094763673ee2814c2c5f635807dc",
+      "fetched_at": "2026-12-13T20:34:57.718574+00:00"
+    }
+  }
 }

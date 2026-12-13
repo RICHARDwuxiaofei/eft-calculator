@@ -20,10 +20,20 @@ def test_2026_12_13_pvp_catalog_metadata_and_fragmentation_filled() -> None:
     latest = BUNDLED_CATALOG["audit"]["latest_refresh"]
     assert latest["game_mode"] == "pvp-regular"
     assert latest["game_version"] == "1.3.5.1.48982"
-    assert latest["reviewed_at"] == "2026-12-13"
-    assert len(BUNDLED_CATALOG["ammo"]) == 185
-    assert len(BUNDLED_CATALOG["armor"]) == 38
+    assert latest["primary_source"] == "Tarkov.dev regular (PvP)"
+    assert BUNDLED_CATALOG["version"].startswith("tarkov.dev-")
+    assert len(BUNDLED_CATALOG["ammo"]) == 200
+    assert len(BUNDLED_CATALOG["armor"]) == 52
     assert all(item.get("fragmentation_chance") is not None for item in BUNDLED_CATALOG["ammo"])
+    assert all("blunt_throughput" in item for item in BUNDLED_CATALOG["armor"])
+    ammo_ids = {item["id"] for item in BUNDLED_CATALOG["ammo"]}
+    armor_ids = {item["id"] for item in BUNDLED_CATALOG["armor"]}
+    # Confirm newly included 40mm grenade, flare, 20x1mm disk, and helmet add-on plates
+    assert "5656eb674bdc2d35148b457c" in ammo_ids  # 40mm VOG-25 grenade
+    assert "62389ba9a63f32501b1b4451" in ammo_ids  # 26x75mm flare cartridge (Red)
+    assert "6601546f86889319850bd566" in ammo_ids  # 20x1mm disk
+    assert "5ea18c84ecf1982c7712d9a2" in armor_ids  # Diamond Age Bastion helmet armor plate
+    assert "5c0e66e2d174af02a96252f4" in armor_ids  # Velocity Systems SLAAP Plate (Tan)
     conflict_ids = {item["id"] for item in BUNDLED_CATALOG["conflicts"]}
     assert "64b8f7b5389d7ffd620ccba2" in conflict_ids
 
@@ -52,7 +62,7 @@ def test_compare_tab_sorts_by_penetration_desc_and_filters_caliber(qtbot, tmp_pa
     window._choose_preset(0)
     window._refresh_compare()
 
-    assert window.compare_table.rowCount() == 185
+    assert window.compare_table.rowCount() == 200
     first_pen = window.compare_table.item(0, 2).data(256)  # Qt.ItemDataRole.UserRole
     last_pen = window.compare_table.item(window.compare_table.rowCount() - 1, 2).data(256)
     assert first_pen >= last_pen
@@ -84,6 +94,17 @@ def test_inline_layer_switcher_and_plate_search_filter(qtbot, tmp_path: Path, mo
     for i in range(window.plate_combo.count()):
         text = window.plate_combo.itemText(i).casefold()
         assert "korund" in text or "刚玉" in text
+
+    # Verify helmet add-on plate slot selects Bastion plate with HELMET type and Tarkov.dev blunt throughput
+    window.plate_search_input.clear()
+    helmet_carrier = window.carrier_combo.findData("helmet-addon")
+    assert helmet_carrier >= 0
+    window.carrier_combo.setCurrentIndex(helmet_carrier)
+    assert window.plate_slot_combo.currentData() == "helmet"
+    assert window.plate_combo.count() == 14
+    assert window.plate_combo.currentData() == "5ea18c84ecf1982c7712d9a2"
+    assert window.armor_type_group.checkedButton().property("armor_type") == "helmet"
+    assert abs(window.manual_blunt.value() - 4.95) < 0.05
     window.close()
 
 

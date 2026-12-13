@@ -20,11 +20,11 @@ def test_wiki_58_facts(short,damage,pen,armor,speed):
 
 def test_each_catalog_item_has_its_own_verified_image_bytes():
     manifest=json.loads(resource_path('items','image-manifest.json').read_text())
-    assert len(BUNDLED_CATALOG['ammo']) == 185
-    assert len(ARMOR_PLATES) == 38
+    assert len(BUNDLED_CATALOG['ammo']) == 200
+    assert len(ARMOR_PLATES) == 52
     expected = {item['id'] for group in ('ammo', 'armor') for item in BUNDLED_CATALOG[group]}
     assert set(manifest['items']) == expected
-    assert len(expected) == 223
+    assert len(expected) == 252
     assert manifest['version'] == BUNDLED_CATALOG['version']
     for item_id,record in manifest['items'].items():
         assert Path(record['path']).stem == item_id

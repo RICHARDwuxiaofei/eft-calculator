@@ -28,6 +28,7 @@ _DISPLAY_NAMES = {
     "366tkm": ".366 TKM",
     "12g": "12 gauge",
     "20g": "20 gauge",
+    "20x1": "20x1mm",
     "23x75": "23x75",
     "26x75": "26x75",
     "30x29": "30x29",
@@ -46,8 +47,8 @@ def display_caliber(value: str) -> str:
 def caliber_matches(value: str, selected: str) -> bool:
     if not selected:
         return True
-    value_key = caliber_key(value)
-    selected_key = caliber_key(selected)
+    value_key = caliber_key(display_caliber(value))
+    selected_key = caliber_key(display_caliber(selected))
     if selected_key in {"1270", "12g", "12gauge"}:
         return value_key in {"1270", "1276", "12g", "12gauge"}
     return value_key == selected_key

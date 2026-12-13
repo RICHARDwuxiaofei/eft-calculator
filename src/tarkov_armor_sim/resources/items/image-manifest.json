@@ -1,5 +1,5 @@
 {
-  "version": "wiki-reviewed-2026-12-12",
+  "version": "tarkov.dev-2026-12-13",
   "source_run": 35055738070,
   "items": {
     "54527a984bdc2d4e668b4567": {
@@ -1339,6 +1339,151 @@
       "path": "ammo-live/6a60f36fb3d057447a095aee.webp",
       "url": "https://www.eftarkov.com/uploads/base/6a60f36fb3d057447a095aee-base-image.webp",
       "sha256": "c808f2942e5dd1dffb26baae9a45ba10af5e32bc3f12569d76e2c9a95a1725ee"
+    },
+    "5656eb674bdc2d35148b457c": {
+      "path": "ammo-live/5656eb674bdc2d35148b457c.webp",
+      "sha256": "d87584d7e4bd3262d58a730cef60032c2a92c925bc47ab82650eb2d67db4b60c",
+      "source_url": "https://assets.tarkov.dev/5656eb674bdc2d35148b457c-icon.webp"
+    },
+    "5ede4739e0350d05467f73e8": {
+      "path": "ammo-live/5ede4739e0350d05467f73e8.webp",
+      "sha256": "d5ccac6b0996a9ac415cbfd680f717e69c19df44470a2545145783132e75a109",
+      "source_url": "https://assets.tarkov.dev/5ede4739e0350d05467f73e8-icon.webp"
+    },
+    "5ede47405b097655935d7d16": {
+      "path": "ammo-live/5ede47405b097655935d7d16.webp",
+      "sha256": "2feff56456182a00bb70c8aeabec5c51230973a1c374d0d79c6ec95e2e5df7bc",
+      "source_url": "https://assets.tarkov.dev/5ede47405b097655935d7d16-icon.webp"
+    },
+    "5ede474b0c226a66f5402622": {
+      "path": "ammo-live/5ede474b0c226a66f5402622.webp",
+      "sha256": "226affd955960d77fbb12ab573525b460c50b063764a05a3ad2f5612a9b0faac",
+      "source_url": "https://assets.tarkov.dev/5ede474b0c226a66f5402622-icon.webp"
+    },
+    "5ede475339ee016e8c534742": {
+      "path": "ammo-live/5ede475339ee016e8c534742.webp",
+      "sha256": "efdfbd5efffe1377e06d59c5f8e3cd351b1857fff8f7c9ff76f0e07bdcc4575e",
+      "source_url": "https://assets.tarkov.dev/5ede475339ee016e8c534742-icon.webp"
+    },
+    "5ede475b549eed7c6d5c18fb": {
+      "path": "ammo-live/5ede475b549eed7c6d5c18fb.webp",
+      "sha256": "0c2fedd774db78aaee9104baf825d8def9461ac9d933bc340897c48af5c25a74",
+      "source_url": "https://assets.tarkov.dev/5ede475b549eed7c6d5c18fb-icon.webp"
+    },
+    "5f0c892565703e5c461894e9": {
+      "path": "ammo-live/5f0c892565703e5c461894e9.webp",
+      "sha256": "8ac785340d4f8aa547d1365d61e7299e83da7a8c161ee6941d2d7af6cfc90080",
+      "source_url": "https://assets.tarkov.dev/5f0c892565703e5c461894e9-icon.webp"
+    },
+    "62389aaba63f32501b1b444f": {
+      "path": "ammo-live/62389aaba63f32501b1b444f.webp",
+      "sha256": "da9e10c6c306753733a0d0348eab2fe63275c76caff6c9e09c1001eda77777e9",
+      "source_url": "https://assets.tarkov.dev/62389aaba63f32501b1b444f-icon.webp"
+    },
+    "62389ba9a63f32501b1b4451": {
+      "path": "ammo-live/62389ba9a63f32501b1b4451.webp",
+      "sha256": "5278c8858c1d7da48be4e599e185b7fb18aabda6f2d14ee1454bf06a4c183e04",
+      "source_url": "https://assets.tarkov.dev/62389ba9a63f32501b1b4451-icon.webp"
+    },
+    "62389bc9423ed1685422dc57": {
+      "path": "ammo-live/62389bc9423ed1685422dc57.webp",
+      "sha256": "3dee83d30574c375c9ec6eb9c567c39724324eb4be833118aec7eecd86af30d9",
+      "source_url": "https://assets.tarkov.dev/62389bc9423ed1685422dc57-icon.webp"
+    },
+    "62389be94d5d474bf712e709": {
+      "path": "ammo-live/62389be94d5d474bf712e709.webp",
+      "sha256": "dbc83151bf1d6fc404703a08259fe5f2d6e0d990bd5e265fdb37d56d35ed233a",
+      "source_url": "https://assets.tarkov.dev/62389be94d5d474bf712e709-icon.webp"
+    },
+    "635267f063651329f75a4ee8": {
+      "path": "ammo-live/635267f063651329f75a4ee8.webp",
+      "sha256": "da9e10c6c306753733a0d0348eab2fe63275c76caff6c9e09c1001eda77777e9",
+      "source_url": "https://assets.tarkov.dev/635267f063651329f75a4ee8-icon.webp"
+    },
+    "6601546f86889319850bd566": {
+      "path": "ammo-live/6601546f86889319850bd566.webp",
+      "sha256": "d904f3130e08a13cee0e3a2bf020f6213698ffc87a816b7c7458e0856e17d09c",
+      "source_url": "https://assets.tarkov.dev/6601546f86889319850bd566-icon.webp"
+    },
+    "66d97834d2985e11480d5c1e": {
+      "path": "ammo-live/66d97834d2985e11480d5c1e.webp",
+      "sha256": "789ca7613d35993d0bb557b99fbb99c5daed43b9f10d10610538dc990491318a",
+      "source_url": "https://assets.tarkov.dev/66d97834d2985e11480d5c1e-icon.webp"
+    },
+    "675ea4891b2579e8fe0250aa": {
+      "path": "ammo-live/675ea4891b2579e8fe0250aa.webp",
+      "sha256": "789ca7613d35993d0bb557b99fbb99c5daed43b9f10d10610538dc990491318a",
+      "source_url": "https://assets.tarkov.dev/675ea4891b2579e8fe0250aa-icon.webp"
+    },
+    "5c0e66e2d174af02a96252f4": {
+      "path": "armor-live/5c0e66e2d174af02a96252f4.webp",
+      "sha256": "206c350c671a733ca9519771cd331a058f5b86adf52e4e981fca7c6c62bb22e8",
+      "source_url": "https://assets.tarkov.dev/5c0e66e2d174af02a96252f4-icon.webp"
+    },
+    "5ea18c84ecf1982c7712d9a2": {
+      "path": "armor-live/5ea18c84ecf1982c7712d9a2.webp",
+      "sha256": "2345fed2f1a42ab4f766a4ec96558fc37710fd2d20767df2c53a84c7b92cdc1f",
+      "source_url": "https://assets.tarkov.dev/5ea18c84ecf1982c7712d9a2-icon.webp"
+    },
+    "6a8433e8cd06047e8e0ad363": {
+      "path": "armor-live/6a8433e8cd06047e8e0ad363.webp",
+      "sha256": "a32adf60f85ac5bf718ef46d31dfc05fbe7889e72823a80a5a8ac5c4b206d693",
+      "source_url": "https://assets.tarkov.dev/6a8433e8cd06047e8e0ad363-icon.webp"
+    },
+    "6a8433f15917e01c560716fc": {
+      "path": "armor-live/6a8433f15917e01c560716fc.webp",
+      "sha256": "69bb24a256d66b72316ff50f4fc79162cd94dd999a3d573c0a6a739862e3a586",
+      "source_url": "https://assets.tarkov.dev/6a8433f15917e01c560716fc-icon.webp"
+    },
+    "6a845d18cd06047e8e0ad377": {
+      "path": "armor-live/6a845d18cd06047e8e0ad377.webp",
+      "sha256": "16fb9b074c2f437efe35e31acddd7f5acae7288a0013aaf313b120d783233606",
+      "source_url": "https://assets.tarkov.dev/6a845d18cd06047e8e0ad377-icon.webp"
+    },
+    "6a845d2adc351247420fd2fe": {
+      "path": "armor-live/6a845d2adc351247420fd2fe.webp",
+      "sha256": "0f110de323ade78bd5452c184144b1455beeff23d8ca74397827521333828ef0",
+      "source_url": "https://assets.tarkov.dev/6a845d2adc351247420fd2fe-icon.webp"
+    },
+    "6a845d4013c5fb027c0768b2": {
+      "path": "armor-live/6a845d4013c5fb027c0768b2.webp",
+      "sha256": "e912b120dc3e28eee8553e9f398f0a031b30337c9aa747389972f42a50b123b1",
+      "source_url": "https://assets.tarkov.dev/6a845d4013c5fb027c0768b2-icon.webp"
+    },
+    "6a845d94dc8388b0e609e16e": {
+      "path": "armor-live/6a845d94dc8388b0e609e16e.webp",
+      "sha256": "8ffb399dcdcf31ad95ee1ee73a742e81f2b62f409fed5289bd1ac928e4d19540",
+      "source_url": "https://assets.tarkov.dev/6a845d94dc8388b0e609e16e-icon.webp"
+    },
+    "6a845db3cd06047e8e0ad37c": {
+      "path": "armor-live/6a845db3cd06047e8e0ad37c.webp",
+      "sha256": "b0c54af0ef73f90d601f6818024fbf66ddf26f727994c2d937457e661667abcf",
+      "source_url": "https://assets.tarkov.dev/6a845db3cd06047e8e0ad37c-icon.webp"
+    },
+    "6a845dce7d4cbd3ee50a191b": {
+      "path": "armor-live/6a845dce7d4cbd3ee50a191b.webp",
+      "sha256": "722af4e1d3ce42f904df51af67f62eed42d49121abd39c11d600d26b086f0dac",
+      "source_url": "https://assets.tarkov.dev/6a845dce7d4cbd3ee50a191b-icon.webp"
+    },
+    "6a845ddeeaa1d4d30d038f6d": {
+      "path": "armor-live/6a845ddeeaa1d4d30d038f6d.webp",
+      "sha256": "ed272e247515067242546748f004c539465b06262aacda6972f7ad2b1ccc2831",
+      "source_url": "https://assets.tarkov.dev/6a845ddeeaa1d4d30d038f6d-icon.webp"
+    },
+    "6a845ded7d4cbd3ee50a191f": {
+      "path": "armor-live/6a845ded7d4cbd3ee50a191f.webp",
+      "sha256": "d1d8a1329e4d178d9375b08ffc895b8322c8041de8a67d697e17fb762ee4b806",
+      "source_url": "https://assets.tarkov.dev/6a845ded7d4cbd3ee50a191f-icon.webp"
+    },
+    "6a845e00eaa1d4d30d038f71": {
+      "path": "armor-live/6a845e00eaa1d4d30d038f71.webp",
+      "sha256": "8e05c63f7d5eef69761057835b91a4ca9a0bbb355ffed481ef4853f76cb75f41",
+      "source_url": "https://assets.tarkov.dev/6a845e00eaa1d4d30d038f71-icon.webp"
+    },
+    "6a845e117d4cbd3ee50a1923": {
+      "path": "armor-live/6a845e117d4cbd3ee50a1923.webp",
+      "sha256": "71ac47ccc89fea8a44185aeacd114cab3f9a45c2c0c54116c07d375749093f44",
+      "source_url": "https://assets.tarkov.dev/6a845e117d4cbd3ee50a1923-icon.webp"
     }
   },
   "latest_additions_evidence": "docs/data-audit-2026-12-12.json"

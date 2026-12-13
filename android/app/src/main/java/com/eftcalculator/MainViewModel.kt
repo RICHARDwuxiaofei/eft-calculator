@@ -53,6 +53,8 @@ data class ArmorPlatePreset(
     val durability: Float,
     val material: String,
     val slots: Set<String>,
+    val bluntThroughput: Double = 0.1,
+    val layerType: String = "plate",
 )
 
 data class ArmorCarrierPreset(

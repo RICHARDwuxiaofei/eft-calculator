@@ -1680,8 +1680,10 @@ class MainWindow(QMainWindow):
         for button in self.material_group.buttons():
             if button.property("material") == plate.material:
                 button.setChecked(True)
-        self.armor_type_group.button(0).setChecked(True)
-        self.manual_blunt.setValue(10)
+        for button in self.armor_type_group.buttons():
+            if ArmorLayerType(button.property("armor_type")) == plate.layer_type:
+                button.setChecked(True)
+        self.manual_blunt.setValue(round(plate.blunt_throughput * 100, 2))
 
     def _confirm_armor_layer(self) -> None:
         index = self._editing_layer
@@ -1702,7 +1704,7 @@ class MainWindow(QMainWindow):
             if (title == preset.display_name(self.i18n.locale)
                     and (preset.armor_class != self.manual_armor_class.value()
                          or preset.material != material or preset.durability != maximum
-                         or layer_type != ArmorLayerType.PLATE)):
+                         or layer_type != preset.layer_type)):
                 title = "Custom / " + title
         import uuid
         layer = ArmorLayer(

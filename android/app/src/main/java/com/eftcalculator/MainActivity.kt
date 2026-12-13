@@ -535,8 +535,17 @@ private fun loadArmor(context: Context): List<ArmorPlatePreset> = runCatching {
     (0 until array.length()).map { i ->
         val o = array.getJSONObject(i)
         val zones = o.getJSONArray("slots")
-        ArmorPlatePreset(o.getString("id"), o.getString("name"), o.getString("name_zh"), o.getInt("armor_class"),
-            o.getDouble("durability").toFloat(), o.getString("material"), (0 until zones.length()).map { zones.getString(it) }.toSet())
+        ArmorPlatePreset(
+            o.getString("id"),
+            o.getString("name"),
+            o.getString("name_zh"),
+            o.getInt("armor_class"),
+            o.getDouble("durability").toFloat(),
+            o.getString("material"),
+            (0 until zones.length()).map { zones.getString(it) }.toSet(),
+            o.optDouble("blunt_throughput", 0.1).takeIf { it.isFinite() } ?: 0.1,
+            o.optString("layer_type", "plate").ifBlank { "plate" },
+        )
     }
 }.getOrElse { armorPlatePresets }
 
@@ -586,7 +595,8 @@ private fun ArmorEditor(layers: List<ArmorInput>, vm: MainViewModel, onDismiss: 
                 presetId = id
                 catalog.firstOrNull { it.id == id }?.let { p ->
                     armorClass = p.armorClass; material = p.material; name = text(p.nameEn, p.nameZh)
-                    original = number(p.durability.toDouble()); repaired = original; durability = original; layerType = "plate"
+                    original = number(p.durability.toDouble()); repaired = original; durability = original
+                    layerType = p.layerType; throughput = number(p.bluntThroughput * 100)
                 }
             }
             if (presetId.isNotEmpty()) ItemIcon(presetId, "armor", name)
